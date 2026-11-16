@@ -346,7 +346,7 @@ const SHORT_PROBE_FACTOR = 0.95
 
 function fmtLostPoints(points) {
   const rounded = Math.round(points)
-  return rounded === 0 ? '<1 pt' : `${rounded} pt${rounded === 1 ? '' : 's'}`
+  return rounded === 0 ? '<1 point' : `${rounded} point${rounded === 1 ? '' : 's'}`
 }
 
 function formatPointsLost(breakdown) {
@@ -1095,6 +1095,31 @@ function fmtLeadMin(ms) {
   return `${Math.round(ms / 60000)}m`
 }
 
+// aiwatch-reports#165 — `degradation.events` starts on 2026-10-26 (aiwatch#1786), so October's
+// follow-through covers six days of a month whose totals cover all of it.
+const FOLLOW_THROUGH_FIRST_MONTH = '2026-11'
+
+function followThroughCell(followed, eligible) {
+  return eligible > 0 ? `${followed} of ${eligible} (${Math.round((followed / eligible) * 100)}%)` : '—'
+}
+
+function buildFollowThroughLines(archive) {
+  const windows = archive.degradation.followThrough
+  if (!(archive.period >= FOLLOW_THROUGH_FIRST_MONTH) || !Array.isArray(windows)) return []
+  const rows = windows.filter(w => w.eligible > 0)
+  if (!rows.length) return []
+  return [
+    '**Followed by a new official incident on the same service**, by time since the first spike:',
+    '',
+    '| Within | All Detections | Not on Status Page |',
+    '|---|---|---|',
+    ...rows.map(w => `| ${w.windowHours} hour${w.windowHours === 1 ? '' : 's'} | ${followThroughCell(w.followed, w.eligible)} | ${followThroughCell(w.noStatusFollowed, w.noStatusEligible)} |`),
+    '',
+    'Only detections whose whole window falls inside the month are counted here, so the denominators can be smaller than the totals above.',
+    '',
+  ]
+}
+
 function buildDetectionSection(archive, meta) {
   const deg = archive && archive.degradation
   const lead = archive && archive.detectionLead
@@ -1115,7 +1140,7 @@ function buildDetectionSection(archive, meta) {
     parts.push(
       '### RTT Degradation Detection',
       '',
-      `AIWatch's direct RTT probes flagged **${deg.total}** RTT degradations this month, of which **${deg.noStatusTotal ?? 0}** were **not reflected on the providers' official status pages at the time of detection**.`,
+      `AIWatch's direct RTT probes flagged **${deg.total}** RTT degradation signals this month, of which **${deg.noStatusTotal ?? 0}** were **not reflected on the providers' official status pages at the time of detection**.`,
       '',
     )
     // Only emit the table when there's a per-service breakdown — a total>0 with an empty
@@ -1128,6 +1153,7 @@ function buildDetectionSection(archive, meta) {
         '',
       )
     }
+    parts.push(...buildFollowThroughLines(archive))
     parts.push(
       "> A detection is a signal, not a confirmed outage — what is counted: [How AIWatch Works → Detection](https://ai-watch.dev/methodology#detection).",
       '',
@@ -1685,7 +1711,7 @@ function longestCellEn(f) {
   if (f.longest.merged) return `${dur} (overlapping incidents)`
   if (!f.longest.startedAt) return dur
   const d = new Date(f.longest.startedAt)
-  return `${dur} · ${keepTogether(`${d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })} ${d.getUTCDate()}`)}`
+  return `${dur} · ${keepTogether(`${d.getUTCDate()} ${d.toLocaleString('en-US', { month: 'long', timeZone: 'UTC' })}`)}`
 }
 
 function longestCellKo(f) {
@@ -1724,7 +1750,7 @@ function glanceTable(facts, head, row) {
 }
 
 function renderGlanceEn(summary, month, prevMonth, links) {
-  const out = ['## At a glance', '']
+  const out = ['## At a Glance', '']
   out.push(
     '> This report covers incidents that providers posted on their status pages, plus AIWatch\'s own measurements. It does not measure the quality of a model\'s answers. Providers split incidents differently, so here each count is compared only with the same service\'s previous month, not with other services.',
     '',

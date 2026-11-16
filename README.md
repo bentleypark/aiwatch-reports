@@ -1,6 +1,8 @@
 # AIWatch Monthly Reports
 
-> Monthly AI service reliability reports covering uptime, incidents, and performance across 49 major AI services.
+[![Services monitored](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Faiwatch-worker.p2c2kbf.workers.dev%2Fapi%2Fstatus%2Fcached%3Fseries%3D0&query=%24.services.length&label=services%20monitored&color=3fb950&cacheSeconds=3600)](https://ai-watch.dev)
+
+> Monthly AI service reliability reports covering uptime, incidents, and performance across the AI services [AIWatch](https://ai-watch.dev) monitors.
 
 **Live site**: [ai-watch.dev/reports](https://ai-watch.dev/reports/) (served via Vercel rewrite; legacy `reports.ai-watch.dev` self-redirects to the canonical path — #264)
 **Data source**: [ai-watch.dev](https://ai-watch.dev) — Real-time AI service status monitoring
@@ -19,7 +21,7 @@
 
 Each monthly report includes:
 
-- **At a glance** — for general readers, at the top of the page: what the report measures and what it does not, and a table per group of the AI apps and coding agents whose incident feed is current: each one's reported incident count, its own previous month's count and the change, and its longest incident. No Score and no ranking. Generated from the archive, with its Korean version in a collapsible block right under it
+- **At a Glance** — for general readers, at the top of the page: what the report measures and what it does not, and a table per group of the AI apps and coding agents whose incident feed is current: each one's reported incident count, its own previous month's count and the change, and its longest incident. No Score and no ranking. Generated from the archive, with its Korean version in a collapsible block right under it
 - **AIWatch Score Rankings** — Composite reliability score (uptime + incidents + recovery time)
 - **3-Month Trend** — Score direction over the trailing 3 months (slope chart), plus **Notable Movers**: the services whose Score, recovery time (MTTR), or total downtime changed most, so a flat Score can't hide a recovery-time regression. Auto-rendered once ≥2 months of archive exist; omitted otherwise. (Uptime is intentionally not trended — see *Methodology*.)
 - **Incident Summary** — Total downtime and incident counts per service
@@ -31,7 +33,7 @@ Each monthly report includes:
 
 ## Methodology
 
-- **49 services monitored**: 16 LLM APIs, 6 coding agents, 4 voice, 9 inference & infra, 3 observability, 2 video, 2 image, 7 AI apps
+- **Services monitored**: each report states its own service count and per-category breakdown for that month
 - **Data sources**: Atlassian Statuspage, incident.io, Google Cloud Status, Better Stack, Instatus, AWS Health Dashboard, Azure Status RSS, OnlineOrNot
 - **AIWatch Score**: Weighted composite of uptime (40pts), incident affected days (25pts), recovery time (15pts), and probe-based responsiveness (20pts). Services without probe data use 80→100 score redistribution. A service whose status page publishes no uptime records drops the 40-point Uptime component and is rescaled over the remaining three onto the same 0–100 range, so that number is not on the same scale as one built from a measured uptime. Where a month's data records which services those are, they get their **own ranking table**, never a shared rank sequence (aiwatch-reports#106). A service with **neither** uptime **nor** a probe has too little signal, so its Score is withheld and it is not ranked at all.
 - **Uptime figures**: computed by AIWatch, not copied from a status page — from the provider's own incident and outage records where available ("Official"), or from the status-page platform's own monitoring history otherwise ("Platform")
@@ -77,13 +79,13 @@ After generation, fill in the narrative sections (`Summary`, `Recommendations`, 
 
 **Korean copy drift check** (aiwatch-reports#115): `node scripts/lint-korean-drift.js NNNN-NN/index.md`, run from the checkout holding the draft. It prints each KO `<details>` slot beside the same slot from the prior three months, so the author can see how those months phrased it before phrasing it again. Advisory — it asserts nothing and exits 0; a month whose KO bullets are markdown rather than `<li><strong>` (2026-03) is reported as skipped rather than silently compared. Nothing else checks the report's Korean wording: `lint-recurrence.js` reads narrative structure, and aiwatch's `lint:korean` scans a fixed list of surfaces in that repo.
 
-**Repeated-figure check** (aiwatch-reports#122): `node scripts/lint-narrative-repeats.js NNNN-NN/index.md`. It lists every figure that appears in three or more of the four narrative sections (Summary, Key Insight, Notable Incidents, Observations), skipping the Korean mirrors. Advisory — it exits 0. It sees only four figure shapes (a duration, a percentage, `N → M`, `N of M`), so a story retold through a bare Score, a latency or no figure at all is invisible to it, and it cannot tell a deliberate contrast from a duplication.
+**Repeated-figure check** (aiwatch-reports#122): `node scripts/lint-narrative-repeats.js NNNN-NN/index.md`. It lists every figure that appears in three or more of the four narrative sections (Summary, Key Insight, Notable Incidents, Observations), skipping the Korean mirrors. Advisory — it exits 0. It sees only four figure shapes (a duration, a percentage, `N → M`, `N of M`), so a story retold through a single score, a latency or no figure at all is invisible to it, and it cannot tell a deliberate contrast from a duplication.
 
 ---
 
 ## About AIWatch
 
-AIWatch is an AI service status monitoring dashboard that aggregates real-time status from 49 major AI services.
+AIWatch is an AI service status monitoring dashboard that aggregates real-time status from the major AI services.
 
 - **Live dashboard**: [ai-watch.dev](https://ai-watch.dev)
 - **Source code**: [github.com/bentleypark/aiwatch](https://github.com/bentleypark/aiwatch) (AGPL-3.0)

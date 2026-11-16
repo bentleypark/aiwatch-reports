@@ -1747,7 +1747,7 @@ test('renders RTT Degradation from archive.degradation', () => {
   }, detMeta)
   assert.ok(out.startsWith('## Detection & RTT Degradation'), `heading first: ${out.slice(0, 40)}`)
   assert.ok(!out.includes('Detection Latency'), 'no Detection Latency subsection: AIWatch measures no detection time (#178)')
-  assert.ok(/flagged \*\*12\*\* RTT degradations/.test(out), `total: ${out}`)
+  assert.ok(/flagged \*\*12\*\* RTT degradation signals/.test(out), `total: ${out}`)
   assert.ok(out.includes("**8** were **not reflected on the providers' official status pages at the time of detection**."), 'noStatus total rendered')
   assert.ok(/\| Deepgram \| 5 \| 4 \|/.test(out), 'degradation row rendered with display name')
   assert.ok(!out.includes('### Early RTT Detections'), 'no Early RTT subsection without leads')
@@ -1760,6 +1760,93 @@ test('RTT degradation note frames a detection as a signal, not a confirmed outag
   assert.ok(out.includes('A detection is a signal, not a confirmed outage'), `signal framing: ${out}`)
   assert.ok(out.includes('](https://ai-watch.dev/methodology#detection)'), 'links the definition on the methodology page')
   assert.ok(!/differentiator|real latency degradation/.test(out), 'no unmeasured claim that the detections are real')
+})
+// aiwatch-reports#165 — the real October 2026 windows, with totals that differ from `eligible`.
+const followThroughDeg = (followThrough) => ({
+  total: 145, noStatusTotal: 107, byService: { deepgram: 73 }, noStatusByService: { deepgram: 72 },
+  ...(followThrough ? { followThrough } : {}),
+})
+const realWindows = [
+  { windowHours: 1, eligible: 19, followed: 0, noStatusEligible: 17, noStatusFollowed: 0 },
+  { windowHours: 6, eligible: 19, followed: 1, noStatusEligible: 17, noStatusFollowed: 1 },
+  { windowHours: 24, eligible: 19, followed: 4, noStatusEligible: 17, noStatusFollowed: 4 },
+]
+const FOLLOW_THROUGH_HEADING = '**Followed by a new official incident on the same service**'
+test('follow-through uses eligible as the denominator, never total (#165)', () => {
+  const out = buildDetectionSection({ period: '2026-11', degradation: followThroughDeg(realWindows) }, detMeta)
+  assert.ok(out.includes('| 1 hour | 0 of 19 (0%) | 0 of 17 (0%) |'), out)
+  assert.ok(out.includes('| 6 hours | 1 of 19 (5%) | 1 of 17 (6%) |'), out)
+  assert.ok(out.includes('| 24 hours | 4 of 19 (21%) | 4 of 17 (24%) |'), out)
+  assert.ok(!/of (145|107)\b/.test(out), `no figure against a total: ${out}`)
+})
+test('follow-through sits before the signal note and does not call the remainder an error rate (#165)', () => {
+  const out = buildDetectionSection({ period: '2026-11', degradation: followThroughDeg(realWindows) }, detMeta)
+  assert.ok(out.indexOf(FOLLOW_THROUGH_HEADING) < out.indexOf('> A detection is a signal'), out)
+  assert.ok(out.includes('whole window falls inside the month'), out)
+  assert.ok(!/error rate|false positive|missed|caught/i.test(out), out)
+})
+test('October 2026 and earlier do not render follow-through; November does (#165)', () => {
+  for (const period of ['2026-09', '2026-10']) {
+    assert.ok(!buildDetectionSection({ period, degradation: followThroughDeg(realWindows) }, detMeta).includes(FOLLOW_THROUGH_HEADING), period)
+  }
+  for (const period of ['2026-11', '2026-12', '2027-01']) {
+    assert.ok(buildDetectionSection({ period, degradation: followThroughDeg(realWindows) }, detMeta).includes(FOLLOW_THROUGH_HEADING), period)
+  }
+  assert.ok(!buildDetectionSection({ degradation: followThroughDeg(realWindows) }, detMeta).includes(FOLLOW_THROUGH_HEADING), 'no period')
+})
+test('a committed month without followThrough renders the section exactly as before (#165)', () => {
+  const sept = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', '_data', '2026-09.json'), 'utf-8'))
+  assert.strictEqual(sept.degradation.followThrough, undefined, 'fixture month predates the field')
+  const asPublished = buildDetectionSection(sept, detMeta)
+  assert.ok(!asPublished.includes(FOLLOW_THROUGH_HEADING))
+  assert.ok(asPublished.includes(' |\n\n> A detection is a signal'), 'the service table runs straight into the signal note')
+})
+test('an absent followThrough renders the exact section (#165)', () => {
+  eq(buildDetectionSection({ period: '2026-11', degradation: followThroughDeg() }, detMeta), [
+    '## Detection & RTT Degradation',
+    '',
+    '### RTT Degradation Detection',
+    '',
+    "AIWatch's direct RTT probes flagged **145** RTT degradation signals this month, of which **107** were **not reflected on the providers' official status pages at the time of detection**.",
+    '',
+    '| Service | RTT Degradations | Not on Status Page |',
+    '|---|---|---|',
+    '| Deepgram | 73 | 72 |',
+    '',
+    '> A detection is a signal, not a confirmed outage — what is counted: [How AIWatch Works → Detection](https://ai-watch.dev/methodology#detection).',
+    '',
+    '---',
+    '',
+  ].join('\n'))
+})
+test('the two follow-through columns read their own counts (#165)', () => {
+  const windows = [{ windowHours: 24, eligible: 20, followed: 5, noStatusEligible: 10, noStatusFollowed: 2 }]
+  const out = buildDetectionSection({ period: '2026-11', degradation: followThroughDeg(windows) }, detMeta)
+  const start = out.indexOf(FOLLOW_THROUGH_HEADING)
+  eq(out.slice(start, out.indexOf('> A detection is a signal')), [
+    `${FOLLOW_THROUGH_HEADING}, by time since the first spike:`,
+    '',
+    '| Within | All Detections | Not on Status Page |',
+    '|---|---|---|',
+    '| 24 hours | 5 of 20 (25%) | 2 of 10 (20%) |',
+    '',
+    'Only detections whose whole window falls inside the month are counted here, so the denominators can be smaller than the totals above.',
+    '',
+    '',
+  ].join('\n'))
+})
+test('a window with nothing eligible is dropped, and all-empty renders nothing (#165)', () => {
+  const windows = [{ windowHours: 1, eligible: 0, followed: 0, noStatusEligible: 0, noStatusFollowed: 0 }, realWindows[2]]
+  const out = buildDetectionSection({ period: '2026-11', degradation: followThroughDeg(windows) }, detMeta)
+  assert.ok(!out.includes('| 1 hour |'), out)
+  assert.ok(out.includes('| 24 hours |'), out)
+  const none = buildDetectionSection({ period: '2026-11', degradation: followThroughDeg([windows[0]]) }, detMeta)
+  assert.ok(!none.includes(FOLLOW_THROUGH_HEADING), none)
+})
+test('an empty not-on-status subset shows a dash, not 0 of 0 (#165)', () => {
+  const windows = [{ windowHours: 6, eligible: 4, followed: 2, noStatusEligible: 0, noStatusFollowed: 0 }]
+  const out = buildDetectionSection({ period: '2026-11', degradation: followThroughDeg(windows) }, detMeta)
+  assert.ok(out.includes('| 6 hours | 2 of 4 (50%) | — |'), out)
 })
 test('renders Early RTT Detections + Official Update = detectedAt + leadMs', () => {
   const out = buildDetectionSection({
@@ -4345,27 +4432,27 @@ console.log('\naiwatch#1779 — Score breakdown')
 const FULL_BREAKDOWN = { uptime: 40, incidents: 25, recovery: 15, responsiveness: 9.3, speed: 6.1, stability: 3.2, responsivenessStatus: 'available' }
 
 test('formatPointsLost states each shortfall in Score points', () => {
-  eq(formatPointsLost(FULL_BREAKDOWN), '11 pts on Responsiveness (latency)')
-  eq(formatPointsLost({ ...FULL_BREAKDOWN, uptime: 36, responsiveness: 9 }), '4 pts on Uptime, 11 pts on Responsiveness (latency)')
+  eq(formatPointsLost(FULL_BREAKDOWN), '11 points on Responsiveness (latency)')
+  eq(formatPointsLost({ ...FULL_BREAKDOWN, uptime: 36, responsiveness: 9 }), '4 points on Uptime, 11 points on Responsiveness (latency)')
   eq(formatPointsLost({ ...FULL_BREAKDOWN, responsiveness: 20 }), null)
 })
 
 test('formatPointsLost scales a rescaled row so the losses still add up to 100 minus the Score', () => {
   // (25 + 15 + 12) / 60 × 100 = 86.7 → printed 87; 8 of 60 lost = 13 Score points.
-  eq(formatPointsLost({ ...FULL_BREAKDOWN, uptime: null, responsiveness: 12 }), '13 pts on Responsiveness (latency)')
+  eq(formatPointsLost({ ...FULL_BREAKDOWN, uptime: null, responsiveness: 12 }), '13 points on Responsiveness (latency)')
   eq(formatPointsLost({ ...FULL_BREAKDOWN, responsiveness: null, responsivenessStatus: 'unsupported' }), null)
 })
 
 test('formatPointsLost names the short-probe penalty, which no component shows', () => {
   // (40 + 25 + 15) / 80 × 100 × 0.95 = 95.
-  eq(formatPointsLost({ ...FULL_BREAKDOWN, responsiveness: null, responsivenessStatus: 'insufficient' }), '5 pts for a short probe history')
+  eq(formatPointsLost({ ...FULL_BREAKDOWN, responsiveness: null, responsivenessStatus: 'insufficient' }), '5 points for a short probe history')
   // (34 + 25 + 15) / 80 × 100 × 0.95 = 87.9 → 88: 6 × 1.25 × 0.95 = 7.1 → 7 (8 without the penalty), plus the 5.
-  eq(formatPointsLost({ ...FULL_BREAKDOWN, uptime: 34, responsiveness: null, responsivenessStatus: 'insufficient' }), '7 pts on Uptime, 5 pts for a short probe history')
+  eq(formatPointsLost({ ...FULL_BREAKDOWN, uptime: 34, responsiveness: null, responsivenessStatus: 'insufficient' }), '7 points on Uptime, 5 points for a short probe history')
 })
 
 test('formatPointsLost never prints a shortfall as 0', () => {
-  eq(formatPointsLost({ ...FULL_BREAKDOWN, uptime: 39.8, responsiveness: 20 }), '<1 pt on Uptime')
-  eq(formatPointsLost({ ...FULL_BREAKDOWN, uptime: 39.2, responsiveness: 20 }), '1 pt on Uptime')
+  eq(formatPointsLost({ ...FULL_BREAKDOWN, uptime: 39.8, responsiveness: 20 }), '<1 point on Uptime')
+  eq(formatPointsLost({ ...FULL_BREAKDOWN, uptime: 39.2, responsiveness: 20 }), '1 point on Uptime')
 })
 
 const zeroRow = (id, score, conf, breakdown) => ({
@@ -4373,7 +4460,7 @@ const zeroRow = (id, score, conf, breakdown) => ({
 })
 
 test('buildWhy says where a zero-incident row below 100 lost its points (the Groq case)', () => {
-  eq(buildWhy(zeroRow('groq', 89, 'high', FULL_BREAKDOWN), 'groq'), 'Zero incidents, 100.00% uptime — lost 11 pts on Responsiveness (latency)')
+  eq(buildWhy(zeroRow('groq', 89, 'high', FULL_BREAKDOWN), 'groq'), 'Zero incidents, 100.00% uptime — lost 11 points on Responsiveness (latency)')
 })
 
 test('buildWhy adds nothing at 100, even when a component rounds into it', () => {
@@ -4382,7 +4469,7 @@ test('buildWhy adds nothing at 100, even when a component rounds into it', () =>
 })
 
 test('buildWhy on a medium-tier zero-incident row never names Uptime', () => {
-  eq(buildWhy(zeroRow('gemini', 87, 'medium', { ...FULL_BREAKDOWN, uptime: null, responsiveness: 12 }), 'gemini'), 'Zero incidents — lost 13 pts on Responsiveness (latency)')
+  eq(buildWhy(zeroRow('gemini', 87, 'medium', { ...FULL_BREAKDOWN, uptime: null, responsiveness: 12 }), 'gemini'), 'Zero incidents — lost 13 points on Responsiveness (latency)')
 })
 
 test('buildWhy leaves a month written before the field, and every row with incidents, as it was', () => {
@@ -4393,7 +4480,7 @@ test('buildWhy leaves a month written before the field, and every row with incid
 
 test('buildScoreTable carries the lost-points note into the ranking row', () => {
   const table = buildScoreTable([zeroRow('groq', 89, 'high', FULL_BREAKDOWN)], { groq: { name: 'Groq Cloud' } }, '2026-10')
-  assert.match(table, /\| 1 \| Groq Cloud \| 89 \| Good \| Official \| Zero incidents, 100\.00% uptime — lost 11 pts on Responsiveness \(latency\) \|/)
+  assert.match(table, /\| 1 \| Groq Cloud \| 89 \| Good \| Official \| Zero incidents, 100\.00% uptime — lost 11 points on Responsiveness \(latency\) \|/)
 })
 
 console.log('\nAt a glance (aiwatch-reports#162)')
@@ -4494,14 +4581,14 @@ console.log('\nAt a glance (aiwatch-reports#162)')
     const head = H('Service', 'Incidents', 'Longest incident (duration · start date)', 'Oct', 'Sep', 'Change')
     assert.deepStrictEqual(tableLines(en), [
       ...head,
-      '<tr><td>alpha | app</td><td>1</td><td>0</td><td>▲ 1</td><td>7m · Oct 1</td></tr>',
-      '<tr><td>Beta App</td><td>3</td><td>26</td><td>▼ 23</td><td>19h 7m · Oct 5</td></tr>',
-      '<tr><td>New App</td><td>3</td><td>—</td><td>new</td><td>1h · Oct 1</td></tr>',
-      '<tr><td>Was Frozen App</td><td>4</td><td>—</td><td>—</td><td>1h 30m · Oct 12</td></tr>',
+      '<tr><td>alpha | app</td><td>1</td><td>0</td><td>▲ 1</td><td>7m · 1 October</td></tr>',
+      '<tr><td>Beta App</td><td>3</td><td>26</td><td>▼ 23</td><td>19h 7m · 5 October</td></tr>',
+      '<tr><td>New App</td><td>3</td><td>—</td><td>new</td><td>1h · 1 October</td></tr>',
+      '<tr><td>Was Frozen App</td><td>4</td><td>—</td><td>—</td><td>1h 30m · 12 October</td></tr>',
       '</tbody>', '</table>',
       ...head,
       '<tr><td>Agent X &amp; &lt;Co&gt;</td><td>0</td><td>1</td><td>▼ 1</td><td>—</td></tr>',
-      '<tr><td>Agent Y</td><td>2</td><td>2</td><td>±0</td><td>30m · Oct 20</td></tr>',
+      '<tr><td>Agent Y</td><td>2</td><td>2</td><td>±0</td><td>30m · 20 October</td></tr>',
       '<tr><td>Merged Agent</td><td>2</td><td>1</td><td>▲ 1</td><td>1h 15m (overlapping incidents)</td></tr>',
       '<tr><td>No Duration Agent</td><td>1</td><td>5</td><td>▼ 4</td><td>—</td></tr>',
       '<tr><td>Quiet Agent</td><td>0</td><td>—</td><td>new</td><td>—</td></tr>',
@@ -4544,7 +4631,7 @@ console.log('\nAt a glance (aiwatch-reports#162)')
   const archiveOf = list => ({ services: Object.fromEntries(list.map(s => [s.id, s.data])), daysCollected: 31 })
   test('fillTemplate puts the section and its Korean block above Summary, leaves Summary in Korean alone, and links the real headings', () => {
     const out = fillTemplate(realTemplate, PERIOD, archiveOf(services), meta)
-    const glance = out.indexOf('## At a glance'); const koAt = out.indexOf('<summary><strong>At a glance in Korean'); const summaryAt = out.indexOf('## Summary')
+    const glance = out.indexOf('## At a Glance'); const koAt = out.indexOf('<summary><strong>At a glance in Korean'); const summaryAt = out.indexOf('## Summary')
     assert.ok(glance > 0 && glance < koAt && koAt < summaryAt, `glance ${glance}, ko ${koAt}, summary ${summaryAt}`)
     const koBlock = out.slice(koAt, out.indexOf('</details>', koAt))
     assert.match(koBlock, /<tr data-service="[^"]+"><td>Beta App<\/td><td>3<\/td>/, koBlock)
@@ -4556,7 +4643,7 @@ console.log('\nAt a glance (aiwatch-reports#162)')
   })
   test('fillTemplate drops the marker when no app or agent is archived', () => {
     const out = fillTemplate(realTemplate, PERIOD, archiveOf(services.filter(s => s.id === 'llmapi')), meta)
-    assert.ok(!out.includes('AT_A_GLANCE') && !out.includes('## At a glance') && !out.includes('At a glance in Korean'), 'glance rendered or marker left')
+    assert.ok(!out.includes('AT_A_GLANCE') && !out.includes('## At a Glance') && !out.includes('At a glance in Korean'), 'glance rendered or marker left')
     assert.ok(/flag it\. A long duration alone does not make an availability incident\. -->\n\n## Summary/.test(out), 'spacing before Summary')
     assert.ok(out.includes('<summary><strong>Summary in Korean</strong></summary>\n<ul>'), 'KO block spacing')
   })
