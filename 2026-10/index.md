@@ -29,7 +29,7 @@ published: false
         notice as downtime it inflates the Score drop (a worker-side classification bug, cf. aiwatch#707);
         flag it. A long duration alone does not make an availability incident. -->
 
-## At a glance
+## At a Glance
 
 > This report covers incidents that providers posted on their status pages, plus AIWatch's own measurements. It does not measure the quality of a model's answers. Providers split incidents differently, so here each count is compared only with the same service's previous month, not with other services.
 
@@ -41,12 +41,12 @@ published: false
 <tr><th>Oct</th><th>Sep</th><th>Change</th></tr>
 </thead>
 <tbody>
-<tr data-service="chatgpt"><td>ChatGPT</td><td>28</td><td>26</td><td>▲ 2</td><td>19h 7m · Oct 5</td></tr>
-<tr data-service="claudeai"><td>claude.ai</td><td>13</td><td>9</td><td>▲ 4</td><td>4h 17m · Oct 22</td></tr>
-<tr data-service="deepseekapp"><td>DeepSeek App</td><td>6</td><td>8</td><td>▼ 2</td><td>4h 53m · Oct 15</td></tr>
-<tr data-service="grok"><td>Grok</td><td>2</td><td>1</td><td>▲ 1</td><td>1h 4m · Oct 30</td></tr>
-<tr data-service="grokbot"><td>Grok Bot</td><td>19</td><td>—</td><td>new</td><td>5h 19m · Oct 14</td></tr>
-<tr data-service="kimiapp"><td>Kimi App</td><td>6</td><td>—</td><td>new</td><td>7m · Oct 1</td></tr>
+<tr data-service="chatgpt"><td>ChatGPT</td><td>28</td><td>26</td><td>▲ 2</td><td>19h 7m · 5 October</td></tr>
+<tr data-service="claudeai"><td>claude.ai</td><td>13</td><td>9</td><td>▲ 4</td><td>4h 17m · 22 October</td></tr>
+<tr data-service="deepseekapp"><td>DeepSeek App</td><td>6</td><td>8</td><td>▼ 2</td><td>4h 53m · 15 October</td></tr>
+<tr data-service="grok"><td>Grok</td><td>2</td><td>1</td><td>▲ 1</td><td>1h 4m · 30 October</td></tr>
+<tr data-service="grokbot"><td>Grok Bot</td><td>19</td><td>—</td><td>new</td><td>5h 19m · 14 October</td></tr>
+<tr data-service="kimiapp"><td>Kimi App</td><td>6</td><td>—</td><td>new</td><td>7m · 1 October</td></tr>
 </tbody>
 </table>
 
@@ -58,10 +58,10 @@ published: false
 <tr><th>Oct</th><th>Sep</th><th>Change</th></tr>
 </thead>
 <tbody>
-<tr data-service="claudecode"><td>Claude Code</td><td>12</td><td>7</td><td>▲ 5</td><td>3h 47m · Oct 28</td></tr>
-<tr data-service="codex"><td>Codex</td><td>7</td><td>6</td><td>▲ 1</td><td>8h 27m · Oct 13</td></tr>
-<tr data-service="cursor"><td>Cursor</td><td>24</td><td>23</td><td>▲ 1</td><td>9h 35m · Oct 29</td></tr>
-<tr data-service="copilot"><td>GitHub Copilot</td><td>3</td><td>6</td><td>▼ 3</td><td>2h 30m · Oct 29</td></tr>
+<tr data-service="claudecode"><td>Claude Code</td><td>12</td><td>7</td><td>▲ 5</td><td>3h 47m · 28 October</td></tr>
+<tr data-service="codex"><td>Codex</td><td>7</td><td>6</td><td>▲ 1</td><td>8h 27m · 13 October</td></tr>
+<tr data-service="cursor"><td>Cursor</td><td>24</td><td>23</td><td>▲ 1</td><td>9h 35m · 29 October</td></tr>
+<tr data-service="copilot"><td>GitHub Copilot</td><td>3</td><td>6</td><td>▼ 3</td><td>2h 30m · 29 October</td></tr>
 <tr data-service="junie"><td>Junie</td><td>0</td><td>1</td><td>▼ 1</td><td>—</td></tr>
 <tr data-service="windsurf"><td>Windsurf (Devin Desktop)</td><td>0</td><td>1</td><td>▼ 1</td><td>—</td></tr>
 </tbody>
@@ -75,7 +75,7 @@ published: false
 
 <details>
 <summary><strong>At a glance in Korean</strong></summary>
-<p>이 리포트는 제공업체가 상태 페이지에 올린 장애와 AIWatch의 직접 측정을 다룹니다. 모델 답변의 품질은 측정하지 않습니다. 제공업체마다 장애를 나누는 기준이 달라, 여기서는 건수를 다른 서비스가 아니라 같은 서비스의 지난달과만 비교합니다.</p>
+<p>이 리포트는 제공업체가 상태 페이지에 올린 장애와 AIWatch의 직접 측정을 다룹니다. 모델 답변의 품질은 측정하지 않습니다. 제공업체마다 장애를 몇 건으로 세는지가 달라, 여기서는 건수를 다른 서비스와 비교하지 않고 같은 서비스의 지난달 건수와만 비교합니다.</p>
 <p><strong>AI 앱</strong></p>
 <table class="numeric-table label-first glance-table">
 <thead>
@@ -115,37 +115,23 @@ published: false
 </details>
 
 ## Summary
-<!-- BEGIN AUTO-DRAFT — review, then DELETE this entire block before merge -->
-_Auto-generated narrative draft — English only; translate for the KO `<details>` block below._
-
-- **Most reliable**: Windsurf (Devin Desktop), Junie (100 — zero incidents, perfect uptime)
-- **Riskiest this month**: ChatGPT (58)
-- **Most incidents**: Jina AI (81 incidents, 10h 10m downtime)
-
-**Recommendations**
-- **Primary**: Windsurf (Devin Desktop) or Junie
-- **Fallback**: GitHub Copilot (1h 29m avg resolution) or Cohere API
-
-**Recovery performance**: Fastest — Kimi App (3m avg). Slowest — OpenRouter (9h 31m avg).
-
-> _Ranking language above excludes Gemini API, Amazon Bedrock, SpaceXSI API, ElevenLabs, Deepgram, Replicate, Helicone, Cursor — no official uptime, so their Score is not on the same scale and they are ranked in their own table (aiwatch-reports#106). Services excluded from the ranking entirely are named in the note above the Score table. Name any of them by hand if the month warrants it._
-
-<!-- END AUTO-DRAFT -->
 
 > Every score in this report is the **AIWatch Score** (0–100): one number combining uptime, incident load, recovery speed and responsiveness. Higher is better. [How it's built →](#aiwatch-score--october-2026-reliability-rankings)
 
-- **Most reliable**:
-- **Riskiest this month**:
-- **High incident count, fast recovery**:
-- **Watch out**:
+- **Most reliable**: Windsurf (Devin Desktop) held Excellent 100 for a fifth straight month, this time level with Junie, both with no incidents and 100.00% uptime. Modal at Excellent 96 and GitHub Copilot at Excellent 90 are the only other Excellent grades in the rankings.
+- **Riskiest this month**: ChatGPT, Fair 58, is the lowest in the main ranking, down from Fair 66, with 28 incidents — see [Notable Incidents](#notable-incidents).
+- **High incident count, fast recovery**: Twelve Labs logged 12 incidents that averaged 13m to resolve, 2h 41m in total, and holds Good 77.
+- **Status source changes**: Cursor, ElevenLabs and Helicone have no uptime figure for the month, so they moved from the main ranking to the No Official Uptime table and their Scores cannot be read against September's — see [Status Source Changes](#status-source-changes).
+- **Watch out**: OpenRouter's downtime rose from 4h 50m to 47h 37m, and 37h 54m of it is 1 minor-impact notice about delayed usage data and budget enforcement — see [Notable Incidents](#notable-incidents) item 4. Its fall from Good 78 to Fair 70 is mostly on Incidents, where more days carried an incident, above all 1 major webhook entry.
 
 <details>
 <summary><strong>Summary in Korean</strong></summary>
 <ul>
-<li><strong>가장 안정적</strong>: </li>
-<li><strong>이번 달 가장 위험</strong>: </li>
-<li><strong>잦은 장애, 빠른 복구</strong>: </li>
-<li><strong>주의 필요</strong>: </li>
+<li><strong>가장 안정적</strong>: Windsurf (Devin Desktop)가 다섯 달 연속 Excellent 100점을 받았고, 이번 달에는 Junie도 Excellent 100점입니다. 두 곳 모두 장애 없이 업타임 100.00%를 기록했습니다. 이 둘 외에 메인 순위표에서 Excellent 등급을 받은 곳은 Excellent 96점인 Modal과 Excellent 90점인 GitHub Copilot뿐입니다.</li>
+<li><strong>이번 달 가장 위험</strong>: ChatGPT가 Fair 58점으로 메인 순위표 최하위입니다. 9월 Fair 66점에서 내려갔고, 이번 달 장애는 28건입니다(<a href="#notable-incidents">Notable Incidents</a> 참고).</li>
+<li><strong>잦은 장애, 빠른 복구</strong>: Twelve Labs는 장애가 12건 있었지만 평균 13분 만에 복구했고, 다운타임은 모두 합쳐 2시간 41분이었습니다. 점수는 9월과 같은 Good 77점입니다.</li>
+<li><strong>상태 출처 변경</strong>: 이번 달에는 Cursor, ElevenLabs, Helicone의 업타임을 집계할 수 없어, 메인 순위표에서 No Official Uptime 표로 옮겼습니다. 이 세 곳의 점수는 9월 점수와 그대로 비교할 수 없습니다(<a href="#status-source-changes">Status Source Changes</a> 참고).</li>
+<li><strong>주의 필요</strong>: OpenRouter의 다운타임은 9월 4시간 50분에서 47시간 37분으로 늘었지만, 그중 37시간 54분은 사용량 데이터 반영과 예산 한도 적용이 늦어진다는 minor 공지 1건에서 나왔습니다(<a href="#notable-incidents">Notable Incidents</a> 4번 참고). 점수가 Good 78점에서 Fair 70점으로 내려간 것은 주로 Incidents 지표 때문입니다. 장애가 있었던 날이 늘었고, 특히 major 웹훅 장애 1건이 점수를 가장 많이 끌어내렸습니다.</li>
 </ul>
 </details>
 
@@ -158,15 +144,15 @@ _Auto-generated narrative draft — English only; translate for the KO `<details
 <tr><th>Use Case</th><th>Recommended</th><th>Why</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Production-critical</strong></td><td><em>(service)</em></td><td><em>(why)</em></td></tr>
-<tr><td><strong>Low latency / cost</strong></td><td><em>(service)</em></td><td><em>(why)</em></td></tr>
-<tr><td><strong>Coding Agents</strong></td><td><em>(service)</em></td><td><em>(why)</em></td></tr>
-<tr><td><strong>Voice / audio</strong></td><td><em>(service)</em></td><td><em>(why)</em></td></tr>
-<!-- General purpose: pick among the major first-party LLM APIs (OpenAI API, Claude API, Gemini API,
-     Mistral API), not open-model inference platforms or routers (Fireworks AI, Together AI, Groq Cloud,
-     OpenRouter). If none of them reaches Good, pick the best of them and say so in Why rather than
-     reaching outside the set. -->
-<tr><td><strong>General purpose</strong></td><td><em>(service)</em></td><td><em>(why)</em></td></tr>
+<tr><td><strong>Production-critical</strong></td><td>Cohere API</td><td>Good 88 on 100.00% uptime with no incidents; every point it gives up is on Responsiveness (251 ms p50, CV 0.69). Cerebras Inference is the alternative at Good 87</td></tr>
+<tr><td><strong>Low latency / cost</strong></td><td>Mistral API</td><td>Good 82, with 193 ms p50, the lowest of any LLM API graded Good or better, and 3 incidents totalling 3h 7m. GroqCloud is next at 247 ms p50</td></tr>
+<tr><td><strong>General purpose</strong></td><td>Mistral API</td><td>Good 82 on 99.96% uptime, the only one of the OpenAI, Anthropic and Mistral APIs to reach Good. Claude API is at Fair 74 and OpenAI API at Fair 71. Gemini API publishes no uptime and is ranked separately at Fair 74</td></tr>
+<tr><td><strong>Coding Agents</strong></td><td>Windsurf (Devin Desktop)</td><td>Excellent 100 — no incidents and 100.00% uptime, level with Junie. GitHub Copilot is next at Excellent 90</td></tr>
+<tr><td><strong>Inference / infra</strong></td><td>Modal</td><td>Excellent 96 — 6 incidents, 1h 40m in total, longest 34m. fal.ai is the Official alternative at Good 85, with no incidents</td></tr>
+<tr><td><strong>Voice / audio</strong></td><td>Fish Audio</td><td>Good 83 on 99.97% uptime (Platform), with 3 reconstructed incidents totalling 1h 42m. AssemblyAI is the Official alternative at Good 76; ElevenLabs and Deepgram have no official uptime this month and are ranked separately</td></tr>
+<tr><td><strong>Observability</strong></td><td>Langfuse</td><td>Good 77 on 99.94% uptime, 4 incidents totalling 4h 34m. LangChain (LangSmith) follows at Fair 72; Helicone, last month's pick, has no uptime figure this month and is ranked separately at Fair 61</td></tr>
+<tr><td><strong>Video</strong></td><td>Luma (Dream Machine)</td><td>Good 83 with no incidents and 100.00% uptime (Platform), up from Fair 62. Runway, last month's pick, is at Good 75 with 5 incidents</td></tr>
+<tr><td><strong>Image</strong></td><td>Stability AI</td><td>Good 84 — no incidents and 100.00% uptime, level with Black Forest Labs (FLUX) and with the lower p50 of the two (704 ms p50 against 988 ms p50)</td></tr>
 </tbody>
 </table>
 
@@ -174,19 +160,17 @@ _Auto-generated narrative draft — English only; translate for the KO `<details
 
 ## Key Insight
 
-October 2026 showed a clear divide: Windsurf (Devin Desktop), Junie, and Modal remained highly stable, while ChatGPT (58) experienced the most challenges. 34 out of 49 services recorded at least one incident, with a combined downtime of 645h 41m.
+34 of 49 services recorded at least 1 incident, for a combined 660h 11m of downtime, against 794h 2m in September.
 
-- **Pattern 1**:
-- **Pattern 2**:
-- **Pattern 3**:
+- **Pattern 1 — Hugging Face, Luma (Dream Machine) and Black Forest Labs (FLUX) rose on a month with no incidents.** Hugging Face went from Fair 66 to Good 86, Luma (Dream Machine) from Fair 62 to Good 83 and Black Forest Labs (FLUX) from Fair 70 to Good 84. In the No Official Uptime table, Replicate, also with no incidents, rose furthest of all, from Degrading 47 to Good 76. For all four, most of the rise is on Recovery, back to full marks after long-running incidents in September. In all, 14 services recorded no incident in October, against 4 in September.
+- **Pattern 2 — Deepgram made up half of the month's RTT degradation signals.** Direct RTT probes flagged 145 RTT degradation signals this month, 107 of them not reflected on the providers' own status pages at the time of detection. Deepgram accounted for 73, 72 of them not on its status page. Helicone had the next most signals, at 35 — see [RTT Degradation Detection](#rtt-degradation-detection).
 
 <details>
 <summary><strong>Key Insight in Korean</strong></summary>
-<p><!-- Opening narrative in Korean --></p>
+<p>이번 달 집계한 서비스 49곳 중 34곳에서 장애가 1건 이상 있었고, 다운타임은 모두 합쳐 660시간 11분으로 9월의 794시간 2분보다 줄었습니다.</p>
 <ul>
-<li><strong>패턴 1</strong>: </li>
-<li><strong>패턴 2</strong>: </li>
-<li><strong>패턴 3</strong>: </li>
+<li><strong>패턴 1 — Hugging Face, Luma (Dream Machine), Black Forest Labs (FLUX)는 10월에 장애가 한 건도 없어 점수가 크게 올랐습니다.</strong> Hugging Face는 Fair 66점에서 Good 86점으로, Luma (Dream Machine)는 Fair 62점에서 Good 83점으로, Black Forest Labs (FLUX)는 Fair 70점에서 Good 84점으로 올랐습니다. No Official Uptime 표에서는 Replicate도 장애 없이 Degrading 47점에서 Good 76점으로 가장 크게 올랐습니다. 네 곳 모두 점수 상승의 대부분은 Recovery 지표에서 나왔습니다. 9월에는 길게 이어진 장애 때문에 이 지표가 낮았지만, 10월에는 만점을 받았습니다. 10월에 장애가 한 건도 없었던 서비스는 모두 14곳으로, 9월의 4곳보다 늘었습니다.</li>
+<li><strong>패턴 2 — 이번 달 감지된 RTT 성능 저하 신호의 절반은 Deepgram에서 나왔습니다.</strong> AIWatch가 RTT를 직접 측정해 감지한 성능 저하 신호는 145건이며, 그중 107건은 해당 제공업체의 상태 페이지에 아무 이상도 표시되지 않았을 때 감지됐습니다. Deepgram에서 나온 신호는 73건이며, 그중 72건이 이런 경우였습니다. 신호가 두 번째로 많은 곳은 Helicone으로 35건입니다(<a href="#rtt-degradation-detection">RTT Degradation Detection</a> 참고).</li>
 </ul>
 </details>
 
@@ -205,7 +189,7 @@ AIWatch Score direction over the last 3 months (2026-08 → 2026-10). The lines 
 *The 5 services whose **Score, recovery time (MTTR), or total downtime** changed most over the window (ranked by the largest single change, not a fixed threshold). The metric in **bold** is the change that ranked each service here; 🔺 / 🔻 mark whether that headline metric improved or worsened — so a service can show a small Score gain yet land here, and read 🔻, because its downtime regressed.*
 
 - 🔺 **Gemini API** — Score 88 → 56 → 74 (−14) · **MTTR — → 45h 11m → 2h 49m (−42h 22m)** · downtime — → 45h 11m → 2h 49m (−42h 22m)
-- 🔺 **OpenAI API** — Score 74 → 65 → 71 (−3) · **MTTR 14h 33m → 2h 51m → 2h 10m (−12h 23m)** · downtime 29h 5m → 19h 55m → 21h 40m (−7h 25m)
+- 🔺 **OpenAI API** — Score 74 → 65 → 71 (−3) · **MTTR 14h 33m → 2h 51m → 3h 15m (−11h 18m)** · downtime 29h 5m → 19h 55m → 32h 25m (+3h 20m)
 - 🔺 **Voyage AI** — Score 74 → 78 → 79 (+5) · **MTTR 11h 20m → 22m → 34m (−10h 46m)** · downtime 11h 20m → 1h 26m → 34m (−10h 46m)
 - 🔻 **OpenRouter** — Score 87 → 78 → 70 (−17) · **MTTR 1h 22m → 1h 37m → 9h 31m (+8h 9m)** · downtime 2h 44m → 4h 50m → 47h 37m (+44h 53m)
 - 🔺 **Mistral API** — Score 42 → 73 → 82 (+40) · MTTR 6h 50m → 41m → 1h 34m (−5h 16m) · **downtime 129h 50m → 24h 29m → 3h 7m (−126h 43m)**
@@ -231,25 +215,25 @@ Combines four components — Uptime (40%), Incident affected days (25%), Recover
 | 1= | Junie | 100 | Excellent | Official | Zero incidents, 100.00% uptime |
 | 3 | Modal | 96 | Excellent | Platform | 6 incidents, fast recovery (avg 12m over 4) |
 | 4 | GitHub Copilot | 90 | Excellent | Official | 3 incidents, avg 1h 29m |
-| 5 | Cohere API | 88 | Good | Official | Zero incidents, 100.00% uptime — lost 12 pts on Responsiveness (latency) |
-| 6 | Cerebras Inference | 87 | Good | Official | Zero incidents, 100.00% uptime — lost 13 pts on Responsiveness (latency) |
-| 7 | Hugging Face | 86 | Good | Platform | Zero incidents, 100.00% uptime — lost 14 pts on Responsiveness (latency) |
-| 8= | Kimi API | 85 | Good | Official | Zero incidents, 99.98% uptime — lost <1 pt on Uptime, 15 pts on Responsiveness (latency) |
-| 8= | fal.ai | 85 | Good | Official | Zero incidents, 100.00% uptime — lost 15 pts on Responsiveness (latency) |
-| 10= | Stability AI | 84 | Good | Official | Zero incidents, 100.00% uptime — lost 16 pts on Responsiveness (latency) |
-| 10= | Black Forest Labs (FLUX) | 84 | Good | Official | Zero incidents, 100.00% uptime — lost 16 pts on Responsiveness (latency) |
-| 12= | GroqCloud | 83 | Good | Official | 3 incidents, avg 2h 16m |
+| 5 | Cohere API | 88 | Good | Official | Zero incidents, 100.00% uptime — lost 12 points on Responsiveness (latency) |
+| 6 | Cerebras Inference | 87 | Good | Official | Zero incidents, 100.00% uptime — lost 13 points on Responsiveness (latency) |
+| 7 | Hugging Face | 86 | Good | Platform | Zero incidents, 100.00% uptime — lost 14 points on Responsiveness (latency) |
+| 8= | Kimi API | 85 | Good | Official | Zero incidents, 99.98% uptime — lost <1 point on Uptime, 15 points on Responsiveness (latency) |
+| 8= | fal.ai | 85 | Good | Official | Zero incidents, 100.00% uptime — lost 15 points on Responsiveness (latency) |
+| 10= | Stability AI | 84 | Good | Official | Zero incidents, 100.00% uptime — lost 16 points on Responsiveness (latency) |
+| 10= | Black Forest Labs (FLUX) | 84 | Good | Official | Zero incidents, 100.00% uptime — lost 16 points on Responsiveness (latency) |
 | 12= | Perplexity | 83 | Good | Official | 1 incident, 37m |
 | 12= | Fish Audio | 83 | Good | Platform | 3 incidents |
-| 12= | Luma (Dream Machine) | 83 | Good | Platform | Zero incidents, 100.00% uptime — lost 17 pts on Responsiveness (latency) |
+| 12= | Luma (Dream Machine) | 83 | Good | Platform | Zero incidents, 100.00% uptime — lost 17 points on Responsiveness (latency) |
 | 12= | DeepSeek App | 83 | Good | Official | 6 incidents, avg 1h 15m |
-| 17 | Mistral API | 82 | Good | Official | 3 incidents, avg 1h 34m over 2 |
+| 16= | Mistral API | 82 | Good | Official | 3 incidents, avg 1h 34m over 2 |
+| 16= | GroqCloud | 82 | Good | Official | 3 incidents, avg 2h 23m |
 | 18 | claude.ai | 80 | Good | Official | 13 incidents, avg 1h 14m |
 | 19 | Voyage AI | 79 | Good | Official | 1 incident, 34m |
-| 20= | DeepSeek API | 78 | Good | Official | 5 incidents, avg 1h 29m |
-| 20= | Langfuse | 78 | Good | Official | 4 incidents, avg 45m |
-| 22= | Pinecone | 77 | Good | Official | 2 incidents, avg 1h 10m over 1 |
-| 22= | Twelve Labs | 77 | Good | Official | 12 incidents, fast recovery (avg 13m) |
+| 20 | DeepSeek API | 78 | Good | Official | 5 incidents, avg 1h 29m |
+| 21= | Pinecone | 77 | Good | Official | 2 incidents, avg 1h 10m over 1 |
+| 21= | Twelve Labs | 77 | Good | Official | 12 incidents, fast recovery (avg 13m) |
+| 21= | Langfuse | 77 | Good | Official | 4 incidents, avg 1h 9m |
 | 24= | Together AI | 76 | Good | Platform | 39 incidents |
 | 24= | AssemblyAI | 76 | Good | Official | 5 incidents, avg 42m over 4 |
 | 26= | Runway | 75 | Good | Official | 5 incidents, avg 1h 44m over 4 |
@@ -257,11 +241,11 @@ Combines four components — Uptime (40%), Incident affected days (25%), Recover
 | 28= | Claude API | 74 | Fair | Official | 12 incidents, avg 1h 2m |
 | 28= | Claude Code | 74 | Fair | Official | 12 incidents, avg 59m |
 | 30 | LangChain (LangSmith) | 72 | Fair | Official | 5 incidents, avg 1h 37m |
-| 31 | OpenAI API | 71 | Fair | Official | 13 incidents, avg 2h 10m over 10 |
+| 31 | OpenAI API | 71 | Fair | Official | 13 incidents, avg 3h 15m over 10 |
 | 32 | OpenRouter | 70 | Fair | Official | 5 incidents, avg 9h 31m |
 | 33 | turbopuffer | 69 | Fair | Official | 1 incident, 7h 27m |
 | 34 | Fireworks AI | 67 | Fair | Official | 69 incidents, avg 39m over 66 |
-| 35 | ChatGPT | 58 | Fair | Official | 28 incidents, avg 3h 7m over 21 |
+| 35 | ChatGPT | 58 | Fair | Official | 28 incidents, avg 3h 13m over 21 |
 
 **No Official Uptime**
 
@@ -269,13 +253,13 @@ Combines four components — Uptime (40%), Incident affected days (25%), Recover
 
 | Rank | Service | Score | Grade | Why |
 |---|---|---|---|---|
-| 1= | SpaceXSI API | 76 | Good | Zero incidents — lost 24 pts on Responsiveness (latency) |
-| 1= | Replicate | 76 | Good | Zero incidents — lost 24 pts on Responsiveness (latency) |
+| 1= | SpaceXSI API | 76 | Good | Zero incidents — lost 24 points on Responsiveness (latency) |
+| 1= | Replicate | 76 | Good | Zero incidents — lost 24 points on Responsiveness (latency) |
 | 3 | Gemini API | 74 | Fair | 1 incident, 2h 49m |
-| 4 | Amazon Bedrock | 72 | Fair | Zero incidents — lost 28 pts on Responsiveness (latency) |
+| 4 | Amazon Bedrock | 72 | Fair | Zero incidents — lost 28 points on Responsiveness (latency) |
 | 5 | Helicone | 61 | Fair | 16 incidents |
 | 6 | ElevenLabs | 55 | Fair | 10 incidents, avg 1h 38m over 9 |
-| 7 | Deepgram | 49 | Degrading | 9 incidents, avg 3h 25m over 8 |
+| 7 | Deepgram | 50 | Degrading | 8 incidents, avg 3h 53m over 7 |
 | 8 | Cursor | 43 | Degrading | 24 incidents, avg 1h 56m over 21 |
 
 **Grade scale**: Excellent (90+) · Good (75+) · Fair (55+) · Degrading (40+) · Unstable (<40)
@@ -335,7 +319,7 @@ Uptime computed by AIWatch — never a copy of the percentage a provider display
 </tbody>
 </table>
 
-*Amazon Bedrock, Azure OpenAI, Character.AI, Cursor, Deepgram, ElevenLabs, Gemini API, Grok, Grok Bot, Helicone, Replicate, and SpaceXSI API do not publish a comparable uptime percentage on their status pages — they're excluded from this table for that reason. (SpaceXSI API's [status page](https://status.x.ai) does expose per-endpoint live success rates measured since its monitoring system's last restart, but those numbers are not directly comparable to the figures above.)*
+*Amazon Bedrock, Azure OpenAI, Character.AI, Cursor, Deepgram, ElevenLabs, Gemini API, Grok, Grok Bot, Helicone, Replicate, and SpaceXSI API have no comparable uptime figure for October, so they're excluded from this table — Cursor, ElevenLabs and Helicone because their status sources changed (see [Status Source Changes](#status-source-changes)). (SpaceXSI API's [status page](https://status.x.ai) does expose per-endpoint live success rates measured since its monitoring system's last restart, but those numbers are not directly comparable to the figures above.)*
 
 ---
 
@@ -474,7 +458,7 @@ These p75 figures are a network-latency reference: direct API-endpoint round-tri
 
 ### RTT Degradation Detection
 
-AIWatch's direct RTT probes flagged **145** RTT degradations this month, of which **107** were **not reflected on the providers' official status pages at the time of detection**.
+AIWatch's direct RTT probes flagged **145** RTT degradation signals this month, of which **107** were **not reflected on the providers' official status pages at the time of detection**.
 
 | Service | RTT Degradations | Not on Status Page |
 |---|---|---|
@@ -527,21 +511,35 @@ Recovered within ½× to 1× the estimate: **18** of 90 for the AI estimate, 28 
 ---
 
 
-<!-- BEGIN AUTO-DRAFT (Status Source Changes) — hand-filled from write-monthly-report step 1.5. Fill it and delete both fences, or delete this whole block (heading and rule included) when no status source changed this month. -->
 ## Status Source Changes
 
-<!-- Name each provider-side move (from → to), checked against the service's own pre-move config, not the issue title, and any switch AIWatch made to the page it reads for a service. For each move that changed a figure in this report — lost official uptime, a different ranking table, a gap in incident coverage — say what changed and link that table. A Score that changed scale gets its component breakdown. -->
+In October, 3 services lost the uptime figure AIWatch computes — Official for Cursor and ElevenLabs, Platform for Helicone:
+
+- **Cursor**: `status.cursor.com` now redirects to `status.x.ai`, the SpaceXSI status page, replacing its Atlassian Statuspage. Status and incidents still come through, but the new page offers only a per-day label for each component and no duration, so AIWatch cannot compute uptime from it, and will not while the page stays this way.
+- **ElevenLabs**: it recreated its incident.io status page on 16 October, and the new page's history is too short to stand as a month's uptime.
+- **Helicone**: its Better Stack page now points at new monitors whose history starts on 28 October, also too short to stand as a month's uptime.
+
+AIWatch uses a newly started history for a month's uptime only once it covers 30 days, so ElevenLabs and Helicone get theirs back from then.
+
+All three are therefore ranked in the No Official Uptime table under the [rankings](#aiwatch-score--october-2026-reliability-rankings), on Incidents, Recovery and Responsiveness only. Scored the same way, September would read as follows. Those September figures are derived from the published Score and that month's uptime, so they can be off by a point.
+
+| Service | September published | September without uptime | October | October Incidents (of 25) | October Recovery (of 15) | October Responsiveness (of 20) |
+|---|---|---|---|---|---|---|
+| Cursor | 64 | 48 | 43 | 11.3 | 11.3 | 3.3 |
+| ElevenLabs | 63 | 55 | 55 | 16.9 | 10.8 | 5.4 |
+| Helicone | 85 | 75 | 61 | 18 | 15 | 3.9 |
+
+On that basis ElevenLabs is within a point of September, so its fall from Fair 63 is mostly the change of scale, while Cursor and Helicone fell.
+
+Helicone's Recovery is the full 15 because none of its 16 reconstructed entries carries a recovery time, so that component does not reflect the outage described in [Notable Incidents](#notable-incidents) item 1.
 
 ---
-<!-- END AUTO-DRAFT (Status Source Changes) -->
 
 ## Incident Summary
 
 > **Reading the count column**: The count is how many incidents a provider published for that service. Granularity differs — Anthropic posts a separate incident per model ("Elevated errors for Claude Opus 4.7"), and Together AI's status page tracks each model as its own component — so both show higher totals than providers that post one incident per event. Higher count ≠ lower reliability; adjust for granularity before comparing across providers. A Platform-source service can also carry **reconstructed** entries, counted one per (component, downtime day) instead of one per event. They count toward Inc and Downtime, but carry no recovery time, so they are left out of the Longest and Avg Resolution columns. A month mixing the two is not continuous with earlier months. Entries that overlap in time form one impact window, and Longest is the longest window. Where Avg Resolution reads "… over N", the average is taken over N impact windows, not over every entry. Full rules: [How AIWatch Works → Incident counting](https://ai-watch.dev/methodology#incidents).
 >
 > **Longest and Avg Resolution read "—" for Helicone, Together AI, Fish Audio.** Every entry for these services this month is reconstructed, so none carries a recovery time.
->
-> <!-- Cycle-specific data notes (excluded incidents, anomalies) go here. -->
 
 <table>
 <thead>
@@ -549,14 +547,14 @@ Recovered within ½× to 1× the estimate: **18** of 90 for the AI estimate, 28 
 </thead>
 <tbody>
 <tr><td>Helicone</td><td>16</td><td>189h 4m</td><td class="hide-mobile">—</td><td class="hide-mobile">—</td></tr>
-<tr><td>ChatGPT</td><td>28</td><td>65h 32m (19h 7m)</td><td class="hide-mobile">19h 7m</td><td class="hide-mobile">3h 7m over 21</td></tr>
+<tr><td>ChatGPT</td><td>28</td><td>67h 31m (19h 7m)</td><td class="hide-mobile">19h 7m</td><td class="hide-mobile">3h 13m over 21</td></tr>
 <tr><td>OpenRouter</td><td>5</td><td>47h 37m (37h 54m)</td><td class="hide-mobile">37h 54m</td><td class="hide-mobile">9h 31m</td></tr>
 <tr><td>Fireworks AI</td><td>69</td><td>43h 23m (5h 19m)</td><td class="hide-mobile">5h 19m</td><td class="hide-mobile">39m over 66</td></tr>
 <tr><td>Cursor</td><td>24</td><td>40h 30m (9h 35m)</td><td class="hide-mobile">9h 35m</td><td class="hide-mobile">1h 56m over 21</td></tr>
+<tr><td>OpenAI API</td><td>13</td><td>32h 25m (15h 1m)</td><td class="hide-mobile">15h 1m</td><td class="hide-mobile">3h 15m over 10</td></tr>
 <tr><td>Together AI</td><td>39</td><td>29h 6m</td><td class="hide-mobile">—</td><td class="hide-mobile">—</td></tr>
-<tr><td>Deepgram</td><td>9</td><td>27h 18m (19h)</td><td class="hide-mobile">19h</td><td class="hide-mobile">3h 25m over 8</td></tr>
+<tr><td>Deepgram</td><td>8</td><td>27h 8m (19h)</td><td class="hide-mobile">19h</td><td class="hide-mobile">3h 53m over 7</td></tr>
 <tr><td>Grok Bot</td><td>19</td><td>25h 1m (5h 19m)</td><td class="hide-mobile">5h 19m</td><td class="hide-mobile">1h 23m over 18</td></tr>
-<tr><td>OpenAI API</td><td>13</td><td>21h 40m (6h 33m)</td><td class="hide-mobile">6h 33m</td><td class="hide-mobile">2h 10m over 10</td></tr>
 <tr><td>Codex</td><td>7</td><td>21h 12m (8h 27m)</td><td class="hide-mobile">8h 27m</td><td class="hide-mobile">3h 32m over 6</td></tr>
 <tr><td>claude.ai</td><td>13</td><td>16h 4m (4h 17m)</td><td class="hide-mobile">4h 17m</td><td class="hide-mobile">1h 14m</td></tr>
 <tr><td>ElevenLabs</td><td>10</td><td>14h 43m (4h 58m)</td><td class="hide-mobile">4h 58m</td><td class="hide-mobile">1h 38m over 9</td></tr>
@@ -567,11 +565,11 @@ Recovered within ½× to 1× the estimate: **18** of 90 for the AI estimate, 28 
 <tr><td>DeepSeek App</td><td>6</td><td>7h 29m (4h 53m)</td><td class="hide-mobile">4h 53m</td><td class="hide-mobile">1h 15m</td></tr>
 <tr><td>turbopuffer</td><td>1</td><td>7h 27m (7h 27m)</td><td class="hide-mobile">7h 27m</td><td class="hide-mobile">7h 27m</td></tr>
 <tr><td>DeepSeek API</td><td>5</td><td>7h 23m (4h 53m)</td><td class="hide-mobile">4h 53m</td><td class="hide-mobile">1h 29m</td></tr>
+<tr><td>GroqCloud</td><td>3</td><td>7h 9m (6h 6m)</td><td class="hide-mobile">6h 6m</td><td class="hide-mobile">2h 23m</td></tr>
 <tr><td>Runway</td><td>5</td><td>6h 54m (4h 15m)</td><td class="hide-mobile">4h 15m</td><td class="hide-mobile">1h 44m over 4</td></tr>
-<tr><td>GroqCloud</td><td>3</td><td>6h 49m (6h 6m)</td><td class="hide-mobile">6h 6m</td><td class="hide-mobile">2h 16m</td></tr>
+<tr><td>Langfuse</td><td>4</td><td>4h 34m (1h 31m)</td><td class="hide-mobile">1h 31m</td><td class="hide-mobile">1h 9m</td></tr>
 <tr><td>GitHub Copilot</td><td>3</td><td>4h 28m (2h 30m)</td><td class="hide-mobile">2h 30m</td><td class="hide-mobile">1h 29m</td></tr>
 <tr><td>Mistral API</td><td>3</td><td>3h 7m (2h 45m)</td><td class="hide-mobile">2h 45m</td><td class="hide-mobile">1h 34m over 2</td></tr>
-<tr><td>Langfuse</td><td>4</td><td>2h 58m (59m)</td><td class="hide-mobile">59m</td><td class="hide-mobile">45m</td></tr>
 <tr><td>Gemini API</td><td>1</td><td>2h 49m (2h 49m)</td><td class="hide-mobile">2h 49m</td><td class="hide-mobile">2h 49m</td></tr>
 <tr><td>AssemblyAI</td><td>5</td><td>2h 48m (1h 19m)</td><td class="hide-mobile">1h 19m</td><td class="hide-mobile">42m over 4</td></tr>
 <tr><td>Twelve Labs</td><td>12</td><td>2h 41m (44m)</td><td class="hide-mobile">44m</td><td class="hide-mobile">13m</td></tr>
@@ -593,103 +591,51 @@ Recovered within ½× to 1× the estimate: **18** of 90 for the AI estimate, 28 
 
 ## Notable Incidents
 
-<!-- BEGIN AUTO-DRAFT (Notable Incidents) — review, adapt into the entries below, then DELETE this entire block before merge -->
-_Auto-generated retrospective draft (gemma) — review for accuracy, adapt, then delete this block._
+### 1. api.hconeai.com down for most of a week
+**Affected**: Helicone — api.hconeai.com, and eu.api.helicone.ai for the last 2 days
+**Duration**: 163h 37m on api.hconeai.com
 
-### 1. Service degradation
-**Affected**: Fireworks AI
-**Duration**: ongoing
+Between 2 and 10 October, the status page's daily record marks api.hconeai.com down on 8 consecutive days, 6 of them for the whole day. These are entries reconstructed from that record, not incidents Helicone posted, so they carry no recovery time. Together with the EU endpoint they make up 186h 28m of Helicone's 189h 4m, a total that adds the 2 endpoints rather than counting the overlap once. AIWatch's own probe also recorded 1,958 HTTP 5xx answers from Helicone over the month.
 
-The service is currently experiencing ongoing degradation with the root cause identified but not yet fully remediated.
+### 2. Elevated Work Mode errors
+**Affected**: ChatGPT — Work mode
+**Duration**: 19h 7m
 
-### 2. Delayed usage data and budget enforcement
-**Affected**: OpenRouter
-**Duration**: 1d 14h
+Filed at minor impact on 5 October, the longest ChatGPT incident counted toward its downtime. It overlapped a 7h 3m entry from the same day, *"Elevated errors in ChatGPT conversations"*. *"Delayed Costs data in the Compliance API"* ran longer in 2 entries (70h 40m and 41h 45m), but their title names compliance and carries no error or outage wording, which AIWatch treats as a non-outage notice, so neither is counted in ChatGPT's 67h 31m.
 
-Usage monitoring and budget enforcement mechanisms experienced delays for over a day.
-
-### 3. Elevated 5xx Errors
+### 3. Elevated 5xx errors
 **Affected**: Deepgram
 **Duration**: 19h
 
-A major spike in 5xx server errors impacted service availability for 19 hours.
+Filed at major impact on 22 October, the only major entry among Deepgram's 8, and 19h of its 27h 8m total downtime this month. A 2h 26m entry, *"Elevated Latency and Errors for Batch STT"*, fell inside the same window.
 
-### 4. new thread failed on the latest desktop app version
-**Affected**: ChatGPT
-**Duration**: 6h 22m
+### 4. Delayed usage data and budget enforcement
+**Affected**: OpenRouter — usage data and budget enforcement
+**Duration**: 37h 54m
 
-Users were unable to initiate new threads specifically when using the latest desktop application version.
+Filed at minor impact, from 15 to 17 October. The title describes usage reporting and budget limits running late, not API requests failing. OpenRouter's only major entry, *"Video webhooks are not being called"*, lasted 2h 10m.
 
-### 5. DeepSeek 网页/API 部分中断（DeepSeek Web/API Partially Unavailable）
-**Affected**: DeepSeek API
-**Duration**: 4h 53m
-
-Critical partial unavailability affected both the web interface and the API.
-
-### 6. Elevated rate of 5xx in gcp-us-central1
-**Affected**: turbopuffer gcp-us-central1
+### 5. Elevated rate of 5xx in gcp-us-central1
+**Affected**: turbopuffer — gcp-us-central1
 **Duration**: 7h 27m
 
-A major increase in 5xx error rates was observed within the gcp-us-central1 region.
+turbopuffer's only incident of the month, filed at major impact on 8 October. It fell from Good 79 to Fair 69, most of it on Recovery, which this single 7h 27m entry set.
 
-<!-- END AUTO-DRAFT (Notable Incidents) -->
+### 6. DeepSeek Web/API partially unavailable
+**Affected**: DeepSeek API and DeepSeek App
+**Duration**: 4h 53m
 
-<!-- Top 5-6 notable incidents — the report's main narrative content. Place this
-     section in the narrative cluster (Incident Summary → Notable Incidents →
-     Observations) that follows the metrics cluster (Score → 30-Day Uptime →
-     API Response Time → Detection & RTT Degradation). Each entry: title with key duration,
-     affected component(s), and a short prose paragraph that explains scope +
-     remediation/mitigation.
-     Each entry must describe the ACTUAL EVENT — pull the real title / root cause from the archive's
-     incidentList (what broke, which component, the provider's own wording), NOT just "downtime was N
-     hours". And verify it is a genuine availability incident (see AUTHORING SELF-CHECK #3): if the
-     longest "incident" is a usage-limits / policy advisory, say so and do not frame it as an outage. -->
-
-### 1. [Title]
-**Affected**: <!-- Include region if applicable: e.g., "SpaceXSI API — EU (eu-west-1)" -->
-**Duration**:
-
-<!-- Description -->
+Filed at critical impact on 15 October, the longest critical-impact entry of the month. The same entry covers the web product and the API, so it appears in both DeepSeek rows of the Incident Summary.
 
 ---
 
 ## Observations
 
-<!-- BEGIN AUTO-DRAFT (Observations) — review, adapt into the bullets below, then DELETE this entire block before merge -->
-_Auto-generated retrospective draft (gemma) — review, adapt into prescriptive bullets, then delete this block._
-
-- Prioritize Modal or Kimi App for production workloads requiring high availability and rapid recovery.
-- Treat Cursor as a high-risk service for development workflows due to its degrading reliability score.
-- Implement robust fallback logic for Deepgram and ChatGPT to mitigate long average recovery times.
-- Monitor Fireworks AI closely and avoid using it for mission-critical tasks until the ongoing degradation is resolved.
-
-<!-- END AUTO-DRAFT (Observations) -->
-
 **This month's** per-service resilience deltas — what each service's data *newly* argues for. The evergreen, month-to-month-stable patterns (per-model monitoring, Voice-Agent isolation, key rotation, retry-timeout tuning, failover mechanics) live once in **[Resilience Patterns](../resilience/)** — link there, don't re-explain them. Each bullet ties THIS month's failure mode to the relevant pattern and adds only what's new.
 
-<!-- ROLE BOUNDARY — this section vs its neighbours (they blur; keep each to its ONE job):
-     • Recommendations   = the PICKS TABLE — WHO to use per use case. Only place for picks.
-     • Notable Incidents = the EVENT — what happened + why it mattered. DESCRIBE; do not prescribe.
-     • Incident Summary note = how to READ the counts (granularity; count ≠ reliability). Only home for that.
-     • ../resilience/ (Resilience Patterns) = the EVERGREEN, structural how-to-build guidance that holds
-       every month (per-model monitoring, Voice-Agent isolation, Gemini key rotation + dual monitoring,
-       fail over on your own tolerance, not the average recovery, coding-agent auto-failover). Stated ONCE there — do NOT re-lecture
-       it monthly; that cross-month repetition is exactly what this split fixes. New evergreen pattern? Add it
-       to that page, not here — following the MAINTENANCE curation rules at the top of ../resilience/
-       (evergreen + high-value only, one pattern per failure-mode, prune stale bullets on edit).
-     • Observations (here) = THIS MONTH'S DELTA only — the specific failure mode the month surfaced, tied to
-       the relevant Resilience pattern with a link. The only home for the month's actionable advice, so Notable
-       Incidents stays descriptive (don't end an incident with "keep a fallback" — put the delta here + link).
-     THE TEST for a bullet: would it read identically next month? If yes, it's evergreen — move it to
-     ../resilience/ and link. Every bullet must carry a DATE-TIED fact (this month X's worst was a 27h Y; a
-     single 72h Z) and point at the pattern, not restate the architecture. A partial-month / withheld-Score
-     CAVEAT (e.g. Character.AI) is a legitimate month-specific bullet too. -->
-
-
-- **[Service]**: <!-- THIS month's date-tied failure fact (e.g. "its worst incident was a 27h streaming-STT degradation; p75 the highest probed"), DEEP-linked to the relevant Resilience pattern ([Resilience → Deepgram](../resilience/#deepgram)). Do NOT re-explain the evergreen pattern — link it. -->
-- **[Service]**: <!-- 2-4 bullets total; only services whose THIS-MONTH data yields a new lesson. If a service's story is unchanged from a prior report, omit it (the pattern already lives in ../resilience/). -->
-<!-- A partial-month / withheld-Score CAVEAT bullet (e.g. Character.AI: why its Score is absent + how to read
-     its half-month counts) belongs here too — it's month-specific and not an evergreen pattern. -->
+- **Do not treat OpenRouter's budget limits as your only spending stop.** The notice in [Notable Incidents](#notable-incidents) item 4 names budget enforcement as delayed, so keep a spend check of your own on anything that bills per request.
+- **If a GLM 5.3 model is in your Fireworks AI route, keep a second model ready.** 24 of Fireworks AI's 69 October incidents name a GLM 5.3 model, including its longest at 5h 19m. Its count rose from 36 to 69 while its Score fell from Good 82 to Fair 67 — see [Resilience → Fireworks AI](../resilience/#fireworks-ai).
+- **Cursor's 2 longest entries overlapped on 29–30 October.** *"Investigating Service Degradation with VS Code Extensions"* (9h 35m) and *"Cloud Agent Degradation"* (7h 42m), both filed at minor impact; the shorter ran entirely inside the longer. If your fallback is another Cursor surface, plan for both being degraded at once, and set the switch point by how long you can tolerate it — see [Resilience → Retry / timeout tuning](../resilience/#retry--timeout-tuning-general).
 
 ---
 
@@ -730,7 +676,7 @@ _Auto-generated retrospective draft (gemma) — review, adapt into prescriptive 
 
 
 
-#### 1. [CVE-2026-86063: Claude Code is an agentic coding tool.](https://nvd.nist.gov/vuln/detail/CVE-2026-86063) · `high`
+#### 1. [CVE-2026-86063: Prior to 2.1.179, the Claude Code and Claude Desktop plugin installation flow runs git checkout for a marketplace-pinned commit without v...](https://nvd.nist.gov/vuln/detail/CVE-2026-86063) · `high`
 - **Source:** NVD
 - **Affected:** Claude Code
 - **Detected:** 2026-10-13

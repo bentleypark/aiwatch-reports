@@ -169,9 +169,9 @@
             },
             "incidents": 13,
             "countedIncidents": 10,
-            "avgResolutionMin": 130,
-            "totalDowntimeMin": 1300,
-            "longestIncidentMin": 393,
+            "avgResolutionMin": 195,
+            "totalDowntimeMin": 1945,
+            "longestIncidentMin": 901,
             "avgLatencyMs": 235,
             "p95LatencyMs": 333,
             "latencySpikes": 181,
@@ -189,15 +189,6 @@
                     "startedAt": "2026-10-06T00:40:32Z",
                     "resolvedAt": "2026-10-06T01:35:53Z",
                     "durationMin": 56,
-                    "finalStatus": "resolved",
-                    "impact": "minor"
-                },
-                {
-                    "id": "01M48Y8E81QAFF9XKVGE118E6X",
-                    "title": "Errors processing large PDFs in the Responses API",
-                    "startedAt": "2026-10-06T15:45:31Z",
-                    "resolvedAt": "2026-10-06T17:50:00Z",
-                    "durationMin": 125,
                     "finalStatus": "resolved",
                     "impact": "minor"
                 },
@@ -299,6 +290,15 @@
                     "durationMin": 242,
                     "finalStatus": "resolved",
                     "impact": "minor"
+                },
+                {
+                    "id": "01M48Y8E81QAFF9XKVGE118E6X",
+                    "title": "Errors processing large PDFs in the Responses API",
+                    "startedAt": "2026-10-06T05:00:00.000Z",
+                    "resolvedAt": "2026-10-06T17:50:00.000Z",
+                    "impact": "minor",
+                    "durationMin": 770,
+                    "finalStatus": "resolved"
                 }
             ],
             "components": [
@@ -810,13 +810,13 @@
             "score": 84,
             "grade": "good",
             "scoreConfidence": "high",
-            "monthlyScore": 83,
+            "monthlyScore": 82,
             "monthlyGrade": "good",
             "monthlyScoreConfidence": "high",
             "monthlyScoreBreakdown": {
                 "uptime": 39.8,
                 "incidents": 22,
-                "recovery": 13.6,
+                "recovery": 12.5,
                 "responsiveness": 8.1,
                 "speed": 5.4,
                 "stability": 2.7,
@@ -824,8 +824,8 @@
             },
             "incidents": 3,
             "countedIncidents": 3,
-            "avgResolutionMin": 136,
-            "totalDowntimeMin": 409,
+            "avgResolutionMin": 143,
+            "totalDowntimeMin": 429,
             "longestIncidentMin": 366,
             "avgLatencyMs": 320,
             "p95LatencyMs": 439,
@@ -848,15 +848,6 @@
                     "impact": "minor"
                 },
                 {
-                    "id": "01M4Q2YY67TVYM451RE835DJAK",
-                    "title": "GroqCloud Console Errors Affecting Multiple Regions",
-                    "startedAt": "2026-10-12T03:37:05Z",
-                    "resolvedAt": "2026-10-12T04:00:32Z",
-                    "durationMin": 24,
-                    "finalStatus": "resolved",
-                    "impact": "minor"
-                },
-                {
                     "id": "01M4RNBH8R850TCY7FTW0VBJ1T",
                     "title": "Model Performance or Availability Issue",
                     "startedAt": "2026-10-12T18:17:47Z",
@@ -864,6 +855,15 @@
                     "durationMin": 19,
                     "finalStatus": "resolved",
                     "impact": "major"
+                },
+                {
+                    "id": "01M4Q2YY67TVYM451RE835DJAK",
+                    "title": "GroqCloud Console Errors Affecting Multiple Regions",
+                    "startedAt": "2026-10-12T03:17:00.000Z",
+                    "resolvedAt": "2026-10-12T04:00:32.000Z",
+                    "impact": "minor",
+                    "durationMin": 44,
+                    "finalStatus": "resolved"
                 }
             ],
             "components": [
@@ -2834,22 +2834,22 @@
             "score": 49,
             "grade": "degrading",
             "scoreConfidence": "medium",
-            "monthlyScore": 49,
+            "monthlyScore": 50,
             "monthlyGrade": "degrading",
             "monthlyScoreConfidence": "medium",
             "monthlyScoreBreakdown": {
                 "uptime": null,
-                "incidents": 16.6,
+                "incidents": 17.1,
                 "recovery": 10.3,
                 "responsiveness": 2.4,
                 "speed": 0.1,
                 "stability": 2.3,
                 "responsivenessStatus": "available"
             },
-            "incidents": 9,
-            "countedIncidents": 8,
-            "avgResolutionMin": 205,
-            "totalDowntimeMin": 1638,
+            "incidents": 8,
+            "countedIncidents": 7,
+            "avgResolutionMin": 233,
+            "totalDowntimeMin": 1628,
             "longestIncidentMin": 1140,
             "avgLatencyMs": 2412,
             "p95LatencyMs": 3540,
@@ -2862,15 +2862,6 @@
             "p50LatencyMs": 1834,
             "cvCombined": 0.73,
             "incidentList": [
-                {
-                    "id": "thyrbpkl5z0f",
-                    "title": "Elevated API errors",
-                    "startedAt": "2026-10-01T13:18:07.902Z",
-                    "resolvedAt": "2026-09-30T19:39:04.000Z",
-                    "durationMin": 10,
-                    "finalStatus": "resolved",
-                    "impact": "minor"
-                },
                 {
                     "id": "96d8tjmxg80m",
                     "title": "Elevated errors for Flux TTS",
@@ -4306,13 +4297,13 @@
             "score": 77,
             "grade": "good",
             "scoreConfidence": "high",
-            "monthlyScore": 78,
+            "monthlyScore": 77,
             "monthlyGrade": "good",
             "monthlyScoreConfidence": "high",
             "monthlyScoreBreakdown": {
                 "uptime": 39.5,
                 "incidents": 22.8,
-                "recovery": 12.4,
+                "recovery": 11,
                 "responsiveness": 3.7,
                 "speed": 0.2,
                 "stability": 3.5,
@@ -4320,9 +4311,9 @@
             },
             "incidents": 4,
             "countedIncidents": 4,
-            "avgResolutionMin": 45,
-            "totalDowntimeMin": 178,
-            "longestIncidentMin": 59,
+            "avgResolutionMin": 69,
+            "totalDowntimeMin": 274,
+            "longestIncidentMin": 91,
             "avgLatencyMs": 2049,
             "p95LatencyMs": 2614,
             "latencySpikes": 49,
@@ -4335,24 +4326,6 @@
             "cvCombined": 0.522,
             "incidentList": [
                 {
-                    "id": "01M59SQX711PHWS3C697ZQN8NH",
-                    "title": "Degraded public API performance",
-                    "startedAt": "2026-10-19T10:01:32Z",
-                    "resolvedAt": "2026-10-19T10:46:14Z",
-                    "durationMin": 45,
-                    "finalStatus": "resolved",
-                    "impact": "minor"
-                },
-                {
-                    "id": "01M5D0AE6TJDT4W664FE4AABET",
-                    "title": "Degraded data serving in EU",
-                    "startedAt": "2026-10-20T15:54:14Z",
-                    "resolvedAt": "2026-10-20T16:20:00Z",
-                    "durationMin": 26,
-                    "finalStatus": "resolved",
-                    "impact": "minor"
-                },
-                {
                     "id": "01M5D492RJ0NNWGAG1JFF9HZ0X",
                     "title": "Degraded performance in Halo (Langfuse Assistant)",
                     "startedAt": "2026-10-20T17:03:23Z",
@@ -4362,13 +4335,31 @@
                     "impact": null
                 },
                 {
+                    "id": "01M5D0AE6TJDT4W664FE4AABET",
+                    "title": "Degraded data serving in EU",
+                    "startedAt": "2026-10-20T15:20:00.000Z",
+                    "resolvedAt": "2026-10-20T16:20:00.000Z",
+                    "impact": "minor",
+                    "durationMin": 60,
+                    "finalStatus": "resolved"
+                },
+                {
                     "id": "01M5EPTJX79TDVMB07KQV902HH",
                     "title": "Slow trace data retirival across API and UI in EU",
-                    "startedAt": "2026-10-21T07:46:46Z",
-                    "resolvedAt": "2026-10-21T08:45:40Z",
-                    "durationMin": 59,
-                    "finalStatus": "resolved",
-                    "impact": "minor"
+                    "startedAt": "2026-10-21T07:15:00.000Z",
+                    "resolvedAt": "2026-10-21T08:45:40.000Z",
+                    "impact": "minor",
+                    "durationMin": 91,
+                    "finalStatus": "resolved"
+                },
+                {
+                    "id": "01M59SQX711PHWS3C697ZQN8NH",
+                    "title": "Degraded public API performance",
+                    "startedAt": "2026-10-19T09:31:38.842Z",
+                    "resolvedAt": "2026-10-19T10:46:14.000Z",
+                    "impact": "minor",
+                    "durationMin": 75,
+                    "finalStatus": "resolved"
                 }
             ],
             "components": [
@@ -4744,8 +4735,8 @@
             },
             "incidents": 28,
             "countedIncidents": 21,
-            "avgResolutionMin": 187,
-            "totalDowntimeMin": 3932,
+            "avgResolutionMin": 193,
+            "totalDowntimeMin": 4051,
             "longestIncidentMin": 1147,
             "avgLatencyMs": null,
             "p95LatencyMs": null,
@@ -4926,15 +4917,6 @@
                     "impact": "minor"
                 },
                 {
-                    "id": "01M506BA4XRSWH7THR53HQGN3Z",
-                    "title": "Widespread feature degradation",
-                    "startedAt": "2026-10-15T16:29:26Z",
-                    "resolvedAt": "2026-10-15T18:56:00Z",
-                    "durationMin": 147,
-                    "finalStatus": "resolved",
-                    "impact": "major"
-                },
-                {
                     "id": "01M5A5S1ATN3QB2WCHQ3VDZC81",
                     "title": "File Download errors",
                     "startedAt": "2026-10-19T13:31:52Z",
@@ -5005,6 +4987,15 @@
                     "durationMin": 96,
                     "finalStatus": "resolved",
                     "impact": "minor"
+                },
+                {
+                    "id": "01M506BA4XRSWH7THR53HQGN3Z",
+                    "title": "Widespread feature degradation",
+                    "startedAt": "2026-10-15T14:30:00.000Z",
+                    "resolvedAt": "2026-10-15T18:56:00.000Z",
+                    "impact": "major",
+                    "durationMin": 266,
+                    "finalStatus": "resolved"
                 }
             ],
             "components": [
