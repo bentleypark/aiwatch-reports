@@ -30,7 +30,7 @@ published: true
 
 Structural guidance for building reliably on the services AIWatch monitors. These patterns are properties of each service's architecture, so they hold month to month — the monthly reports' **Observations** point here and add only what's *new* that month. Read a report's Observations for this month's specific failure mode; read this page for how to build against it.
 
-<small>_Last reviewed: 2026-09_</small>
+<small>_Last reviewed: 2026-10_</small>
 
 **Jump to:** [LLM APIs](#llm-apis) · [Voice / transcription](#voice--transcription) · [Cross-cutting patterns](#cross-cutting-patterns)
 
@@ -40,22 +40,26 @@ Structural guidance for building reliably on the services AIWatch monitors. Thes
 
 ### Anthropic (Claude API, Claude Code, claude.ai)
 
-- **Monitor the per-model components individually**, not the aggregated incident count across them. Single-model traffic isn't well represented by the combined total, and retry / failover decisions need per-model granularity.
+- **Read the model named in each incident title**, not the aggregated incident count. status.claude.com has no per-model components, so the title is where the model appears. Single-model traffic isn't well represented by the combined total, and retry / failover decisions need per-model granularity.
 - **The three surfaces share Anthropic infrastructure and can fail together** — you can't fail over from one Anthropic surface to another. For real redundancy, pair Anthropic with a **non-Anthropic** provider, not with itself.
 
 ### Gemini
 
-- **Prefer long-lived keys with a rotation cadence ≥ monthly** — newly-created keys have been the affected scope in past incidents.
-- **Monitor BOTH gcloud Vertex and AI Studio** — they don't always agree, and direct-API outages often surface on AI Studio first.
-- **Gemini incidents are rare but long** — design for graceful degradation (retries + a non-streaming fallback path), not fast recovery.
+- **Don't cut over to a freshly created key during an incident** — newly created keys have been the affected scope in a past incident. Create the replacement key ahead of time and keep the old key active until the new one is verified.
+- **Watch AI Studio status for the Gemini API** — Gemini API incidents are published there. Watch the gcloud Vertex feed too only if you call Vertex; the two don't always agree.
+- **Gemini incidents are rare but long** — design for graceful degradation (retries with exponential backoff, plus a fallback for the specific feature you depend on, such as batch or context caching), not fast recovery.
+
+### Fireworks AI
+
+- **Keep a second serverless model on Fireworks AI as the first fallback.** Most Fireworks AI incidents name a single model, and which model it is changes over time; an incident on one model rarely coincides with one on another. Some incidents affect several models at once, so a second provider remains the backstop. Serverless models can be removed after at least 2 weeks' notice, so check that your second model is still offered.
 
 ## Voice / transcription
 
 ### Deepgram
 
-- **The Voice Agent carries an upstream-LLM dependency.** The longest Deepgram incidents trace back to that surface, so a single-LLM Voice Agent setup takes the full upstream blast radius — **configure multiple LLM providers for failover**.
+- **The Voice Agent carries an upstream-LLM dependency.** Deepgram's longest incidents have been upstream-LLM failures on the Voice Agent, so a single-LLM Voice Agent setup takes the full upstream blast radius — **configure multiple LLM providers for failover** (the Voice Agent's `think` setting accepts an ordered list of providers).
 - **Isolate the Voice Agent from your core STT/TTS** so an upstream-LLM incident can't take down basic transcription.
-- **Real-time transcription is a hot path** — route it behind a **degradation-aware fallback** to a second provider. A latency degradation alone (not only a hard outage) stalls real-time audio.
+- **Real-time transcription is a hot path** — route it behind a **degradation-aware fallback** to a second provider. Deepgram has posted latency-only incidents on streaming STT, so trigger the fallback on degradation, not only on errors.
 
 ---
 
@@ -66,4 +70,4 @@ Patterns that apply across services, not tied to one provider.
 ### Retry / timeout tuning (general)
 
 - **Don't plan fail-over around the average recovery time.** The *Longest* incident column shows how long a degraded window can actually last — days, at times — so set the point where you switch providers by how long you can tolerate degradation, not by when you expect the provider to recover. Retries and client timeouts cover a short blip, not a window that long.
-- **Standard exponential backoff with a sub-minute initial retry** absorbs the flap pattern some status pages show (e.g. Together AI, Mistral).
+- **Exponential backoff on 429 / 5xx covers seconds, not an incident.** Together AI and Mistral both document it, but their incidents typically last minutes to tens of minutes, so route to a second model or provider rather than retrying longer.
