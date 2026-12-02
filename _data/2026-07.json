@@ -2483,9 +2483,9 @@
             "monthlyScore": 88,
             "monthlyGrade": "good",
             "monthlyScoreConfidence": "high",
-            "incidents": 2,
-            "avgResolutionMin": 16,
-            "totalDowntimeMin": 31,
+            "incidents": 1,
+            "avgResolutionMin": 30,
+            "totalDowntimeMin": 30,
             "longestIncidentMin": 30,
             "avgLatencyMs": 449,
             "p95LatencyMs": 554,
@@ -2501,17 +2501,18 @@
                     "durationMin": 30,
                     "finalStatus": "resolved",
                     "impact": null
-                },
-                {
-                    "id": "rNB9qLkp-dOw",
-                    "title": "Erroneous outage status",
-                    "startedAt": "2026-07-23T21:17:36.517Z",
-                    "resolvedAt": "2026-07-23T21:17:36.595Z",
-                    "durationMin": 1,
-                    "finalStatus": "resolved",
-                    "impact": null
                 }
-            ]
+            ],
+            "countedIncidents": 1,
+            "monthlyScoreBreakdown": {
+                "uptime": 40,
+                "incidents": 25,
+                "recovery": 15,
+                "responsiveness": 8.3,
+                "speed": 3.9,
+                "stability": 4.4,
+                "responsivenessStatus": "available"
+            }
         },
         "elevenlabs": {
             "uptime": 97.14,
