@@ -64,6 +64,7 @@ const NAME_HISTORY = {
   ],
   windsurf: [{ until: '2026-08', name: 'Windsurf' }, { name: 'Windsurf (Devin Desktop)' }],
   groq: [{ until: '2026-10', name: 'Groq Cloud' }, { name: 'GroqCloud' }],
+  cursor: [{ until: '2026-12', name: 'Cursor' }, { name: 'Grok Build (Cursor)' }],
 }
 
 function nameForMonth(id, monthKey, meta) {
