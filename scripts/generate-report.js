@@ -2463,17 +2463,17 @@ function canonicalizeToLexicon(name, lexicon) {
 }
 
 // Which lexicon names appear in `text` (whole-name, boundary-guarded so "Codex"
-// doesn't match inside another word). Order-preserving, de-duplicated.
+// doesn't match inside another word). Longer names are matched and removed first, so
+// "Grok" is not found inside "Grok Build (Cursor)". Lexicon order, de-duplicated.
 function subjectsInText(text, lexicon) {
-  const seen = new Set()
-  const out = []
-  for (const name of lexicon) {
-    const key = normSubject(name)
-    if (seen.has(key)) continue
-    const re = new RegExp(`(?<![\\w])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w])`, 'i')
-    if (re.test(text)) { seen.add(key); out.push(name) }
+  const found = new Set()
+  let rest = text
+  for (const name of [...lexicon].sort((a, b) => b.length - a.length)) {
+    const re = new RegExp(`(?<![\\w])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w])`, 'gi')
+    const next = rest.replace(re, '\n')
+    if (next !== rest) { found.add(normSubject(name)); rest = next }
   }
-  return out
+  return lexicon.filter(name => found.delete(normSubject(name)))
 }
 
 // Subjects of the Summary "High incident count" bullet — the proven recurrence.
@@ -2488,8 +2488,9 @@ function highIncidentBulletSubjects(summaryTxt, lexicon) {
   if (!m) return []
   const out = []
   const seen = new Set()
-  for (const nm of m[1].matchAll(/([A-Z][A-Za-z0-9.&()/-]*(?:\s+[A-Z0-9][A-Za-z0-9.&()/-]*)*)\s*\(/g)) {
-    const name = canonicalizeToLexicon(nm[1].trim(), lexicon)
+  for (const nm of m[1].matchAll(/([A-Z][A-Za-z0-9.&()/-]*(?:\s+[A-Z0-9][A-Za-z0-9.&()/-]*)*)(\s*\([^()]*\))?\s*\(/g)) {
+    const withParen = nm[2] && lexicon.find(l => normSubject(l) === normSubject(nm[1] + nm[2]))
+    const name = withParen || canonicalizeToLexicon(nm[1].trim(), lexicon)
     const key = normSubject(name)
     if (name && !seen.has(key)) { seen.add(key); out.push(name) }
   }
@@ -2576,17 +2577,19 @@ function keyInsightSubjects(keyInsightTxt, lexicon) {
 }
 
 // Service subjects named on `**Affected**:` lines in the Notable Incidents section.
-// "(also Claude Code, claude.ai)" is expanded to its service list; every other
-// parenthetical is descriptive prose and dropped. Results are filtered to the report's
-// own service lexicon so incident-description noise ("newly-created keys") never leaks
-// in as a subject.
+// "(also Claude Code, claude.ai)" is expanded to its service list; a trailing
+// parenthetical is dropped unless it is part of a lexicon name; what follows " — " is
+// scope. Results are filtered to the report's own service lexicon so incident-description
+// noise ("newly-created keys") never leaks in as a subject.
 function affectedSubjects(notableTxt, lexicon) {
   const known = new Map(lexicon.map(n => [normSubject(n), n]))
   const out = []
   const seen = new Set()
   for (const m of notableTxt.matchAll(/^\s*\*\*Affected:?\*\*:?\s*(.+)$/gim)) {
-    const expanded = m[1].replace(/\(also\s+([^)]*)\)/gi, ', $1').replace(/\([^)]*\)/g, '')
-    for (const part of expanded.split(/\s*(?:&|,|\band\b)\s*/i)) {
+    const named = m[1].split(/\s+—\s+(?![^()]*\))/)[0]
+    const expanded = named.replace(/\(also\s+((?:[^()]|\([^()]*\))*)\)/gi, ', $1')
+    for (let part of expanded.split(/\s*(?:&|,|\band\b)(?![^()]*\))\s*/i)) {
+      while (!known.has(normSubject(part)) && /\([^()]*\)\s*$/.test(part)) part = part.replace(/\([^()]*\)\s*$/, '')
       const canon = known.get(normSubject(part))
       if (canon && !seen.has(normSubject(canon))) { seen.add(normSubject(canon)); out.push(canon) }
     }
