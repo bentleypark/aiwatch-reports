@@ -1240,6 +1240,10 @@ test('projectServiceMeta keeps `group` — the one-line silent kill of the whole
   assert.equal(buildServiceBreakdown(bdList(['claude']), out), '1 LLM API')
 })
 
+test('a retired service is still counted in its own group, not as "other" (aiwatch#2127)', () => {
+  assert.equal(buildServiceBreakdown(bdList(['characterai']), projectServiceMeta([])), '1 AI app')
+})
+
 test('emitBreakdownWarnings is silent when every service is grouped, loud when not (aiwatch-reports#98)', () => {
   const orig = console.warn; const seen = []
   console.warn = m => seen.push(m)

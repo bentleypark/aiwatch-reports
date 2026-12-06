@@ -860,6 +860,20 @@ test('heatmapRows gives every archived service a row, including ones no hand-kep
   assert.deepStrictEqual([...ids].sort(), ['claude', 'claudecode', 'fishaudio', 'grok', 'kimi'])
 })
 
+test('a retired service keeps its name and group, so a month that listed it still renders (aiwatch#2127)', () => {
+  const live = projectServiceMeta(STATUS_SERVICES)
+  assert.equal(live.characterai.name, 'Character.AI')
+  assert.equal(live.characterai.group, 'apps')
+  assert.deepStrictEqual(heatmapRows(['claude', 'characterai'], live, '2026-11').map(r => r.name), ['Claude API', 'Character.AI'])
+})
+
+test('a service that comes back keeps its live entry, and an empty archive falls back to live services only (aiwatch#2127)', () => {
+  const back = projectServiceMeta([...STATUS_SERVICES, { id: 'characterai', name: 'Character.AI 2', category: 'app', group: 'apps' }])
+  assert.equal(back.characterai.name, 'Character.AI 2')
+  assert.ok(heatmapRows([], back, '2026-12').some(r => r.id === 'characterai'))
+  assert.ok(!heatmapRows([], projectServiceMeta(STATUS_SERVICES), '2026-12').some(r => r.id === 'characterai'))
+})
+
 test('heatmapRows leaves out services added after the month (aiwatch-reports#63)', () => {
   const ids = heatmapRows(['claude', 'openai'], META, '2026-06').map(r => r.id)
   assert.deepStrictEqual(ids, ['claude', 'openai'])
