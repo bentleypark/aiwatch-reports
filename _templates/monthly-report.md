@@ -247,13 +247,13 @@ These p75 figures are a network-latency reference: direct API-endpoint round-tri
      THE TEST for a bullet: would it read identically next month? If yes, it's evergreen — move it to
      ../resilience/ and link. Every bullet must carry a DATE-TIED fact (this month X's worst was a 27h Y; a
      single 72h Z) and point at the pattern, not restate the architecture. A partial-month / withheld-Score
-     CAVEAT (e.g. Character.AI) is a legitimate month-specific bullet too. -->
+     CAVEAT (e.g. a service whose status source went dark mid-month) is a legitimate month-specific bullet too. -->
 
 
 - **[Service]**: <!-- THIS month's date-tied failure fact (e.g. "its worst incident was a 27h streaming-STT degradation; p75 the highest probed"), DEEP-linked to the relevant Resilience pattern ([Resilience → Deepgram](../resilience/#deepgram)). Do NOT re-explain the evergreen pattern — link it. -->
 - **[Service]**: <!-- 2-4 bullets total; only services whose THIS-MONTH data yields a new lesson. If a service's story is unchanged from a prior report, omit it (the pattern already lives in ../resilience/). -->
-<!-- A partial-month / withheld-Score CAVEAT bullet (e.g. Character.AI: why its Score is absent + how to read
-     its half-month counts) belongs here too — it's month-specific and not an evergreen pattern. -->
+<!-- A partial-month / withheld-Score CAVEAT bullet (e.g. a service whose status source went dark: why its Score is absent + how to read
+     its partial-month counts) belongs here too — it's month-specific and not an evergreen pattern. -->
 
 ---
 
