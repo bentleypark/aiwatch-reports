@@ -2,7 +2,7 @@
 layout: page
 title: "November 2026 AI Reliability Report"
 description: "Monthly reliability report for 51 AI services including OpenAI, Anthropic Claude, Gemini, Amazon Bedrock, Pinecone, and more. Uptime, incidents, and AIWatch Score rankings."
-date: 2026-12-02
+date: 2026-12-07
 published: false
 ---
 
@@ -60,8 +60,8 @@ published: false
 <tbody>
 <tr data-service="claudecode"><td>Claude Code</td><td>8</td><td>12</td><td>▼ 4</td><td>2h 29m · 13 November</td></tr>
 <tr data-service="codex"><td>Codex</td><td>4</td><td>7</td><td>▼ 3</td><td>21h 41m · 25 November</td></tr>
-<tr data-service="cursor"><td>Cursor</td><td>8</td><td>24</td><td>▼ 16</td><td>150h 53m · 19 November</td></tr>
 <tr data-service="copilot"><td>GitHub Copilot</td><td>10</td><td>3</td><td>▲ 7</td><td>1h 17m · 4 November</td></tr>
+<tr data-service="cursor"><td>Grok Build (Cursor)</td><td>8</td><td>24</td><td>▼ 16</td><td>150h 53m · 19 November</td></tr>
 <tr data-service="junie"><td>Junie</td><td>0</td><td>0</td><td>±0</td><td>—</td></tr>
 <tr data-service="kimicode"><td>Kimi Code</td><td>24</td><td>—</td><td>new</td><td>7h 41m · 1 November</td></tr>
 <tr data-service="windsurf"><td>Windsurf (Devin Desktop)</td><td>1</td><td>0</td><td>▲ 1</td><td>1h 40m · 16 November</td></tr>
@@ -101,8 +101,8 @@ published: false
 <tbody>
 <tr data-service="claudecode"><td>Claude Code</td><td>8</td><td>12</td><td>▼ 4</td><td>2시간 29분 · 11월 13일</td></tr>
 <tr data-service="codex"><td>Codex</td><td>4</td><td>7</td><td>▼ 3</td><td>21시간 41분 · 11월 25일</td></tr>
-<tr data-service="cursor"><td>Cursor</td><td>8</td><td>24</td><td>▼ 16</td><td>150시간 53분 · 11월 19일</td></tr>
 <tr data-service="copilot"><td>GitHub Copilot</td><td>10</td><td>3</td><td>▲ 7</td><td>1시간 17분 · 11월 4일</td></tr>
+<tr data-service="cursor"><td>Grok Build (Cursor)</td><td>8</td><td>24</td><td>▼ 16</td><td>150시간 53분 · 11월 19일</td></tr>
 <tr data-service="junie"><td>Junie</td><td>0</td><td>0</td><td>±0</td><td>—</td></tr>
 <tr data-service="kimicode"><td>Kimi Code</td><td>24</td><td>—</td><td>새로 추가</td><td>7시간 41분 · 11월 1일</td></tr>
 <tr data-service="windsurf"><td>Windsurf (Devin Desktop)</td><td>1</td><td>0</td><td>▲ 1</td><td>1시간 40분 · 11월 16일</td></tr>
@@ -120,6 +120,7 @@ published: false
 _Narrative repeated vs prior months — lead with the month-over-month change or a fresh lens, then delete this block._
 
 - ⚠️ **Hugging Face** — led a Key Insight pattern in 2 of the last 3 published months (2026-08, 2026-10) + this month (2026-11). (last month 0 → this month 1) → Reframe around the change or pick a fresh lens.
+- ⚠️ **Black Forest Labs (FLUX)** — led Notable Incidents in 2 of the last 3 published months (2026-08, 2026-09) + this month (2026-11). (last month 0 → this month 3) → Reframe around the change or pick a fresh lens.
 
 <!-- END RECURRENCE CHECK -->
 
@@ -131,15 +132,15 @@ _Score change by component vs last month, largest first. A figure written beside
 - **Replicate** 76 → 49 (−27): Recovery −23.0, Incidents −8.8, Responsiveness (latency) +5.0
 - **Helicone** 61 → 86 (+25): not comparable by component — the two months score different components
 - **claude.ai** 80 → 62 (−18): Incidents −9.0, Uptime −5.6, Recovery −2.7
+- **SpaceXSI API** 76 → 60 (−16): Recovery −18.3, Responsiveness (latency) +6.8, Incidents −4.0
 - **ElevenLabs** 55 → 71 (+16): not comparable by component — the two months score different components
 - **turbopuffer** 69 → 85 (+16): Recovery +8.2, Incidents +4.5, Uptime +2.6, Responsiveness (latency) +1.3
-- **Cursor** 43 → 58 (+15): Incidents +10.5, Responsiveness (latency) +2.5, Recovery +1.5
+- **Grok Build (Cursor)** 43 → 58 (+15): Incidents +10.5, Responsiveness (latency) +2.5, Recovery +1.5
 - **Twelve Labs** 77 → 64 (−13): Uptime −10.2, Incidents −3.7, Responsiveness (latency) +1.8, Recovery −0.3
 - **Codex** 75 → 62 (−13): Recovery −8.8, Uptime −5.9, Incidents +1.4, Responsiveness (latency) +0.5
 - **OpenAI API** 71 → 82 (+11): Uptime +7.1, Incidents +2.4, Recovery +1.3, Responsiveness (latency) +0.5
 - **Gemini API** 74 → 84 (+10): Recovery +8.3, Incidents +1.2, Responsiveness (latency) ±0
 - **GroqCloud** 82 → 91 (+9): Incidents +3.0, Responsiveness (latency) +2.8, Recovery +2.5, Uptime +0.2
-- **SpaceXSI API** 76 → 83 (+7): Responsiveness (latency) +6.8, Incidents ±0, Recovery ±0
 - **Perplexity** 83 → 90 (+7): Responsiveness (latency) +3.8, Recovery +2.1, Incidents +0.7, Uptime +0.2
 - **Voyage AI** 79 → 86 (+7): Incidents +2.4, Recovery +2.0, Responsiveness (latency) +2.0, Uptime +0.2
 - **Langfuse** 77 → 84 (+7): Recovery +4.0, Incidents +2.2, Uptime +0.5, Responsiveness (latency) +0.4
@@ -185,7 +186,7 @@ _Auto-generated narrative draft — English only; translate for the KO `<details
 
 **Average resolution time**: Fastest — Jina AI (12m avg). Slowest — Black Forest Labs (FLUX) (236h 19m avg).
 
-> _Ranking language above excludes Gemini API, SpaceXSI API, Amazon Bedrock, Replicate, Cursor — no official uptime, so their Score is not on the same scale and they are ranked in their own table (aiwatch-reports#106). Services excluded from the ranking entirely are named in the note above the Score table. Name any of them by hand if the month warrants it._
+> _Ranking language above excludes Gemini API, SpaceXSI API, Amazon Bedrock, Replicate, Grok Build (Cursor) — no official uptime, so their Score is not on the same scale and they are ranked in their own table (aiwatch-reports#106). Services excluded from the ranking entirely are named in the note above the Score table. Name any of them by hand if the month warrants it._
 
 <!-- END AUTO-DRAFT -->
 
@@ -231,7 +232,7 @@ _Auto-generated narrative draft — English only; translate for the KO `<details
 
 ## Key Insight
 
-November 2026 showed a clear divide: Junie, Windsurf (Devin Desktop), and Modal remained highly stable, while Black Forest Labs (FLUX) (37) experienced the most challenges. 35 out of 51 services recorded at least one incident, with a combined downtime of 1473h 20m.
+November 2026 showed a clear divide: Junie, Windsurf (Devin Desktop), and Modal remained highly stable, while Black Forest Labs (FLUX) (37) experienced the most challenges. 36 out of 51 services recorded at least one incident, with a combined downtime of 1487h 16m.
 
 - **Pattern 1**:
 - **Pattern 2**:
@@ -264,7 +265,7 @@ AIWatch Score direction over the last 3 months (2026-09 → 2026-11). The lines 
 - 🔻 **Black Forest Labs (FLUX)** — Score 70 → 84 → 37 (−33) · **MTTR 13h 23m → — → 236h 19m (+222h 56m)** · downtime 26h 46m → — → 472h 37m (+445h 51m)
 - 🔺 **Hugging Face** — Score 66 → 86 → 84 (+18) · **MTTR 71h 54m → — → 2h 16m (−69h 38m)** · downtime 149h 6m → — → 2h 16m (−146h 50m)
 - 🔻 **claude.ai** — Score 78 → 80 → 62 (−16) · **MTTR 1h 11m → 1h 14m → 44h 28m (+43h 17m)** · downtime 10h 35m → 16h 4m → 311h 14m (+300h 39m)
-- 🔻 **Cursor** — Score 64 → 43 → 58 (−6) · **MTTR 1h 22m → 1h 56m → 25h 48m (+24h 26m)** · downtime 27h 21m → 40h 30m → 180h 37m (+153h 16m)
+- 🔻 **Grok Build (Cursor)** — Score 64 → 43 → 58 (−6) · **MTTR 1h 22m → 1h 56m → 25h 48m (+24h 26m)** · downtime 27h 21m → 40h 30m → 180h 37m (+153h 16m)
 - 🔻 **OpenRouter** — Score 78 → 70 → 68 (−10) · **MTTR 1h 37m → 9h 31m → 23h 3m (+21h 26m)** · downtime 4h 50m → 47h 37m → 23h 3m (+18h 13m)
 
 ---
@@ -330,9 +331,9 @@ Combines four components — Uptime (40%), Incident affected days (25%), Recover
 | Rank | Service | Score | Grade | Why |
 |---|---|---|---|---|
 | 1 | Gemini API | 84 | Good | Zero incidents — lost 16 points on Responsiveness (latency) |
-| 2 | SpaceXSI API | 83 | Good | Zero incidents — lost 17 points on Responsiveness (latency) |
-| 3 | Amazon Bedrock | 74 | Fair | Zero incidents — lost 26 points on Responsiveness (latency) |
-| 4 | Cursor | 58 | Fair | 8 incidents, avg 25h 48m over 7 |
+| 2 | Amazon Bedrock | 74 | Fair | Zero incidents — lost 26 points on Responsiveness (latency) |
+| 3 | SpaceXSI API | 60 | Fair | 1 incident, 13h 56m |
+| 4 | Grok Build (Cursor) | 58 | Fair | 8 incidents, avg 25h 48m over 7 |
 | 5 | Replicate | 49 | Degrading | 6 incidents, avg 13h 58m over 5 |
 
 **Grade scale**: Excellent (90+) · Good (75+) · Fair (55+) · Degrading (40+) · Unstable (<40)
@@ -397,7 +398,7 @@ Uptime computed by AIWatch — never a copy of the percentage a provider display
 </tbody>
 </table>
 
-*Amazon Bedrock, Azure OpenAI, Character.AI, Cursor, Gemini API, Grok, Grok Bot, Replicate, and SpaceXSI API do not publish a comparable uptime percentage on their status pages — they're excluded from this table for that reason. (SpaceXSI API's [status page](https://status.x.ai) does expose per-endpoint live success rates measured since its monitoring system's last restart, but those numbers are not directly comparable to the figures above.)*
+*Amazon Bedrock, Azure OpenAI, Character.AI, Gemini API, Grok, Grok Bot, Grok Build (Cursor), Replicate, and SpaceXSI API do not publish a comparable uptime percentage on their status pages — they're excluded from this table for that reason. (SpaceXSI API's [status page](https://status.x.ai) does expose per-endpoint live success rates measured since its monitoring system's last restart, but those numbers are not directly comparable to the figures above.)*
 
 ---
 
@@ -415,7 +416,7 @@ Uptime computed by AIWatch — never a copy of the percentage a provider display
 | Codex | Codex Web | 97.37% | 4 |
 | Runway | App | 98.49% | 3 |
 | ElevenLabs | Speech to Text | 99.19% | 8 |
-| Cursor | Origin | 99.25% | 8 |
+| Grok Build (Cursor) | Origin | 99.25% | 8 |
 | Pinecone | Index Management | 99.53% | 5 |
 | GitHub Copilot | Copilot AI Model Providers | 99.61% | 2 |
 | Deepgram | TTS Streaming API | 99.68% | 8 |
@@ -470,7 +471,7 @@ Uptime computed by AIWatch — never a copy of the percentage a provider display
 | Black Forest Labs (FLUX) | 387 ms | 0.60 |
 | AssemblyAI | 399 ms | 0.76 |
 | turbopuffer | 423 ms | 0.87 |
-| Cursor | 482 ms | 0.85 |
+| Grok Build (Cursor) | 482 ms | 0.85 |
 | Twelve Labs | 484 ms | 0.60 |
 | Amazon Bedrock | 531 ms | 0.92 |
 | Luma (Dream Machine) | 534 ms | 0.95 |
@@ -523,7 +524,7 @@ These p75 figures are a network-latency reference: direct API-endpoint round-tri
 | 27 | Black Forest Labs (FLUX) | 512 |
 | 28 | AssemblyAI | 610 |
 | 29 | turbopuffer | 631 |
-| 30 | Cursor | 654 |
+| 30 | Grok Build (Cursor) | 654 |
 | 31 | Speechmatics | 661 |
 | 32 | Amazon Bedrock | 676 |
 | 33 | Luma (Dream Machine) | 679 |
@@ -626,7 +627,7 @@ Recovered within ½× to 1× the estimate: **21** of 78 for the AI estimate, 19 
 <tbody>
 <tr><td>Black Forest Labs (FLUX)</td><td>3</td><td>472h 37m (383h 21m)</td><td class="hide-mobile">383h 21m</td><td class="hide-mobile">236h 19m over 2</td></tr>
 <tr><td>claude.ai</td><td>15</td><td>311h 14m (164h 35m)</td><td class="hide-mobile">164h 35m</td><td class="hide-mobile">44h 28m over 7</td></tr>
-<tr><td>Cursor</td><td>8</td><td>180h 37m (150h 53m)</td><td class="hide-mobile">150h 53m</td><td class="hide-mobile">25h 48m over 7</td></tr>
+<tr><td>Grok Build (Cursor)</td><td>8</td><td>180h 37m (150h 53m)</td><td class="hide-mobile">150h 53m</td><td class="hide-mobile">25h 48m over 7</td></tr>
 <tr><td>ChatGPT</td><td>15</td><td>72h 40m (29h 49m)</td><td class="hide-mobile">29h 49m</td><td class="hide-mobile">5h 11m over 14</td></tr>
 <tr><td>Replicate</td><td>6</td><td>69h 50m (45h 11m)</td><td class="hide-mobile">45h 11m</td><td class="hide-mobile">13h 58m over 5</td></tr>
 <tr><td>Fireworks AI</td><td>72</td><td>46h 47m (20h 6m)</td><td class="hide-mobile">20h 6m</td><td class="hide-mobile">48m over 58</td></tr>
@@ -638,6 +639,7 @@ Recovered within ½× to 1× the estimate: **21** of 78 for the AI estimate, 19 
 <tr><td>Together AI</td><td>14</td><td>28h 22m</td><td class="hide-mobile">—</td><td class="hide-mobile">—</td></tr>
 <tr><td>OpenRouter</td><td>4</td><td>23h 3m (23h 3m)</td><td class="hide-mobile">23h 3m</td><td class="hide-mobile">23h 3m over 1</td></tr>
 <tr><td>Deepgram</td><td>8</td><td>17h 20m (6h 33m)</td><td class="hide-mobile">6h 33m</td><td class="hide-mobile">2h 10m</td></tr>
+<tr><td>SpaceXSI API</td><td>1</td><td>13h 56m (13h 56m)</td><td class="hide-mobile">13h 56m</td><td class="hide-mobile">13h 56m</td></tr>
 <tr><td>Kimi Code</td><td>24</td><td>13h 48m (7h 41m)</td><td class="hide-mobile">7h 41m</td><td class="hide-mobile">1h 15m over 11</td></tr>
 <tr><td>Claude Code</td><td>8</td><td>8h 41m (2h 29m)</td><td class="hide-mobile">2h 29m</td><td class="hide-mobile">1h 5m</td></tr>
 <tr><td>Jina AI</td><td>45</td><td>7h 11m (1h)</td><td class="hide-mobile">1h</td><td class="hide-mobile">12m over 36</td></tr>
@@ -662,7 +664,7 @@ Recovered within ½× to 1× the estimate: **21** of 78 for the AI estimate, 19 
 </tbody>
 </table>
 
-**Zero incidents (15 services):** Gemini API, SpaceXSI API, Amazon Bedrock, Azure OpenAI, Cohere API, GroqCloud, Perplexity, Kimi API, fal.ai, turbopuffer, Stability AI, Helicone, Langfuse, Luma (Dream Machine), Junie — confirmed via their status-page incident feeds.
+**Zero incidents (14 services):** Gemini API, Amazon Bedrock, Azure OpenAI, Cohere API, GroqCloud, Perplexity, Kimi API, fal.ai, turbopuffer, Stability AI, Helicone, Langfuse, Luma (Dream Machine), Junie — confirmed via their status-page incident feeds.
 
 **Stale source (1 service):** Character.AI — AIWatch can no longer read its incident feed, which is frozen at the last reachable fetch. The incident count covers only the window up to that cutoff, not the full month, so treat it as a floor rather than a verified picture. A frozen feed also removes the service from the Score ranking.
 
@@ -760,13 +762,13 @@ _Auto-generated retrospective draft (gemma) — review, adapt into prescriptive 
      THE TEST for a bullet: would it read identically next month? If yes, it's evergreen — move it to
      ../resilience/ and link. Every bullet must carry a DATE-TIED fact (this month X's worst was a 27h Y; a
      single 72h Z) and point at the pattern, not restate the architecture. A partial-month / withheld-Score
-     CAVEAT (e.g. Character.AI) is a legitimate month-specific bullet too. -->
+     CAVEAT (e.g. a service whose status source went dark mid-month) is a legitimate month-specific bullet too. -->
 
 
 - **[Service]**: <!-- THIS month's date-tied failure fact (e.g. "its worst incident was a 27h streaming-STT degradation; p75 the highest probed"), DEEP-linked to the relevant Resilience pattern ([Resilience → Deepgram](../resilience/#deepgram)). Do NOT re-explain the evergreen pattern — link it. -->
 - **[Service]**: <!-- 2-4 bullets total; only services whose THIS-MONTH data yields a new lesson. If a service's story is unchanged from a prior report, omit it (the pattern already lives in ../resilience/). -->
-<!-- A partial-month / withheld-Score CAVEAT bullet (e.g. Character.AI: why its Score is absent + how to read
-     its half-month counts) belongs here too — it's month-specific and not an evergreen pattern. -->
+<!-- A partial-month / withheld-Score CAVEAT bullet (e.g. a service whose status source went dark: why its Score is absent + how to read
+     its partial-month counts) belongs here too — it's month-specific and not an evergreen pattern. -->
 
 ---
 

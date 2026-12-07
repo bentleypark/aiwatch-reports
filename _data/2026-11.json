@@ -529,23 +529,23 @@
             "score": 82,
             "grade": "good",
             "scoreConfidence": "medium",
-            "monthlyScore": 83,
-            "monthlyGrade": "good",
+            "monthlyScore": 60,
+            "monthlyGrade": "fair",
             "monthlyScoreConfidence": "medium",
             "monthlyScoreBreakdown": {
                 "uptime": null,
-                "incidents": 25,
-                "recovery": 15,
+                "incidents": 22.6,
+                "recovery": 4,
                 "responsiveness": 9.6,
                 "speed": 7.4,
                 "stability": 2.2,
                 "responsivenessStatus": "available"
             },
-            "incidents": 0,
-            "countedIncidents": 0,
-            "avgResolutionMin": null,
-            "totalDowntimeMin": null,
-            "longestIncidentMin": null,
+            "incidents": 1,
+            "countedIncidents": 1,
+            "avgResolutionMin": 836,
+            "totalDowntimeMin": 836,
+            "longestIncidentMin": 836,
             "avgLatencyMs": 172,
             "p95LatencyMs": 248,
             "latencySpikes": 54,
@@ -555,7 +555,41 @@
                 "http429": 0
             },
             "p50LatencyMs": 121,
-            "cvCombined": 0.751
+            "cvCombined": 0.751,
+            "incidentList": [
+                {
+                    "id": "xai-evt:1jcu6l5",
+                    "title": "[Grok API: Chat (Global, api.x.ai)] API Document Search Outage",
+                    "startedAt": "2026-11-27T04:26:05.000Z",
+                    "resolvedAt": "2026-11-27T18:21:22.000Z",
+                    "impact": "major",
+                    "timeline": [
+                        {
+                            "at": "2026-11-27T04:26:05.000Z",
+                            "stage": "investigating",
+                            "text": "API document search (/v1/documents/search) is currently down and returning errors. We are actively investigating and will share an update as soon as we have more information."
+                        },
+                        {
+                            "at": "2026-11-27T05:47:13.000Z",
+                            "stage": "investigating"
+                        },
+                        {
+                            "at": "2026-11-27T16:31:07.000Z",
+                            "stage": "investigating"
+                        },
+                        {
+                            "at": "2026-11-27T17:19:00.000Z",
+                            "stage": "monitoring"
+                        },
+                        {
+                            "at": "2026-11-27T18:21:22.000Z",
+                            "stage": "resolved"
+                        }
+                    ],
+                    "durationMin": 836,
+                    "finalStatus": "resolved"
+                }
+            ]
         },
         "mistral": {
             "uptime": 100,
@@ -9376,8 +9410,6 @@
                     "startedAt": "2026-11-30T15:12:35.000Z",
                     "resolvedAt": "2026-12-01T16:29:05.000Z",
                     "impact": "minor",
-                    "durationMin": 1517,
-                    "finalStatus": "resolved",
                     "timeline": [
                         {
                             "at": "2026-11-30T15:12:35.000Z",
@@ -9392,7 +9424,9 @@
                             "at": "2026-12-01T16:29:05.000Z",
                             "stage": "resolved"
                         }
-                    ]
+                    ],
+                    "durationMin": 1517,
+                    "finalStatus": "resolved"
                 }
             ],
             "components": [

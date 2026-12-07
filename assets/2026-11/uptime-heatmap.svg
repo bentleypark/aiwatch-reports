@@ -1410,7 +1410,7 @@
   <rect x="701" y="904" width="16" height="16" rx="2" fill="#ef4444" opacity="0.85"/>
   <rect x="720" y="904" width="16" height="16" rx="2" fill="#ef4444" opacity="0.85"/>
   <rect x="739" y="904" width="16" height="16" rx="2" fill="#ef4444" opacity="0.85"/>
-  <text x="180" y="935" fill="#e6edf3" font-size="11" font-weight="600" font-family="ui-monospace,monospace" text-anchor="end">Character.AI</text>
+  <text x="180" y="935" fill="#e6edf3" font-size="11" font-weight="600" font-family="ui-monospace,monospace" text-anchor="end">ChatGPT</text>
   <rect x="188" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="207" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="226" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
@@ -1422,7 +1422,7 @@
   <rect x="340" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="359" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="378" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="397" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
+  <rect x="397" y="923" width="16" height="16" rx="2" fill="#ef4444" opacity="0.85"/>
   <rect x="416" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="435" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="454" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
@@ -1440,20 +1440,20 @@
   <rect x="682" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="701" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="720" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="739" y="923" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <text x="180" y="954" fill="#e6edf3" font-size="11" font-weight="600" font-family="ui-monospace,monospace" text-anchor="end">ChatGPT</text>
+  <rect x="739" y="923" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
+  <text x="180" y="954" fill="#e6edf3" font-size="11" font-weight="600" font-family="ui-monospace,monospace" text-anchor="end">DeepSeek App</text>
   <rect x="188" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="207" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="226" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
+  <rect x="226" y="942" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
   <rect x="245" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="264" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="283" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="302" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
+  <rect x="302" y="942" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
   <rect x="321" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="340" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="359" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="378" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="397" y="942" width="16" height="16" rx="2" fill="#ef4444" opacity="0.85"/>
+  <rect x="397" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="416" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="435" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="454" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
@@ -1471,18 +1471,18 @@
   <rect x="682" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="701" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="720" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="739" y="942" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
-  <text x="180" y="973" fill="#e6edf3" font-size="11" font-weight="600" font-family="ui-monospace,monospace" text-anchor="end">DeepSeek App</text>
+  <rect x="739" y="942" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
+  <text x="180" y="973" fill="#e6edf3" font-size="11" font-weight="600" font-family="ui-monospace,monospace" text-anchor="end">Grok</text>
   <rect x="188" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="207" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="226" y="961" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
+  <rect x="226" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="245" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="264" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="283" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="302" y="961" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
+  <rect x="302" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="321" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="340" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="359" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
+  <rect x="359" y="961" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
   <rect x="378" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="397" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="416" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
@@ -1503,7 +1503,7 @@
   <rect x="701" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="720" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="739" y="961" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <text x="180" y="992" fill="#e6edf3" font-size="11" font-weight="600" font-family="ui-monospace,monospace" text-anchor="end">Grok</text>
+  <text x="180" y="992" fill="#e6edf3" font-size="11" font-weight="600" font-family="ui-monospace,monospace" text-anchor="end">Kimi App</text>
   <rect x="188" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="207" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="226" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
@@ -1513,16 +1513,16 @@
   <rect x="302" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="321" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="340" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="359" y="980" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
+  <rect x="359" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="378" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="397" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="416" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="435" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
+  <rect x="435" y="980" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
   <rect x="454" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="473" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="492" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="511" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="530" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
+  <rect x="530" y="980" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
   <rect x="549" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="568" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="587" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
@@ -1534,7 +1534,7 @@
   <rect x="701" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="720" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="739" y="980" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <text x="180" y="1011" fill="#e6edf3" font-size="11" font-weight="600" font-family="ui-monospace,monospace" text-anchor="end">Kimi App</text>
+  <text x="180" y="1011" fill="#e6edf3" font-size="11" font-weight="600" font-family="ui-monospace,monospace" text-anchor="end">Grok Bot</text>
   <rect x="188" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="207" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="226" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
@@ -1546,14 +1546,14 @@
   <rect x="340" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="359" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="378" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="397" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
+  <rect x="397" y="999" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
   <rect x="416" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="435" y="999" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
+  <rect x="435" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="454" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="473" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="492" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="511" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="530" y="999" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
+  <rect x="530" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="549" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="568" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="587" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
@@ -1565,7 +1565,7 @@
   <rect x="701" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="720" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="739" y="999" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <text x="180" y="1030" fill="#e6edf3" font-size="11" font-weight="600" font-family="ui-monospace,monospace" text-anchor="end">Grok Bot</text>
+  <text x="180" y="1030" fill="#e6edf3" font-size="11" font-weight="600" font-family="ui-monospace,monospace" text-anchor="end">Character.AI</text>
   <rect x="188" y="1018" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="207" y="1018" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="226" y="1018" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
@@ -1577,7 +1577,7 @@
   <rect x="340" y="1018" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="359" y="1018" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="378" y="1018" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
-  <rect x="397" y="1018" width="16" height="16" rx="2" fill="#eab308" opacity="0.85"/>
+  <rect x="397" y="1018" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="416" y="1018" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="435" y="1018" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
   <rect x="454" y="1018" width="16" height="16" rx="2" fill="#3fb950" opacity="0.85"/>
