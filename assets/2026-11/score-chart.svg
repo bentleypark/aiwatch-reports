@@ -132,13 +132,13 @@
   <text x="195" y="1218" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">Gemini API</text>
   <rect x="203" y="1205" width="269" height="18" rx="3" fill="#3b82f6" opacity="0.85"/>
   <text x="480" y="1218" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">84  (Good)</text>
-  <text x="195" y="1246" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">SpaceXSI API</text>
-  <rect x="203" y="1233" width="266" height="18" rx="3" fill="#3b82f6" opacity="0.85"/>
-  <text x="477" y="1246" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">83  (Good)</text>
-  <text x="195" y="1274" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">Amazon Bedrock</text>
-  <rect x="203" y="1261" width="237" height="18" rx="3" fill="#eab308" opacity="0.85"/>
-  <text x="448" y="1274" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">74  (Fair)</text>
-  <text x="195" y="1302" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">Cursor</text>
+  <text x="195" y="1246" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">Amazon Bedrock</text>
+  <rect x="203" y="1233" width="237" height="18" rx="3" fill="#eab308" opacity="0.85"/>
+  <text x="448" y="1246" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">74  (Fair)</text>
+  <text x="195" y="1274" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">SpaceXSI API</text>
+  <rect x="203" y="1261" width="192" height="18" rx="3" fill="#eab308" opacity="0.85"/>
+  <text x="403" y="1274" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">60  (Fair)</text>
+  <text x="195" y="1302" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">Grok Build (Cursor)</text>
   <rect x="203" y="1289" width="186" height="18" rx="3" fill="#eab308" opacity="0.85"/>
   <text x="397" y="1302" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">58  (Fair)</text>
   <text x="195" y="1330" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">Replicate</text>
