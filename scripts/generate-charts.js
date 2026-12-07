@@ -46,10 +46,19 @@ function escapeXml(s) {
 // ── Service ID ↔ Name mapping ────────────────────────────
 // `meta` is the id → { name, category, group, provider } projection of /api/v1/status, in the
 // order that endpoint lists services (aiwatch-reports#146).
+// Services AIWatch stopped monitoring (aiwatch#2127). They are gone from /api/v1/status, but the
+// archives of the months they were monitored still list them.
+const RETIRED_SERVICES = {
+  characterai: { name: 'Character.AI', category: 'app', group: 'apps', provider: 'Character AI', retired: true },
+}
+
 function projectServiceMeta(services) {
   const byId = {}
   for (const s of services) {
     byId[s.id] = { name: s.name, category: s.category, group: s.group, provider: s.provider }
+  }
+  for (const [id, m] of Object.entries(RETIRED_SERVICES)) {
+    if (!byId[id]) byId[id] = { ...m }
   }
   return byId
 }
@@ -64,6 +73,7 @@ const NAME_HISTORY = {
   ],
   windsurf: [{ until: '2026-08', name: 'Windsurf' }, { name: 'Windsurf (Devin Desktop)' }],
   groq: [{ until: '2026-10', name: 'Groq Cloud' }, { name: 'GroqCloud' }],
+  cursor: [{ until: '2026-12', name: 'Cursor' }, { name: 'Grok Build (Cursor)' }],
 }
 
 function nameForMonth(id, monthKey, meta) {
@@ -106,7 +116,7 @@ const GROUP_ORDER = ['llm', 'agents', 'voice', 'inference', 'observability', 'vi
 // dashboard's section order, each group in /api/v1/status order. A null/empty archive roster falls
 // back to every live service. An id the live metadata cannot name throws instead of being dropped.
 function heatmapRows(archiveServiceIds, meta, monthKey) {
-  const ids = archiveServiceIds && archiveServiceIds.length ? archiveServiceIds : Object.keys(meta)
+  const ids = archiveServiceIds && archiveServiceIds.length ? archiveServiceIds : Object.keys(meta).filter(id => !meta[id].retired)
   const unnamed = ids.filter(id => !meta[id])
   if (unnamed.length) throw new Error(`no /api/v1/status entry for ${unnamed.join(', ')}`)
   const order = Object.keys(meta)

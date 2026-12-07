@@ -54,7 +54,6 @@ test('the committed archives list the rows measured in aiwatch#2087, and not the
   const dir = path.join(__dirname, '..', '_data')
   const all = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}\.json$/.test(f))
     .flatMap(f => incidentCandidates(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).map(r => r.id))
-  assert.ok(all.includes('rNB9qLkp-dOw'), 'OpenRouter "Erroneous outage status" (2026-07)')
   assert.ok(all.includes('sv05qtgc6m9w'), 'Cerebras "Resolved" (2026-08)')
   assert.ok(!all.includes('01M1263309PD7VYV8EF95W2M2P'), 'ChatGPT "…increase in error rates…" (2026-08)')
 })

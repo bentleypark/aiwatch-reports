@@ -1240,6 +1240,10 @@ test('projectServiceMeta keeps `group` — the one-line silent kill of the whole
   assert.equal(buildServiceBreakdown(bdList(['claude']), out), '1 LLM API')
 })
 
+test('a retired service is still counted in its own group, not as "other" (aiwatch#2127)', () => {
+  assert.equal(buildServiceBreakdown(bdList(['characterai']), projectServiceMeta([])), '1 AI app')
+})
+
 test('emitBreakdownWarnings is silent when every service is grouped, loud when not (aiwatch-reports#98)', () => {
   const orig = console.warn; const seen = []
   console.warn = m => seen.push(m)
@@ -3296,6 +3300,83 @@ test('missing sections and garbage input degrade to [] without throwing', () => 
   eq(`${empty.summary.length}${empty.keyInsight.length}${empty.notable.length}`, '000')
   const junk = extractNarrativeSubjects(null)
   eq(`${junk.summary.length}${junk.keyInsight.length}${junk.notable.length}`, '000')
+})
+
+// aiwatch-reports#201 — the lexicon is the real 2026-10 Score tables, with the Cursor row renamed.
+const SCORE_2026_10 = require('fs')
+  .readFileSync(require('path').join(__dirname, '..', '2026-10', 'index.md'), 'utf-8')
+  .match(/^## AIWatch Score[\s\S]*?(?=^## )/m)[0]
+const PAREN = 'Grok Build (Cursor)'
+
+function slotsNaming(name, { cursorRow = name, extraRows = [], highIncident, affected } = {}) {
+  assert.ok(SCORE_2026_10.includes('| Cursor |'), 'the real table has a Cursor row to rename')
+  const table = SCORE_2026_10.replace('| Cursor |', [`| ${cursorRow} |`, ...extraRows.map(n => `\n| 99 | ${n} |`)].join(''))
+  return extractNarrativeSubjects([
+    '## Summary',
+    '',
+    `- **High incident count, fast recovery**: ${highIncident || `${name} (24 incidents, 1h 56m avg)`}`,
+    `- **Watch out**: ${name} had the longest incident.`,
+    '',
+    '## Key Insight',
+    '',
+    `- **${name} lost its uptime figure**: text`,
+    '',
+    table,
+    '## Notable Incidents',
+    '',
+    `**Affected**: ${affected || name}`,
+    '',
+  ].join('\n'))
+}
+
+const everySlot = name => ({ summary: [name], summaryWatchOut: [name], keyInsight: [name], notable: [name] })
+
+test('control: a plain name is returned by every slot', () => {
+  assert.deepStrictEqual(slotsNaming('Cursor'), everySlot('Cursor'))
+})
+
+test('a parenthesised name is returned whole by every slot', () => {
+  assert.deepStrictEqual(slotsNaming(PAREN), everySlot(PAREN))
+})
+
+test('a shorter ranked name does not match inside a longer ranked name', () => {
+  assert.deepStrictEqual(slotsNaming(PAREN, { extraRows: ['Grok', 'Cursor'] }), everySlot(PAREN))
+})
+
+test('the longer name wins when the shorter one is ranked above it', () => {
+  const s = slotsNaming(PAREN, { cursorRow: `Grok |\n| 99 | ${PAREN}` })
+  assert.deepStrictEqual(s.keyInsight, [PAREN])
+})
+
+test('the shorter name still matches where it stands on its own', () => {
+  const s = slotsNaming(PAREN, { extraRows: ['Grok'], affected: `${PAREN}, Grok` })
+  assert.deepStrictEqual(s.notable, [PAREN, 'Grok'])
+  const k = slotsNaming(`${PAREN} and Grok`, { cursorRow: PAREN, extraRows: ['Grok'] })
+  assert.deepStrictEqual([...k.keyInsight].sort(), ['Grok', PAREN])
+})
+
+test('Affected keeps a parenthesised name beside descriptive parentheticals and (also …)', () => {
+  const s = slotsNaming(PAREN, { affected: `${PAREN} (EU region), claude.ai (web) (14 incidents, 2h) (also Black Forest Labs (FLUX), Together AI)` })
+  assert.deepStrictEqual(s.notable, [PAREN, 'claude.ai', 'Black Forest Labs (FLUX)', 'Together AI'])
+})
+
+test('Affected reads the names before a "— scope" suffix, and not names inside the scope', () => {
+  const s = slotsNaming(PAREN, { affected: `${PAREN} — Cloud Agents, Claude API` })
+  assert.deepStrictEqual(s.notable, [PAREN])
+})
+
+test('a dash inside a parenthetical does not cut the Affected line', () => {
+  const s = slotsNaming(PAREN, { affected: `claude.ai (web — mobile), ${PAREN}` })
+  assert.deepStrictEqual(s.notable, ['claude.ai', PAREN])
+})
+
+test('High-incident bullet: a stat group is not taken as part of the name', () => {
+  const s = slotsNaming(PAREN, { highIncident: `Black Forest Labs (FLUX) (9 incidents) and ${PAREN} logged 24 incidents` })
+  assert.deepStrictEqual(s.summary, ['Black Forest Labs (FLUX)', PAREN])
+  const t = slotsNaming(PAREN, { highIncident: 'Together AI (97 incidents) (up from 7)' })
+  assert.deepStrictEqual(t.summary, ['Together AI'])
+  const k = slotsNaming(PAREN, { extraRows: ['Kimi (Moonshot AI)', 'Kimi Code'], highIncident: 'Kimi (Moonshot AI) (12 incidents)' })
+  assert.deepStrictEqual(k.summary, ['Kimi (Moonshot AI)'])
 })
 
 // ── Summary "Watch out" slot (aiwatch-reports#61) ────────────────────

@@ -49,6 +49,7 @@ const STATUS_SERVICES = [
   { id: 'grok', name: 'Grok', category: 'app', group: 'apps' },
   { id: 'claudecode', name: 'Claude Code', category: 'agent', group: 'agents' },
   { id: 'windsurf', name: 'Windsurf (Devin Desktop)', category: 'agent', group: 'agents' },
+  { id: 'cursor', name: 'Grok Build (Cursor)', category: 'agent', group: 'agents' },
 ]
 const META = projectServiceMeta(STATUS_SERVICES)
 const rowsOf = (...ids) => ids.map(id => ({ id, name: META[id].name }))
@@ -68,6 +69,9 @@ test('nameForMonth switches a renamed service label at its rename month', () => 
   eq(nameForMonth('windsurf', '2026-08', META), 'Windsurf (Devin Desktop)')
   eq(nameForMonth('groq', '2026-09', META), 'Groq Cloud')
   eq(nameForMonth('groq', '2026-10', META), 'GroqCloud')
+  eq(nameForMonth('cursor', '2026-10', META), 'Cursor')
+  eq(nameForMonth('cursor', '2026-11', META), 'Cursor')
+  eq(nameForMonth('cursor', '2026-12', META), 'Grok Build (Cursor)')
 })
 
 test('both groq labels map back to the groq id', () => {
@@ -85,6 +89,8 @@ test('renamedServiceId maps every name a renamed service carried, the current on
   for (const n of ['xAI (Grok)', 'xAI API', 'SpaceXAI API', 'SpaceXSI API', ' spacexsi  api ']) eq(renamedServiceId(n), 'xai')
   eq(renamedServiceId('Windsurf (Devin Desktop)'), 'windsurf')
   eq(renamedServiceId('GroqCloud'), 'groq')
+  for (const n of ['Cursor', 'Grok Build (Cursor)']) eq(renamedServiceId(n), 'cursor')
+  eq(nameToId('Grok Build (Cursor)', {}), 'cursor')
   eq(renamedServiceId('Claude API'), null)
   eq(nameToId('SpaceXSI API', {}), 'xai')
 })
@@ -852,6 +858,20 @@ test('heatmapRows gives every archived service a row, including ones no hand-kep
   // kimi, grok and fishaudio were missing from the old hard-coded list, so the 2026-09 heatmap dropped them.
   const ids = heatmapRows(['claude', 'kimi', 'grok', 'fishaudio', 'claudecode'], META, '2026-09').map(r => r.id)
   assert.deepStrictEqual([...ids].sort(), ['claude', 'claudecode', 'fishaudio', 'grok', 'kimi'])
+})
+
+test('a retired service keeps its name and group, so a month that listed it still renders (aiwatch#2127)', () => {
+  const live = projectServiceMeta(STATUS_SERVICES)
+  assert.equal(live.characterai.name, 'Character.AI')
+  assert.equal(live.characterai.group, 'apps')
+  assert.deepStrictEqual(heatmapRows(['claude', 'characterai'], live, '2026-11').map(r => r.name), ['Claude API', 'Character.AI'])
+})
+
+test('a service that comes back keeps its live entry, and an empty archive falls back to live services only (aiwatch#2127)', () => {
+  const back = projectServiceMeta([...STATUS_SERVICES, { id: 'characterai', name: 'Character.AI 2', category: 'app', group: 'apps' }])
+  assert.equal(back.characterai.name, 'Character.AI 2')
+  assert.ok(heatmapRows([], back, '2026-12').some(r => r.id === 'characterai'))
+  assert.ok(!heatmapRows([], projectServiceMeta(STATUS_SERVICES), '2026-12').some(r => r.id === 'characterai'))
 })
 
 test('heatmapRows leaves out services added after the month (aiwatch-reports#63)', () => {
