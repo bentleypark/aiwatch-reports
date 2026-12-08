@@ -16,7 +16,7 @@ published: true
      3. PRUNE on every edit — when you touch a section, drop any bullet whose architecture no longer holds
         (a service changed its setup / the failure mode is gone). Removal is as important as addition.
      4. CLASSIFY by service category — the primary axis is the AIWatch service category (the allowed set:
-        LLM APIs, Voice / transcription, Coding agents, Inference & infra, Observability, Video, Image,
+        LLM APIs, Voice / transcription, Coding agents, Inference & infra, Search, Observability, Video, Image,
         AI apps; only categories that actually have a pattern appear as headings). A pattern attributed to a
         NAMED service gets an h3 under its category heading (Anthropic, Gemini, Deepgram) — keep that h3 even
         when it's the only service in the category, so its anchor stays stable for report deep-links; a
