@@ -1197,6 +1197,13 @@ test('a service with no recognised group is bucketed to "other" (last on a tie) 
   assert.equal(sum, 5, `"other" keeps the sum whole: ${out}`)
 })
 
+test('the search group (aiwatch#392) is a known bucket, not "other"', () => {
+  const meta = { ...BD_META, tavily: { name: 'Tavily', group: 'search' }, firecrawl: { name: 'Firecrawl', group: 'search' } }
+  const list = bdList(['claude', 'tavily', 'firecrawl'])
+  assert.deepEqual(findUngroupedServices(list, meta), [])
+  assert.equal(buildServiceBreakdown(list, meta), '2 search, 1 LLM API')
+})
+
 test('every GROUP_LABELS entry carries both a singular and a plural (aiwatch-reports#98)', () => {
   // The shape is a footgun: a bare string is ALSO indexable, so writing `robotics: 'robotics'` — the
   // pre-refactor shape, and what "mass nouns repeat the same form" invites — renders "1 r" / "2 o"
@@ -4182,7 +4189,7 @@ const REAL_ARCHIVE = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '_dat
 // raise). Spread the archive's ids across the real group keys: memberships are synthetic, but the
 // SHAPE is faithful, which is all this ratchet needs. The collapse itself is asserted separately by
 // 'the full render states a real category breakdown'.
-const REAL_GROUPS = ['llm', 'agents', 'voice', 'inference', 'observability', 'video', 'image', 'apps']
+const REAL_GROUPS = ['llm', 'agents', 'voice', 'inference', 'search', 'observability', 'video', 'image', 'apps']
 const metaFor = archive => Object.fromEntries(
   Object.keys(archive.services).map((id, i) => [id, { name: id, group: REAL_GROUPS[i % REAL_GROUPS.length] }]),
 )

@@ -178,6 +178,7 @@ const GROUP_LABELS = {
   agents: ['coding agent', 'coding agents'],
   voice: ['voice & transcription', 'voice & transcription'],
   inference: ['inference & infra', 'inference & infra'],
+  search: ['search', 'search'],
   observability: ['observability', 'observability'],
   video: ['video', 'video'],
   image: ['image', 'image'],

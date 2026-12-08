@@ -110,7 +110,7 @@ function nameHistoryDrift(meta) {
 }
 
 // The dashboard's section order (aiwatch src/pages/Overview.jsx SECTION_KEYS).
-const GROUP_ORDER = ['llm', 'agents', 'voice', 'inference', 'observability', 'video', 'image', 'apps']
+const GROUP_ORDER = ['llm', 'agents', 'voice', 'inference', 'search', 'observability', 'video', 'image', 'apps']
 
 // PURE. Heatmap rows for the report month: every id in that month's archive, grouped in the
 // dashboard's section order, each group in /api/v1/status order. A null/empty archive roster falls

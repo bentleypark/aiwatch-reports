@@ -860,6 +860,11 @@ test('heatmapRows gives every archived service a row, including ones no hand-kep
   assert.deepStrictEqual([...ids].sort(), ['claude', 'claudecode', 'fishaudio', 'grok', 'kimi'])
 })
 
+test('heatmapRows places the search group (aiwatch#392) between inference and observability, the dashboard order', () => {
+  const meta = { ...META, tavily: { name: 'Tavily', group: 'search' } }
+  assert.deepStrictEqual(heatmapRows(['langsmith', 'tavily', 'voyageai', 'claudeai'], meta, '2026-12').map(r => r.id), ['voyageai', 'tavily', 'langsmith', 'claudeai'])
+})
+
 test('a retired service keeps its name and group, so a month that listed it still renders (aiwatch#2127)', () => {
   const live = projectServiceMeta(STATUS_SERVICES)
   assert.equal(live.characterai.name, 'Character.AI')
