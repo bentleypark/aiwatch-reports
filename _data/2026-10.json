@@ -3984,7 +3984,26 @@
                     "resolvedAt": "2026-10-03T10:13:36.749Z",
                     "durationMin": 304,
                     "finalStatus": "resolved",
-                    "impact": "major"
+                    "impact": "major",
+                    "timeline": [
+                        {
+                            "at": "2026-10-03T05:10:11.828Z",
+                            "stage": "investigating",
+                            "text": "Creation of new LangSmith deployment dedicated instances are failing during database provisioning because of an issue with an upstream cloud provider. Only GCP regions are affected."
+                        },
+                        {
+                            "at": "2026-10-03T05:55:57.55Z",
+                            "stage": "investigating"
+                        },
+                        {
+                            "at": "2026-10-03T06:46:45.43Z",
+                            "stage": "identified"
+                        },
+                        {
+                            "at": "2026-10-03T10:13:36.749Z",
+                            "stage": "resolved"
+                        }
+                    ]
                 },
                 {
                     "id": "01M4DFKCK22TD3N84814NSJJ9W",
@@ -3993,7 +4012,18 @@
                     "resolvedAt": "2026-10-08T07:43:00Z",
                     "durationMin": 35,
                     "finalStatus": "resolved",
-                    "impact": "critical"
+                    "impact": "critical",
+                    "timeline": [
+                        {
+                            "at": "2026-10-08T07:08:00Z",
+                            "stage": "investigating",
+                            "text": "The LLM Gateway (gateway.smith.langchain.com: http://gateway.smith.langchain.com) is returning an elevated rate of 502 errors. We are investigating."
+                        },
+                        {
+                            "at": "2026-10-08T07:43:00Z",
+                            "stage": "resolved"
+                        }
+                    ]
                 },
                 {
                     "id": "01M4QA4QC98WCYP8Y2MXB1QF8T",
@@ -4002,7 +4032,22 @@
                     "resolvedAt": "2026-10-12T06:10:18.76Z",
                     "durationMin": 28,
                     "finalStatus": "resolved",
-                    "impact": "major"
+                    "impact": "major",
+                    "timeline": [
+                        {
+                            "at": "2026-10-12T05:42:35.144Z",
+                            "stage": "investigating",
+                            "text": "Some users can't log in to or sign up for LangSmith right now. Login attempts may time out or fail. Users who are already logged in should not be affected. We are actively investigating and will post another update as we learn more."
+                        },
+                        {
+                            "at": "2026-10-12T06:10:18.76Z",
+                            "stage": "monitoring"
+                        },
+                        {
+                            "at": "2026-10-14T16:02:32.123Z",
+                            "stage": "resolved"
+                        }
+                    ]
                 },
                 {
                     "id": "01M4XZ9FEH6KNEAZJ8K9GPPZ1T",
@@ -4011,7 +4056,22 @@
                     "resolvedAt": "2026-10-14T21:43:00Z",
                     "durationMin": 116,
                     "finalStatus": "resolved",
-                    "impact": "minor"
+                    "impact": "minor",
+                    "timeline": [
+                        {
+                            "at": "2026-10-14T19:47:37.552Z",
+                            "stage": "investigating",
+                            "text": "Following a caching change sandbox performance is experiencing some degradation. We are investigating."
+                        },
+                        {
+                            "at": "2026-10-14T20:08:45.792Z",
+                            "stage": "monitoring"
+                        },
+                        {
+                            "at": "2026-10-23T11:18:48.28Z",
+                            "stage": "resolved"
+                        }
+                    ]
                 },
                 {
                     "id": "01M67EWW2MFF45JR9F57QNNY8C",
@@ -4020,7 +4080,14 @@
                     "resolvedAt": "2026-10-29T19:58:00Z",
                     "durationMin": 2,
                     "finalStatus": "resolved",
-                    "impact": "major"
+                    "impact": "major",
+                    "timeline": [
+                        {
+                            "at": "2026-10-29T19:56:00Z",
+                            "stage": "resolved",
+                            "text": "A migration caused an unexpected spike in our Postgres memory usage. This resulted in latency increases, and eventually pod restarts which caused some existing connections to 500 for about two minutes. The issue was mitigated by 12:58pm PT."
+                        }
+                    ]
                 }
             ],
             "components": [
