@@ -2,7 +2,7 @@
 layout: page
 title: "November 2026 AI Reliability Report"
 description: "Monthly reliability report for 51 AI services including OpenAI, Anthropic Claude, Gemini, Amazon Bedrock, Pinecone, and more. Uptime, incidents, and AIWatch Score rankings."
-date: 2026-12-07
+date: 2026-12-09
 published: false
 ---
 
@@ -138,6 +138,7 @@ _Score change by component vs last month, largest first. A figure written beside
 - **Grok Build (Cursor)** 43 → 58 (+15): Incidents +10.5, Responsiveness (latency) +2.5, Recovery +1.5
 - **Twelve Labs** 77 → 64 (−13): Uptime −10.2, Incidents −3.7, Responsiveness (latency) +1.8, Recovery −0.3
 - **Codex** 75 → 62 (−13): Recovery −8.8, Uptime −5.9, Incidents +1.4, Responsiveness (latency) +0.5
+- **LangChain (LangSmith)** 72 → 84 (+12): Incidents +6.3, Responsiveness (latency) +3.8, Uptime +1.4, Recovery +0.8
 - **OpenAI API** 71 → 82 (+11): Uptime +7.1, Incidents +2.4, Recovery +1.3, Responsiveness (latency) +0.5
 - **Gemini API** 74 → 84 (+10): Recovery +8.3, Incidents +1.2, Responsiveness (latency) ±0
 - **GroqCloud** 82 → 91 (+9): Incidents +3.0, Responsiveness (latency) +2.8, Recovery +2.5, Uptime +0.2
@@ -161,7 +162,6 @@ _Score change by component vs last month, largest first. A figure written beside
 - **Cohere API** 88 → 90 (+2): Responsiveness (latency) +2.1, Uptime ±0, Incidents ±0, Recovery ±0
 - **OpenRouter** 70 → 68 (−2): Recovery −6.8, Uptime −6.4, Incidents +6.4, Responsiveness (latency) +4.7
 - **Hugging Face** 86 → 84 (−2): Recovery −4.5, Responsiveness (latency) +3.5, Incidents −0.7, Uptime −0.2
-- **LangChain (LangSmith)** 72 → 70 (−2): Recovery −13.0, Incidents +6.3, Responsiveness (latency) +3.8, Uptime +1.4
 - **Runway** 75 → 73 (−2): Recovery −6.1, Responsiveness (latency) +3.1, Incidents +0.9, Uptime +0.2
 - **Claude Code** 74 → 72 (−2): Recovery −1.6, Uptime −0.5, Incidents +0.4, Responsiveness (latency) −0.1
 - **Claude API** 74 → 75 (+1): Incidents +0.4, Uptime −0.3, Recovery +0.2, Responsiveness (latency) −0.1
@@ -232,7 +232,7 @@ _Auto-generated narrative draft — English only; translate for the KO `<details
 
 ## Key Insight
 
-November 2026 showed a clear divide: Junie, Windsurf (Devin Desktop), and Modal remained highly stable, while Black Forest Labs (FLUX) (37) experienced the most challenges. 36 out of 51 services recorded at least one incident, with a combined downtime of 1487h 16m.
+November 2026 showed a clear divide: Junie, Windsurf (Devin Desktop), and Modal remained highly stable, while Black Forest Labs (FLUX) (37) experienced the most challenges. 36 out of 51 services recorded at least one incident, with a combined downtime of 1487h 36m.
 
 - **Pattern 1**:
 - **Pattern 2**:
@@ -300,22 +300,22 @@ Combines four components — Uptime (40%), Incident affected days (25%), Recover
 | 15= | turbopuffer | 85 | Good | Official | Zero incidents, 100.00% uptime — lost 15 points on Responsiveness (latency) |
 | 15= | Kimi App | 85 | Good | Official | 10 incidents, fast recovery (avg 20m over 8) |
 | 17= | Hugging Face | 84 | Good | Platform | 1 incident, 2h 16m |
+| 17= | LangChain (LangSmith) | 84 | Good | Official | 1 incident, 20m |
 | 17= | Langfuse | 84 | Good | Official | Zero incidents, 100.00% uptime — lost 16 points on Responsiveness (latency) |
 | 17= | Luma (Dream Machine) | 84 | Good | Platform | Zero incidents, 100.00% uptime — lost 16 points on Responsiveness (latency) |
 | 17= | GitHub Copilot | 84 | Good | Official | 10 incidents, avg 42m |
-| 21 | Mistral API | 83 | Good | Official | 2 incidents, avg 2h 42m over 1 |
-| 22= | OpenAI API | 82 | Good | Official | 5 incidents, avg 57m |
-| 22= | Together AI | 82 | Good | Platform | 14 incidents |
-| 22= | DeepSeek API | 82 | Good | Official | 3 incidents, avg 55m |
-| 25 | AssemblyAI | 81 | Good | Official | 2 incidents, avg 1h 16m over 1 |
-| 26 | Deepgram | 78 | Good | Official | 8 incidents, avg 2h 10m |
-| 27 | Jina AI | 77 | Good | Official | 45 incidents, fast recovery (avg 12m over 36) |
-| 28 | Claude API | 75 | Good | Official | 9 incidents, avg 45m |
-| 29 | Runway | 73 | Fair | Official | 4 incidents, avg 7h 17m |
-| 30= | Pinecone | 72 | Fair | Official | 4 incidents, avg 7h 53m |
-| 30= | Claude Code | 72 | Fair | Official | 8 incidents, avg 1h 5m |
-| 32 | ElevenLabs | 71 | Fair | Official | 9 incidents, avg 4h 53m over 7 |
-| 33 | LangChain (LangSmith) | 70 | Fair | Official | 1 incident |
+| 22 | Mistral API | 83 | Good | Official | 2 incidents, avg 2h 42m over 1 |
+| 23= | OpenAI API | 82 | Good | Official | 5 incidents, avg 57m |
+| 23= | Together AI | 82 | Good | Platform | 14 incidents |
+| 23= | DeepSeek API | 82 | Good | Official | 3 incidents, avg 55m |
+| 26 | AssemblyAI | 81 | Good | Official | 2 incidents, avg 1h 16m over 1 |
+| 27 | Deepgram | 78 | Good | Official | 8 incidents, avg 2h 10m |
+| 28 | Jina AI | 77 | Good | Official | 45 incidents, fast recovery (avg 12m over 36) |
+| 29 | Claude API | 75 | Good | Official | 9 incidents, avg 45m |
+| 30 | Runway | 73 | Fair | Official | 4 incidents, avg 7h 17m |
+| 31= | Pinecone | 72 | Fair | Official | 4 incidents, avg 7h 53m |
+| 31= | Claude Code | 72 | Fair | Official | 8 incidents, avg 1h 5m |
+| 33 | ElevenLabs | 71 | Fair | Official | 9 incidents, avg 4h 53m over 7 |
 | 34= | Fireworks AI | 68 | Fair | Official | 72 incidents, avg 48m over 58 |
 | 34= | OpenRouter | 68 | Fair | Official | 4 incidents, avg 23h 3m over 1 |
 | 36 | ChatGPT | 65 | Fair | Official | 15 incidents, avg 5h 11m over 14 |
@@ -659,8 +659,8 @@ Recovered within ½× to 1× the estimate: **21** of 78 for the AI estimate, 19 
 <tr><td>Windsurf (Devin Desktop)</td><td>1</td><td>1h 40m (1h 40m)</td><td class="hide-mobile">1h 40m</td><td class="hide-mobile">1h 40m</td></tr>
 <tr><td>AssemblyAI</td><td>2</td><td>1h 16m (1h 16m)</td><td class="hide-mobile">1h 16m</td><td class="hide-mobile">1h 16m over 1</td></tr>
 <tr><td>Grok</td><td>1</td><td>1h 4m (1h 4m)</td><td class="hide-mobile">1h 4m</td><td class="hide-mobile">1h 4m</td></tr>
+<tr><td>LangChain (LangSmith)</td><td>1</td><td>20m (20m)</td><td class="hide-mobile">20m</td><td class="hide-mobile">20m</td></tr>
 <tr><td>Voyage AI</td><td>1</td><td>—</td><td class="hide-mobile">—</td><td class="hide-mobile">—</td></tr>
-<tr><td>LangChain (LangSmith)</td><td>1</td><td>—</td><td class="hide-mobile">—</td><td class="hide-mobile">—</td></tr>
 </tbody>
 </table>
 
