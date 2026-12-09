@@ -3670,7 +3670,7 @@ test('buildMomIncidentDeltas returns {} when the prior _data archive is absent (
   }
 })
 
-test('buildMomIncidentDeltas uses the At-a-glance previous-month rule: no partial, stale or mid-month-added previous count', () => {
+test('buildMomIncidentDeltas uses the At-a-glance previous-month rule: no partial, stale, or mid-month-added-with-nothing-before-it previous count', () => {
   const dir = fsT.mkdtempSync(pathT.join(osR.tmpdir(), 'mom-rule-'))
   try {
     const row = { score: 84, grade: 'good', incidents: 10, totalDowntimeMin: 60, avgResolutionMin: 40 }
@@ -3681,6 +3681,24 @@ test('buildMomIncidentDeltas uses the At-a-glance previous-month rule: no partia
     assert.deepStrictEqual(buildMomIncidentDeltas(archive, meta, '2026-06', { dataDir: dir }), { Full: { curr: 10, prev: 4 } })
     fsT.writeFileSync(pathT.join(dir, '2026-05.json'), JSON.stringify({ archive: { daysCollected: 12, services } }))
     assert.deepStrictEqual(buildMomIncidentDeltas(archive, meta, '2026-06', { dataDir: dir }), {})
+  } finally {
+    fsT.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('buildMomIncidentDeltas pairs a mid-month-added service only when its previous archive holds an entry from before it was added', () => {
+  const dir = fsT.mkdtempSync(pathT.join(osR.tmpdir(), 'mom-added-'))
+  try {
+    const row = { score: 84, grade: 'good', incidents: 10, totalDowntimeMin: 60, avgResolutionMin: 40 }
+    const archive = { services: { backfilled: row, bare: row } }
+    const meta = { backfilled: { name: 'Backfilled' }, bare: { name: 'Bare' } }
+    const entry = { id: 'a', title: 'a', startedAt: '2026-05-03T08:00:00Z', resolvedAt: null, durationMin: 5, finalStatus: 'resolved', impact: 'minor' }
+    const services = {
+      backfilled: { incidents: 6, addedAt: '2026-05-20', incidentList: [entry] },
+      bare: { incidents: 6, addedAt: '2026-05-20', incidentList: [{ ...entry, startedAt: '2026-05-25T08:00:00Z' }] },
+    }
+    fsT.writeFileSync(pathT.join(dir, '2026-05.json'), JSON.stringify({ archive: { daysCollected: 31, services } }))
+    assert.deepStrictEqual(buildMomIncidentDeltas(archive, meta, '2026-06', { dataDir: dir }), { Backfilled: { curr: 10, prev: 6 } })
   } finally {
     fsT.rmSync(dir, { recursive: true, force: true })
   }
@@ -4632,6 +4650,20 @@ console.log('\nAt a glance (aiwatch-reports#162)')
   test('a previous entry without a numeric count gives no comparison', () => {
     const noCount = buildReaderSummary(services, meta, { services: { ...prevArchive.services, beta: { score: 80 } } }, '2026-09')
     eq(noCount.groups[0].facts.find(f => f.id === 'beta').prevIncidents, null)
+  })
+  test('a service added during the previous month keeps its previous count when that archive holds an entry from before it was added', () => {
+    const prevOf = (id, prev) => buildReaderSummary([g(id, { incidents: 10 })], { [id]: { name: id, group: 'apps' } }, { services: { [id]: prev } }, '2026-09').groups[0].facts[0].prevIncidents
+    const before = [inc('Before it was added', '2026-09-03T08:00:00Z', 30), inc('After', '2026-09-25T08:00:00Z', 30)]
+    eq(prevOf('kimiapp', { incidents: 6, addedAt: '2026-09-19', incidentList: before }), 6)
+    eq(prevOf('grokbot', { incidents: 19, addedAt: '2026-09-28', incidentList: before }), 19)
+  })
+  test('a service added during the previous month with no entry from before it was added gives no previous count', () => {
+    const prevOf = prev => buildReaderSummary([g('late', { incidents: 10 })], { late: { name: 'late', group: 'apps' } }, { services: { late: prev } }, '2026-09').groups[0].facts[0].prevIncidents
+    eq(prevOf({ incidents: 2, addedAt: '2026-09-19', incidentList: [inc('After', '2026-09-25T08:00:00Z', 30)] }), null)
+    eq(prevOf({ incidents: 2, addedAt: '2026-09-19', incidentList: [] }), null)
+    eq(prevOf({ incidents: 2, addedAt: '2026-09-19', incidentList: [inc('Same day', '2026-09-19T00:05:00Z', 30)] }), null)
+    eq(prevOf({ incidents: 2, addedAt: '2026-09-19', incidentList: [inc('Day before', '2026-09-18T23:55:00Z', 30)] }), 2)
+    eq(prevOf({ incidents: 2, addedAt: '2026-09-19' }), null)
   })
   test('no Score appears anywhere in the section', () => {
     for (const line of [...en, ...ko]) assert.ok(!/score|점수|점\b/i.test(line), line)
