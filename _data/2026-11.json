@@ -6763,23 +6763,23 @@
             "score": 70,
             "grade": "fair",
             "scoreConfidence": "high",
-            "monthlyScore": 70,
-            "monthlyGrade": "fair",
+            "monthlyScore": 84,
+            "monthlyGrade": "good",
             "monthlyScoreConfidence": "high",
             "monthlyScoreBreakdown": {
                 "uptime": 39.6,
                 "incidents": 22.6,
-                "recovery": 0,
+                "recovery": 13.8,
                 "responsiveness": 8,
                 "speed": 4.7,
                 "stability": 3.3,
                 "responsivenessStatus": "available"
             },
             "incidents": 1,
-            "countedIncidents": 0,
-            "avgResolutionMin": null,
-            "totalDowntimeMin": null,
-            "longestIncidentMin": null,
+            "countedIncidents": 1,
+            "avgResolutionMin": 20,
+            "totalDowntimeMin": 20,
+            "longestIncidentMin": 20,
             "avgLatencyMs": 390,
             "p95LatencyMs": 540,
             "latencySpikes": 50,
@@ -6795,9 +6795,7 @@
                     "id": "01M850K8N45Y9A6ZD8GEC76BFC",
                     "title": "LangSmith experiencing downtime due to Postgres saturation",
                     "startedAt": "2026-11-23T20:12:13.347Z",
-                    "resolvedAt": null,
-                    "durationMin": 0,
-                    "finalStatus": "monitoring",
+                    "resolvedAt": "2026-11-23T20:31:47.848Z",
                     "impact": "critical",
                     "timeline": [
                         {
@@ -6808,8 +6806,14 @@
                         {
                             "at": "2026-11-23T20:31:47.848Z",
                             "stage": "monitoring"
+                        },
+                        {
+                            "at": "2026-11-23T21:30:52.000Z",
+                            "stage": "resolved"
                         }
-                    ]
+                    ],
+                    "durationMin": 20,
+                    "finalStatus": "resolved"
                 }
             ],
             "components": [
