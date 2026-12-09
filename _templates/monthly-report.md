@@ -37,7 +37,6 @@ published: true
 
 - **Most reliable**:
 - **Riskiest this month**:
-- **High incident count, fast recovery**:
 - **Watch out**:
 
 <details>
@@ -45,7 +44,6 @@ published: true
 <ul>
 <li><strong>가장 안정적</strong>: </li>
 <li><strong>이번 달 가장 위험</strong>: </li>
-<li><strong>잦은 장애, 빠른 복구</strong>: </li>
 <li><strong>주의 필요</strong>: </li>
 </ul>
 </details>
