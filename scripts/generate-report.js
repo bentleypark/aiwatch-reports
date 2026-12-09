@@ -1696,11 +1696,11 @@ function shortMonth(month) {
   return monthName(month).slice(0, 3)
 }
 
-function changeCell(f, newLabel) {
+function changeCell(f, newLabel, sameLabel) {
   if (f.prevIncidents === 'new') return newLabel
   if (f.prevIncidents === null) return '—'
   const d = f.incidents - f.prevIncidents
-  return d === 0 ? '±0' : `${d > 0 ? '▲' : '▼'} ${Math.abs(d)}`
+  return d === 0 ? sameLabel : `${d > 0 ? '▲' : '▼'} ${Math.abs(d)}`
 }
 
 function prevCell(f) {
@@ -1765,7 +1765,7 @@ function renderGlanceEn(summary, month, prevMonth, links) {
     const label = GROUP_LABELS[g.group][1]
     out.push(`**${label.charAt(0).toUpperCase()}${label.slice(1)}**`, '')
     const head = { service: 'Service', incidents: 'Incidents', longest: 'Longest incident (duration · start date)', month: shortMonth(month), prev: shortMonth(prevMonth), change: 'Change' }
-    out.push(...glanceTable(g.facts, head, f => [escapeHtml(f.name), f.incidents, prevCell(f), changeCell(f, 'new'), longestCellEn(f)]), '')
+    out.push(...glanceTable(g.facts, head, f => [escapeHtml(f.name), f.incidents, prevCell(f), changeCell(f, 'new', 'no change'), longestCellEn(f)]), '')
   }
   const jumps = [
     links.incidents && `Did a tool you use have problems? [Incident Summary](#${links.incidents})`,
@@ -1782,7 +1782,7 @@ function renderGlanceKo(summary, month, prevMonth, links) {
   for (const g of summary.groups) {
     const prevKo = `${Number(prevMonth.slice(5))}월`
     const head = { service: '서비스', incidents: '장애 건수', longest: '가장 긴 장애 (지속 시간 · 시작일)', month: `${Number(month.slice(5))}월`, prev: prevKo, change: `${prevKo} 대비` }
-    out.push(`<p><strong>${GLANCE_GROUP_KO[g.group]}</strong></p>`, ...glanceTable(g.facts, head, f => [escapeHtml(f.name), f.incidents, prevCell(f), changeCell(f, '새로 추가'), longestCellKo(f)]))
+    out.push(`<p><strong>${GLANCE_GROUP_KO[g.group]}</strong></p>`, ...glanceTable(g.facts, head, f => [escapeHtml(f.name), f.incidents, prevCell(f), changeCell(f, '새로 추가', '변동 없음'), longestCellKo(f)]))
   }
   const jumps = [
     links.incidents && `쓰는 도구에 문제가 있었는지: <a href="#${links.incidents}">Incident Summary</a>`,
