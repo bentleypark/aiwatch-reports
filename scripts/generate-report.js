@@ -1646,12 +1646,17 @@ function longestIncident(data) {
   return { durationMin: mins, startedAt: match.length === 1 ? match[0].startedAt : null, merged: complete && match.length === 0 }
 }
 
+function prevCountIsPartial(p, prevMonth) {
+  if (!isRecentlyAdded({ data: p }, prevMonth)) return false
+  return !(p.incidentList || []).some(inc => typeof inc?.startedAt === 'string' && inc.startedAt.slice(0, 10) < p.addedAt)
+}
+
 function prevIncidentsOf(id, prevArchive, prevMonth) {
   if (!prevArchive?.services) return null
   if (typeof prevArchive.daysCollected === 'number' && prevArchive.daysCollected < charts.daysInMonthOf(prevMonth)) return null
   const p = prevArchive.services[id]
   if (!p) return 'new'
-  if (typeof p.incidents !== 'number' || isStaleSource({ id, data: p }) || isRecentlyAdded({ data: p }, prevMonth)) return null
+  if (typeof p.incidents !== 'number' || isStaleSource({ id, data: p }) || prevCountIsPartial(p, prevMonth)) return null
   return p.incidents
 }
 
