@@ -50,6 +50,7 @@ const STATUS_SERVICES = [
   { id: 'claudecode', name: 'Claude Code', category: 'agent', group: 'agents' },
   { id: 'windsurf', name: 'Windsurf (Devin Desktop)', category: 'agent', group: 'agents' },
   { id: 'cursor', name: 'Grok Build (Cursor)', category: 'agent', group: 'agents' },
+  { id: 'cohere', name: 'Cohere', category: 'api', group: 'llm' },
 ]
 const META = projectServiceMeta(STATUS_SERVICES)
 const rowsOf = (...ids) => ids.map(id => ({ id, name: META[id].name }))
@@ -72,6 +73,8 @@ test('nameForMonth switches a renamed service label at its rename month', () => 
   eq(nameForMonth('cursor', '2026-10', META), 'Cursor')
   eq(nameForMonth('cursor', '2026-11', META), 'Cursor')
   eq(nameForMonth('cursor', '2026-12', META), 'Grok Build (Cursor)')
+  eq(nameForMonth('cohere', '2026-11', META), 'Cohere API')
+  eq(nameForMonth('cohere', '2026-12', META), 'Cohere')
 })
 
 test('both groq labels map back to the groq id', () => {
@@ -91,6 +94,7 @@ test('renamedServiceId maps every name a renamed service carried, the current on
   eq(renamedServiceId('GroqCloud'), 'groq')
   for (const n of ['Cursor', 'Grok Build (Cursor)']) eq(renamedServiceId(n), 'cursor')
   eq(nameToId('Grok Build (Cursor)', {}), 'cursor')
+  for (const n of ['Cohere API', 'Cohere']) eq(renamedServiceId(n), 'cohere')
   eq(renamedServiceId('Claude API'), null)
   eq(nameToId('SpaceXSI API', {}), 'xai')
 })
