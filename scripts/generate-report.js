@@ -182,6 +182,7 @@ const GROUP_LABELS = {
   observability: ['observability', 'observability'],
   video: ['video', 'video'],
   image: ['image', 'image'],
+  builders: ['app builder', 'app builders'],
   apps: ['AI app', 'AI apps'],
 }
 const OTHER_LABEL = ['other', 'other']
@@ -1634,8 +1635,8 @@ function servicesFromArchive(archive) {
 }
 
 // ── At a glance (aiwatch-reports#162) ────────────────────────────────
-const GLANCE_GROUPS = ['apps', 'agents']
-const GLANCE_GROUP_KO = { apps: 'AI 앱', agents: '코딩 에이전트' }
+const GLANCE_GROUPS = ['apps', 'agents', 'builders']
+const GLANCE_GROUP_KO = { apps: 'AI 앱', agents: '코딩 에이전트', builders: '앱 빌더' }
 
 function longestIncident(data) {
   const mins = data.longestIncidentMin

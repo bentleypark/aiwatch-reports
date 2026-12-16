@@ -1219,6 +1219,16 @@ test('every GROUP_LABELS entry carries both a singular and a plural (aiwatch-rep
   }
 })
 
+test('the builders group (aiwatch#2175) is counted and listed At a glance under its own name, not as "other"', () => {
+  const services = ['lovable', 'v0'].map(id => ({ id, data: { incidents: 0 } }))
+  const meta = { lovable: { name: 'Lovable', group: 'builders' }, v0: { name: 'v0', group: 'builders' } }
+  assert.equal(buildServiceBreakdown(services, meta), '2 app builders')
+  assert.deepStrictEqual(findUngroupedServices(services, meta), [])
+  const summary = buildReaderSummary(services, meta, null, '2026-12')
+  assert.ok(renderGlanceEn(summary, '2027-01', '2026-12', {}).includes('**App builders**'))
+  assert.ok(renderGlanceKo(summary, '2027-01', '2026-12', {}).includes('<p><strong>앱 빌더</strong></p>'))
+})
+
 test('an inherited Object.prototype key is treated as ungrouped, not as a label (aiwatch-reports#98)', () => {
   // A truthiness lookup on a plain object resolves `constructor`/`toString` to an inherited function,
   // which escapes the "other" fallback AND the warning simultaneously — rendering "1 undefined" into
@@ -4207,7 +4217,7 @@ const REAL_ARCHIVE = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '_dat
 // raise). Spread the archive's ids across the real group keys: memberships are synthetic, but the
 // SHAPE is faithful, which is all this ratchet needs. The collapse itself is asserted separately by
 // 'the full render states a real category breakdown'.
-const REAL_GROUPS = ['llm', 'agents', 'voice', 'inference', 'search', 'observability', 'video', 'image', 'apps']
+const REAL_GROUPS = ['llm', 'agents', 'voice', 'inference', 'search', 'observability', 'video', 'image', 'builders', 'apps']
 const metaFor = archive => Object.fromEntries(
   Object.keys(archive.services).map((id, i) => [id, { name: id, group: REAL_GROUPS[i % REAL_GROUPS.length] }]),
 )

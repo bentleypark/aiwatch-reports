@@ -869,6 +869,11 @@ test('heatmapRows places the search group (aiwatch#392) between inference and ob
   assert.deepStrictEqual(heatmapRows(['langsmith', 'tavily', 'voyageai', 'claudeai'], meta, '2026-12').map(r => r.id), ['voyageai', 'tavily', 'langsmith', 'claudeai'])
 })
 
+test('heatmapRows places the builders group (aiwatch#2175) between image and apps, the dashboard order', () => {
+  const meta = { ...META, sd: { name: 'Stability AI', group: 'image' }, lovable: { name: 'Lovable', group: 'builders' } }
+  assert.deepStrictEqual(heatmapRows(['claudeai', 'lovable', 'sd'], meta, '2026-12').map(r => r.id), ['sd', 'lovable', 'claudeai'])
+})
+
 test('a retired service keeps its name and group, so a month that listed it still renders (aiwatch#2127)', () => {
   const live = projectServiceMeta(STATUS_SERVICES)
   assert.equal(live.characterai.name, 'Character.AI')
