@@ -831,7 +831,7 @@ function computeNotableMovers(trend, opts = {}) {
     else if (nDowntime >= nScore && nDowntime >= nMttr) emphasize = 'downtime'
 
     // Direction follows the EMPHASIZED (headline) axis so the 🔺/🔻 marker never contradicts
-    // the bolded metric — e.g. Mistral with Score +1 but downtime +36h is a 🔻 (the downtime
+    // the headline metric — e.g. Mistral with Score +1 but downtime +36h is a 🔻 (the downtime
     // regression is the story; the small score gain is shown transparently beside it). More
     // downtime / slower recovery = worse = declining. Falls back through the other axes if the
     // chosen one is exactly flat.

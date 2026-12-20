@@ -4501,6 +4501,24 @@ test('every resolved SCORE_ANCHOR link keeps its leading #', () => {
   for (const href of links) assert.ok(href.startsWith('#'), `anchor link lost its #: ${href}`)
 })
 
+test('fmtMoverLine bolds the headline metric only when the metrics move in different directions', () => {
+  const mover = (emphasize, score, mttr, downtime) => ({
+    name: 'Svc', declining: true, emphasize,
+    score: { delta: score, points: [{ score: 70, mttr: 60, downtime: 60 }, { score: 70 + score, mttr: 60, downtime: 60 }] },
+    mttr: { delta: mttr }, downtime: { delta: downtime },
+  })
+  const bolded = m => (fmtMoverLine(m).split(' — ').slice(1).join(' — ').match(/\*\*(Score|MTTR|downtime)/g) || []).map(x => x.slice(2))
+
+  for (const emphasize of ['score', 'mttr', 'downtime']) {
+    assert.deepEqual(bolded(mover(emphasize, -6, 1466, 9196)), [], `all worse, ${emphasize}`)
+    assert.deepEqual(bolded(mover(emphasize, 18, -4178, -8810)), [], `all better, ${emphasize}`)
+  }
+  assert.deepEqual(bolded(mover('downtime', 1, 0, 2160)), ['downtime'], 'score better, downtime worse')
+  assert.deepEqual(bolded(mover('mttr', -8, -236, 500)), ['MTTR'], 'mttr better, score and downtime worse')
+  assert.deepEqual(bolded(mover('score', 5, 30, null)), ['Score'], 'score better, mttr worse')
+  assert.deepEqual(bolded(mover('score', -6, 0, null)), [], 'a flat or missing metric has no direction')
+})
+
 test('fmtMoverLine prints every month of the window on every axis (aiwatch-reports#152)', () => {
   const m = {
     name: 'Mistral API', declining: false, emphasize: 'downtime',
