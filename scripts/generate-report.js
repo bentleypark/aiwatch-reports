@@ -1417,9 +1417,9 @@ function buildTrendSection(month, archive, meta, dataDir = path.join(__dirname, 
     parts.push('### Notable Movers', '')
     // Make the selection rule + the arrow semantics explicit (readers shouldn't have to guess
     // why these N appear): ranked by the single largest change across Score / MTTR / downtime,
-    // the bold metric is that change, and 🔺/🔻 track that headline metric — not Score.
+    // 🔺/🔻 track that change — not Score — and it is bold where the metrics disagree.
     parts.push(
-      `*The ${notable.length} services whose **Score, recovery time (MTTR), or total downtime** changed most over the window (ranked by the largest single change, not a fixed threshold). The metric in **bold** is the change that ranked each service here; 🔺 / 🔻 mark whether that headline metric improved or worsened — so a service can show a small Score gain yet land here, and read 🔻, because its downtime regressed.*`,
+      `*The ${notable.length} services whose **Score, recovery time (MTTR), or total downtime** changed most over the window (ranked by the largest single change, not a fixed threshold). 🔺 / 🔻 mark whether the change that ranked each service here improved or worsened. Where the three metrics move in different directions, that change is in **bold** — so a service can show a small Score gain yet land here, and read 🔻, because its downtime regressed.*`,
       '',
     )
     parts.push(...notable.map(m => fmtMoverLine(m)))
@@ -1456,7 +1456,7 @@ function fmtDurationDelta(mins) {
 }
 
 // One Notable-Movers bullet: direction marker + name, then Score · MTTR · Downtime with the
-// axis that moved most bolded. Each axis prints every month of the window; a month with no
+// axis that moved most bolded only when the axes move in different directions. Each axis prints every month of the window; a month with no
 // value renders as "—". Uptime is intentionally absent (see computeNotableMovers).
 function fmtMoverLine(m) {
   const arrow = m.declining ? '🔻' : '🔺'
@@ -1464,7 +1464,10 @@ function fmtMoverLine(m) {
 
   const path = m.score.points.map(p => p.score ?? '—').join(' → ')
   let s = `Score ${path} (${charts.fmtScoreDelta(m.score.delta)})`
-  if (m.emphasize === 'score') s = `**${s}**`
+  // +1 better, −1 worse: a higher Score is better, a higher MTTR / downtime is worse.
+  const directions = [Math.sign(m.score.delta || 0), -Math.sign(m.mttr.delta || 0), -Math.sign(m.downtime.delta || 0)]
+  const mixed = directions.includes(1) && directions.includes(-1)
+  if (mixed && m.emphasize === 'score') s = `**${s}**`
   segs.push(s)
 
   // MTTR / downtime: every month of the window, "—" for a month with no value (a zero-incident month is
@@ -1475,11 +1478,11 @@ function fmtMoverLine(m) {
     return o.delta === null ? path : `${path} (${fmtDurationDelta(o.delta)})`
   }
   let t = `MTTR ${span('mttr', m.mttr)}`
-  if (m.emphasize === 'mttr') t = `**${t}**`
+  if (mixed && m.emphasize === 'mttr') t = `**${t}**`
   segs.push(t)
 
   let d = `downtime ${span('downtime', m.downtime)}`
-  if (m.emphasize === 'downtime') d = `**${d}**`
+  if (mixed && m.emphasize === 'downtime') d = `**${d}**`
   segs.push(d)
 
   return `- ${arrow} **${m.name}** — ${segs.join(' · ')}`
