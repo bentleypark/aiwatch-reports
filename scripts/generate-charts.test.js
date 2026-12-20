@@ -71,7 +71,7 @@ test('nameForMonth switches a renamed service label at its rename month', () => 
   eq(nameForMonth('groq', '2026-09', META), 'Groq Cloud')
   eq(nameForMonth('groq', '2026-10', META), 'GroqCloud')
   eq(nameForMonth('cursor', '2026-10', META), 'Cursor')
-  eq(nameForMonth('cursor', '2026-11', META), 'Cursor')
+  eq(nameForMonth('cursor', '2026-11', META), 'Grok Build (Cursor)')
   eq(nameForMonth('cursor', '2026-12', META), 'Grok Build (Cursor)')
   eq(nameForMonth('cohere', '2026-10', META), 'Cohere API')
   eq(nameForMonth('cohere', '2026-11', META), 'Cohere')
