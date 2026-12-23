@@ -490,22 +490,22 @@
             "score": 82,
             "grade": "good",
             "scoreConfidence": "high",
-            "monthlyScore": 82,
+            "monthlyScore": 84,
             "monthlyGrade": "good",
             "monthlyScoreConfidence": "high",
             "monthlyScoreBreakdown": {
                 "uptime": 39.7,
-                "incidents": 22.8,
-                "recovery": 10.9,
+                "incidents": 22.2,
+                "recovery": 13.7,
                 "responsiveness": 8.9,
                 "speed": 6.2,
                 "stability": 2.7,
                 "responsivenessStatus": "available"
             },
-            "incidents": 3,
-            "countedIncidents": 2,
-            "avgResolutionMin": 94,
-            "totalDowntimeMin": 187,
+            "incidents": 4,
+            "countedIncidents": 4,
+            "avgResolutionMin": 52,
+            "totalDowntimeMin": 206,
             "longestIncidentMin": 165,
             "avgLatencyMs": 249,
             "p95LatencyMs": 349,
@@ -518,17 +518,6 @@
             "p50LatencyMs": 193,
             "cvCombined": 0.66,
             "incidentList": [
-                {
-                    "id": "bcf097c1-a8d5-4b91-936d-4824c4c001b7",
-                    "title": "Total Unavailability on ML4 GLM5.2 and GLM5.3",
-                    "startedAt": "2026-10-12T13:19:00.000Z",
-                    "resolvedAt": "2026-10-12T13:19:00.000Z",
-                    "durationMin": 0,
-                    "finalStatus": "resolved",
-                    "impact": "minor",
-                    "startUnknown": true,
-                    "zeroLengthRecord": true
-                },
                 {
                     "id": "48bffa98-8d20-4ad9-ad63-b533b5f06ba6",
                     "title": "Elevated error rates on workflow APIs",
@@ -546,6 +535,24 @@
                     "durationMin": 165,
                     "finalStatus": "resolved",
                     "impact": "minor"
+                },
+                {
+                    "id": "060f69a5-9a64-484b-8e09-074e33cb5956",
+                    "title": "Vibe Code Web sessions failing",
+                    "startedAt": "2026-10-19T16:15:00.000Z",
+                    "resolvedAt": "2026-10-19T16:21:00.000Z",
+                    "impact": "minor",
+                    "durationMin": 6,
+                    "finalStatus": "resolved"
+                },
+                {
+                    "id": "bcf097c1-a8d5-4b91-936d-4824c4c001b7",
+                    "title": "Total Unavailability on ML4 GLM5.2 and GLM5.3",
+                    "startedAt": "2026-10-12T12:48:31.000Z",
+                    "resolvedAt": "2026-10-12T13:01:10.000Z",
+                    "impact": "minor",
+                    "durationMin": 13,
+                    "finalStatus": "resolved"
                 }
             ],
             "components": [
@@ -2570,17 +2577,17 @@
             "monthlyScoreConfidence": "medium",
             "monthlyScoreBreakdown": {
                 "uptime": null,
-                "incidents": 16.9,
-                "recovery": 10.8,
+                "incidents": 17.4,
+                "recovery": 10.2,
                 "responsiveness": 5.4,
                 "speed": 2.8,
                 "stability": 2.6,
                 "responsivenessStatus": "available"
             },
-            "incidents": 10,
-            "countedIncidents": 9,
-            "avgResolutionMin": 98,
-            "totalDowntimeMin": 883,
+            "incidents": 9,
+            "countedIncidents": 8,
+            "avgResolutionMin": 110,
+            "totalDowntimeMin": 882,
             "longestIncidentMin": 298,
             "avgLatencyMs": 667,
             "p95LatencyMs": 920,
@@ -2628,15 +2635,6 @@
                     "durationMin": 133,
                     "finalStatus": "resolved",
                     "impact": "major"
-                },
-                {
-                    "id": "01M52GCS3NC5PXPV1JHCZSSPH2",
-                    "title": "Test",
-                    "startedAt": "2026-10-16T14:03:29.268Z",
-                    "resolvedAt": "2026-10-16T14:04:22.448Z",
-                    "durationMin": 1,
-                    "finalStatus": "resolved",
-                    "impact": "minor"
                 },
                 {
                     "id": "01M5FR6XA5QT8Q91QZ1HWJXNZS",

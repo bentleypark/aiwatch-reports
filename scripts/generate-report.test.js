@@ -769,7 +769,7 @@ test('an average taken over fewer entries than the count names its divisor (aiwa
   const kimi = { id: 'kimi', data: { incidents: 44, countedIncidents: 21, avgResolutionMin: 86, totalDowntimeMin: 1808, longestIncidentMin: 566 } }
   eq(buildWhy(kimi, 'kimi'), '44 incidents, avg 1h 26m over 21')
   const { tableRows } = buildIncidentTable([kimi], sampleMeta)
-  assert.ok(tableRows.includes('<td class="hide-mobile">1h 26m over 21</td>'), tableRows)
+  assert.ok(tableRows.includes('<td>1h 26m over 21</td></tr>'), tableRows)
 })
 test('no divisor when it equals the count, is absent, or there is no average', () => {
   eq(buildWhy({ id: 'a', data: { incidents: 12, countedIncidents: 12, avgResolutionMin: 86 } }, 'a'), '12 incidents, avg 1h 26m')
@@ -812,7 +812,7 @@ test('the count-column note names the services whose every entry is reconstructe
   ]
   const one = buildIncidentTable(rows, meta)
   assert.equal(one.reconstructedNote, '>\n> **Longest and Avg Resolution read "—" for Together AI.** Every entry for this service this month is reconstructed, so none carries a recovery time.\n')
-  assert.ok(one.tableRows.includes('<tr><td>Together AI</td><td>2</td><td>32h 30m</td><td class="hide-mobile">—</td><td class="hide-mobile">—</td></tr>'), one.tableRows)
+  assert.ok(one.tableRows.includes('<tr><td>Together AI</td><td>2</td><td>32h 30m</td><td class="hide-mobile">—</td><td>—</td></tr>'), one.tableRows)
 
   const two = buildIncidentTable([...rows, row('helicone', { incidents: 1, countedIncidents: 0, totalDowntimeMin: 60, incidentList: [derived] })], meta)
   assert.equal(two.reconstructedNote, '>\n> **Longest and Avg Resolution read "—" for Together AI and Helicone.** Every entry for these services this month is reconstructed, so none carries a recovery time.\n')
@@ -820,6 +820,18 @@ test('the count-column note names the services whose every entry is reconstructe
   assert.equal(buildIncidentTable(rows.slice(1), meta).reconstructedNote, '', 'no all-reconstructed service → no clause')
   const truncated = row('together', { incidents: 250, countedIncidents: 10, totalDowntimeMin: 9000, longestIncidentMin: 300, avgResolutionMin: 100, incidentList: Array(200).fill(derived) })
   assert.equal(buildIncidentTable([truncated], meta).reconstructedNote, '', 'a list cut at the archive cap proves nothing about the dropped rows')
+})
+test('the template and every published month show Avg Resolution on mobile', () => {
+  const fs = require('fs')
+  const path = require('path')
+  const root = path.join(__dirname, '..')
+  const files = ['_templates/monthly-report.md', ...fs.readdirSync(root).filter(d => /^\d{4}-\d{2}$/.test(d)).map(d => `${d}/index.md`)]
+  assert.ok(files.length > 1, files)
+  for (const f of files) {
+    const md = fs.readFileSync(path.join(root, f), 'utf8')
+    assert.ok(md.includes('<th>Avg Resolution</th>'), f)
+    assert.ok(!/<td class="hide-mobile">[^<]*<\/td><\/tr>/.test(md), f)
+  }
 })
 
 test('every zero-incident service with a live feed is a confirmed zero (aiwatch-reports#75)', () => {
@@ -1217,6 +1229,16 @@ test('every GROUP_LABELS entry carries both a singular and a plural (aiwatch-rep
         `GROUP_LABELS.${g} form ${JSON.stringify(form)} must be a real word (a 1-char value is the bare-string bug)`)
     }
   }
+})
+
+test('the builders group (aiwatch#2175) is counted and listed At a glance under its own name, not as "other"', () => {
+  const services = ['lovable', 'v0'].map(id => ({ id, data: { incidents: 0 } }))
+  const meta = { lovable: { name: 'Lovable', group: 'builders' }, v0: { name: 'v0', group: 'builders' } }
+  assert.equal(buildServiceBreakdown(services, meta), '2 app builders')
+  assert.deepStrictEqual(findUngroupedServices(services, meta), [])
+  const summary = buildReaderSummary(services, meta, null, '2026-12')
+  assert.ok(renderGlanceEn(summary, '2027-01', '2026-12', {}).includes('**App builders**'))
+  assert.ok(renderGlanceKo(summary, '2027-01', '2026-12', {}).includes('<p><strong>앱 빌더</strong></p>'))
 })
 
 test('an inherited Object.prototype key is treated as ungrouped, not as a label (aiwatch-reports#98)', () => {
@@ -4207,7 +4229,7 @@ const REAL_ARCHIVE = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '_dat
 // raise). Spread the archive's ids across the real group keys: memberships are synthetic, but the
 // SHAPE is faithful, which is all this ratchet needs. The collapse itself is asserted separately by
 // 'the full render states a real category breakdown'.
-const REAL_GROUPS = ['llm', 'agents', 'voice', 'inference', 'search', 'observability', 'video', 'image', 'apps']
+const REAL_GROUPS = ['llm', 'agents', 'voice', 'inference', 'search', 'observability', 'video', 'image', 'builders', 'apps']
 const metaFor = archive => Object.fromEntries(
   Object.keys(archive.services).map((id, i) => [id, { name: id, group: REAL_GROUPS[i % REAL_GROUPS.length] }]),
 )
@@ -4489,6 +4511,24 @@ test('every resolved SCORE_ANCHOR link keeps its leading #', () => {
   const links = [...out.matchAll(/\]\(([^)]*aiwatch-score--[^)]*)\)/g)].map(m => m[1])
   assert.ok(links.length >= 2, `expected several Score links, found ${links.length}`)
   for (const href of links) assert.ok(href.startsWith('#'), `anchor link lost its #: ${href}`)
+})
+
+test('fmtMoverLine bolds the headline metric only when the metrics move in different directions', () => {
+  const mover = (emphasize, score, mttr, downtime) => ({
+    name: 'Svc', declining: true, emphasize,
+    score: { delta: score, points: [{ score: 70, mttr: 60, downtime: 60 }, { score: 70 + score, mttr: 60, downtime: 60 }] },
+    mttr: { delta: mttr }, downtime: { delta: downtime },
+  })
+  const bolded = m => (fmtMoverLine(m).split(' — ').slice(1).join(' — ').match(/\*\*(Score|MTTR|downtime)/g) || []).map(x => x.slice(2))
+
+  for (const emphasize of ['score', 'mttr', 'downtime']) {
+    assert.deepEqual(bolded(mover(emphasize, -6, 1466, 9196)), [], `all worse, ${emphasize}`)
+    assert.deepEqual(bolded(mover(emphasize, 18, -4178, -8810)), [], `all better, ${emphasize}`)
+  }
+  assert.deepEqual(bolded(mover('downtime', 1, 0, 2160)), ['downtime'], 'score better, downtime worse')
+  assert.deepEqual(bolded(mover('mttr', -8, -236, 500)), ['MTTR'], 'mttr better, score and downtime worse')
+  assert.deepEqual(bolded(mover('score', 5, 30, null)), ['Score'], 'score better, mttr worse')
+  assert.deepEqual(bolded(mover('score', -6, 0, null)), [], 'a flat or missing metric has no direction')
 })
 
 test('fmtMoverLine prints every month of the window on every axis (aiwatch-reports#152)', () => {

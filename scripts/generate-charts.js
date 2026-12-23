@@ -73,7 +73,7 @@ const NAME_HISTORY = {
   ],
   windsurf: [{ until: '2026-08', name: 'Windsurf' }, { name: 'Windsurf (Devin Desktop)' }],
   groq: [{ until: '2026-10', name: 'Groq Cloud' }, { name: 'GroqCloud' }],
-  cursor: [{ until: '2026-12', name: 'Cursor' }, { name: 'Grok Build (Cursor)' }],
+  cursor: [{ until: '2026-11', name: 'Cursor' }, { name: 'Grok Build (Cursor)' }],
   cohere: [{ until: '2026-11', name: 'Cohere API' }, { name: 'Cohere' }],
 }
 
@@ -111,7 +111,7 @@ function nameHistoryDrift(meta) {
 }
 
 // The dashboard's section order (aiwatch src/pages/Overview.jsx SECTION_KEYS).
-const GROUP_ORDER = ['llm', 'agents', 'voice', 'inference', 'search', 'observability', 'video', 'image', 'apps']
+const GROUP_ORDER = ['llm', 'agents', 'voice', 'inference', 'search', 'observability', 'video', 'image', 'builders', 'apps']
 
 // PURE. Heatmap rows for the report month: every id in that month's archive, grouped in the
 // dashboard's section order, each group in /api/v1/status order. A null/empty archive roster falls
@@ -831,7 +831,7 @@ function computeNotableMovers(trend, opts = {}) {
     else if (nDowntime >= nScore && nDowntime >= nMttr) emphasize = 'downtime'
 
     // Direction follows the EMPHASIZED (headline) axis so the 🔺/🔻 marker never contradicts
-    // the bolded metric — e.g. Mistral with Score +1 but downtime +36h is a 🔻 (the downtime
+    // the headline metric — e.g. Mistral with Score +1 but downtime +36h is a 🔻 (the downtime
     // regression is the story; the small score gain is shown transparently beside it). More
     // downtime / slower recovery = worse = declining. Falls back through the other axes if the
     // chosen one is exactly flat.

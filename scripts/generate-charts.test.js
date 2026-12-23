@@ -71,7 +71,7 @@ test('nameForMonth switches a renamed service label at its rename month', () => 
   eq(nameForMonth('groq', '2026-09', META), 'Groq Cloud')
   eq(nameForMonth('groq', '2026-10', META), 'GroqCloud')
   eq(nameForMonth('cursor', '2026-10', META), 'Cursor')
-  eq(nameForMonth('cursor', '2026-11', META), 'Cursor')
+  eq(nameForMonth('cursor', '2026-11', META), 'Grok Build (Cursor)')
   eq(nameForMonth('cursor', '2026-12', META), 'Grok Build (Cursor)')
   eq(nameForMonth('cohere', '2026-10', META), 'Cohere API')
   eq(nameForMonth('cohere', '2026-11', META), 'Cohere')
@@ -867,6 +867,11 @@ test('heatmapRows gives every archived service a row, including ones no hand-kep
 test('heatmapRows places the search group (aiwatch#392) between inference and observability, the dashboard order', () => {
   const meta = { ...META, tavily: { name: 'Tavily', group: 'search' } }
   assert.deepStrictEqual(heatmapRows(['langsmith', 'tavily', 'voyageai', 'claudeai'], meta, '2026-12').map(r => r.id), ['voyageai', 'tavily', 'langsmith', 'claudeai'])
+})
+
+test('heatmapRows places the builders group (aiwatch#2175) between image and apps, the dashboard order', () => {
+  const meta = { ...META, sd: { name: 'Stability AI', group: 'image' }, lovable: { name: 'Lovable', group: 'builders' } }
+  assert.deepStrictEqual(heatmapRows(['claudeai', 'lovable', 'sd'], meta, '2026-12').map(r => r.id), ['sd', 'lovable', 'claudeai'])
 })
 
 test('a retired service keeps its name and group, so a month that listed it still renders (aiwatch#2127)', () => {

@@ -13,10 +13,10 @@
             "monthlyScore": 72,
             "monthlyGrade": "fair",
             "monthlyScoreConfidence": "high",
-            "incidents": 9,
-            "countedIncidents": 9,
-            "avgResolutionMin": 76,
-            "totalDowntimeMin": 687,
+            "incidents": 8,
+            "countedIncidents": 8,
+            "avgResolutionMin": 82,
+            "totalDowntimeMin": 654,
             "longestIncidentMin": 178,
             "avgLatencyMs": 210,
             "p95LatencyMs": 246,
@@ -79,15 +79,6 @@
                     "impact": "major"
                 },
                 {
-                    "id": "t8fpw9vcshl9",
-                    "title": "Issues with Google Play subscriptions",
-                    "startedAt": "2026-09-16T16:18:10.735Z",
-                    "resolvedAt": "2026-09-16T16:51:09.019Z",
-                    "durationMin": 33,
-                    "finalStatus": "resolved",
-                    "impact": null
-                },
-                {
                     "id": "7g1qpkyz5gxh",
                     "title": "Elevated errors for multiple models",
                     "startedAt": "2026-09-22T00:57:26.126Z",
@@ -105,7 +96,16 @@
                     "finalStatus": "resolved",
                     "impact": "major"
                 }
-            ]
+            ],
+            "monthlyScoreBreakdown": {
+                "uptime": 37.8,
+                "incidents": 13.3,
+                "recovery": 10,
+                "responsiveness": 10.6,
+                "speed": 6.5,
+                "stability": 4.1,
+                "responsivenessStatus": "available"
+            }
         },
         "openai": {
             "uptime": 99.91,
@@ -351,10 +351,10 @@
             "monthlyScore": 73,
             "monthlyGrade": "fair",
             "monthlyScoreConfidence": "high",
-            "incidents": 46,
-            "countedIncidents": 36,
-            "avgResolutionMin": 41,
-            "totalDowntimeMin": 1469,
+            "incidents": 45,
+            "countedIncidents": 35,
+            "avgResolutionMin": 37,
+            "totalDowntimeMin": 1309,
             "longestIncidentMin": 468,
             "avgLatencyMs": 246,
             "p95LatencyMs": 310,
@@ -764,15 +764,6 @@
                     "startedAt": "2026-09-29T07:45:00.000Z",
                     "resolvedAt": "2026-09-29T08:06:00.000Z",
                     "durationMin": 21,
-                    "finalStatus": "resolved",
-                    "impact": null
-                },
-                {
-                    "id": "fcc64184-7c9a-45d8-9fb4-e2c862f7e195",
-                    "title": "Elevated error rate on some of our services",
-                    "startedAt": "2026-09-29T12:54:00.000Z",
-                    "resolvedAt": "2026-09-29T15:34:00.000Z",
-                    "durationMin": 160,
                     "finalStatus": "resolved",
                     "impact": null
                 }
@@ -2778,9 +2769,9 @@
             "monthlyGrade": "good",
             "monthlyScoreConfidence": "high",
             "incidents": 3,
-            "countedIncidents": 2,
-            "avgResolutionMin": 53,
-            "totalDowntimeMin": 106,
+            "countedIncidents": 3,
+            "avgResolutionMin": 38,
+            "totalDowntimeMin": 113,
             "longestIncidentMin": 75,
             "avgLatencyMs": 1123,
             "p95LatencyMs": 1427,
@@ -2788,17 +2779,6 @@
             "p50LatencyMs": 912,
             "cvCombined": 0.497,
             "incidentList": [
-                {
-                    "id": "qmqsf2bvtv42",
-                    "title": "Elevated turnaround times for async transcription",
-                    "startedAt": "2026-09-13T23:30:00.000Z",
-                    "resolvedAt": "2026-09-13T23:30:00.000Z",
-                    "durationMin": 0,
-                    "finalStatus": "resolved",
-                    "impact": null,
-                    "startUnknown": true,
-                    "zeroLengthRecord": true
-                },
                 {
                     "id": "jfgvq10x906m",
                     "title": "Outage on US Async Endpoint",
@@ -2816,6 +2796,15 @@
                     "durationMin": 31,
                     "finalStatus": "resolved",
                     "impact": "minor"
+                },
+                {
+                    "id": "qmqsf2bvtv42",
+                    "title": "Elevated turnaround times for async transcription",
+                    "startedAt": "2026-09-13T23:30:00.000Z",
+                    "resolvedAt": "2026-09-13T23:37:00.000Z",
+                    "impact": null,
+                    "durationMin": 7,
+                    "finalStatus": "resolved"
                 }
             ],
             "components": [
@@ -2849,7 +2838,16 @@
                     "name": "Transcription Queue",
                     "uptime": 100
                 }
-            ]
+            ],
+            "monthlyScoreBreakdown": {
+                "uptime": 39.7,
+                "incidents": 22,
+                "recovery": 12,
+                "responsiveness": 4.7,
+                "speed": 1,
+                "stability": 3.7,
+                "responsivenessStatus": "available"
+            }
         },
         "deepgram": {
             "uptime": 100,

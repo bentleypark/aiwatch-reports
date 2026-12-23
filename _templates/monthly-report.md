@@ -193,10 +193,10 @@ These p75 figures are a network-latency reference: direct API-endpoint round-tri
 
 <table>
 <thead>
-<tr><th>Service</th><th>Inc</th><th>Downtime (longest)</th><th class="hide-mobile">Longest</th><th class="hide-mobile">Avg Resolution</th></tr>
+<tr><th>Service</th><th>Inc</th><th>Downtime (longest)</th><th class="hide-mobile">Longest</th><th>Avg Resolution</th></tr>
 </thead>
 <tbody>
-<tr><td></td><td></td><td></td><td class="hide-mobile"></td><td class="hide-mobile"></td></tr>
+<tr><td></td><td></td><td></td><td class="hide-mobile"></td><td></td></tr>
 </tbody>
 </table>
 
