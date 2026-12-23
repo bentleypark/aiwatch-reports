@@ -24,8 +24,8 @@
             },
             "incidents": 9,
             "countedIncidents": 9,
-            "avgResolutionMin": 45,
-            "totalDowntimeMin": 403,
+            "avgResolutionMin": 47,
+            "totalDowntimeMin": 426,
             "longestIncidentMin": 149,
             "avgLatencyMs": 148,
             "p95LatencyMs": 242,
@@ -215,22 +215,6 @@
                     ]
                 },
                 {
-                    "id": "yl30wkjblcm6",
-                    "title": "Elevated errors for multiple models",
-                    "startedAt": "2026-11-25T05:32:26.193Z",
-                    "resolvedAt": "2026-11-25T05:32:26.264Z",
-                    "durationMin": 1,
-                    "finalStatus": "resolved",
-                    "impact": null,
-                    "timeline": [
-                        {
-                            "at": "2026-11-25T05:32:26.264Z",
-                            "stage": "resolved",
-                            "text": "We have identified an issue which affected Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5 from 20:52 PT on November 24 / 04:52 UTC on November 25 to 21:16 PT on November 24 / 05:16 UTC on November 25, resulting in elevated errors. This issue has been res"
-                        }
-                    ]
-                },
-                {
                     "id": "0x1yvzkfmmxj",
                     "title": "Degraded performance for Claude Fable 5.2",
                     "startedAt": "2026-11-27T10:34:01.804Z",
@@ -257,6 +241,22 @@
                             "stage": "resolved"
                         }
                     ]
+                },
+                {
+                    "id": "yl30wkjblcm6",
+                    "title": "Elevated errors for multiple models",
+                    "startedAt": "2026-11-25T04:52:00.000Z",
+                    "resolvedAt": "2026-11-25T05:16:00.000Z",
+                    "impact": null,
+                    "durationMin": 24,
+                    "finalStatus": "resolved",
+                    "timeline": [
+                        {
+                            "at": "2026-11-25T05:32:26.264Z",
+                            "stage": "resolved",
+                            "text": "We have identified an issue which affected Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5 from 20:52 PT on November 24 / 04:52 UTC on November 25 to 21:16 PT on November 24 / 05:16 UTC on November 25, resulting in elevated errors. This issue has been res"
+                        }
+                    ]
                 }
             ]
         },
@@ -279,11 +279,11 @@
                 "stability": 2.5,
                 "responsivenessStatus": "available"
             },
-            "incidents": 5,
-            "countedIncidents": 5,
-            "avgResolutionMin": 57,
-            "totalDowntimeMin": 283,
-            "longestIncidentMin": 141,
+            "incidents": 4,
+            "countedIncidents": 4,
+            "avgResolutionMin": 36,
+            "totalDowntimeMin": 142,
+            "longestIncidentMin": 57,
             "avgLatencyMs": 194,
             "p95LatencyMs": 273,
             "latencySpikes": 52,
@@ -311,26 +311,6 @@
                         },
                         {
                             "at": "2026-11-09T23:50:46Z",
-                            "stage": "resolved"
-                        }
-                    ]
-                },
-                {
-                    "id": "01M71W79MAGEXEX93QTVTBYJ4K",
-                    "title": "Incorrect cost data in Costs API exports",
-                    "startedAt": "2026-11-10T04:42:21Z",
-                    "resolvedAt": "2026-11-10T07:02:33Z",
-                    "durationMin": 141,
-                    "finalStatus": "resolved",
-                    "impact": null,
-                    "timeline": [
-                        {
-                            "at": "2026-11-10T04:42:21Z",
-                            "stage": "monitoring",
-                            "text": "We have identified an issue causing incorrect cost data in Costs API exports published between November 6 and 9. We are working to correct the affected records and will provide an update once recovery is confirmed."
-                        },
-                        {
-                            "at": "2026-11-10T07:02:33Z",
                             "stage": "resolved"
                         }
                     ]
@@ -2683,7 +2663,7 @@
             "incidents": 2,
             "countedIncidents": 2,
             "avgResolutionMin": 78,
-            "totalDowntimeMin": 155,
+            "totalDowntimeMin": 156,
             "longestIncidentMin": 154,
             "avgLatencyMs": 154,
             "p95LatencyMs": 246,
@@ -2719,11 +2699,11 @@
                 {
                     "id": "09117tynqxw2",
                     "title": "Partial Service Disruption",
-                    "startedAt": "2026-11-17T08:00:20.746Z",
-                    "resolvedAt": "2026-11-17T08:00:20.802Z",
-                    "durationMin": 1,
-                    "finalStatus": "resolved",
+                    "startedAt": "2026-11-17T07:23:00.000Z",
+                    "resolvedAt": "2026-11-17T07:25:00.000Z",
                     "impact": null,
+                    "durationMin": 2,
+                    "finalStatus": "resolved",
                     "timeline": [
                         {
                             "at": "2026-11-17T08:00:20.802Z",
@@ -3429,16 +3409,16 @@
             "monthlyScoreBreakdown": {
                 "uptime": 40,
                 "incidents": 23.5,
-                "recovery": 11.4,
+                "recovery": 11.8,
                 "responsiveness": 5.9,
                 "speed": 3.7,
                 "stability": 2.2,
                 "responsivenessStatus": "available"
             },
             "incidents": 2,
-            "countedIncidents": 1,
-            "avgResolutionMin": 76,
-            "totalDowntimeMin": 76,
+            "countedIncidents": 2,
+            "avgResolutionMin": 58,
+            "totalDowntimeMin": 116,
             "longestIncidentMin": 76,
             "avgLatencyMs": 610,
             "p95LatencyMs": 811,
@@ -3486,13 +3466,11 @@
                 {
                     "id": "12vrf6ym227h",
                     "title": "Increase in errors on new connects for Real-time STT sessions in the US region",
-                    "startedAt": "2026-11-20T15:30:00.000Z",
-                    "resolvedAt": "2026-11-20T15:30:00.000Z",
-                    "durationMin": 0,
-                    "finalStatus": "resolved",
+                    "startedAt": "2026-11-20T15:35:00.000Z",
+                    "resolvedAt": "2026-11-20T16:15:00.000Z",
                     "impact": "minor",
-                    "startUnknown": true,
-                    "zeroLengthRecord": true,
+                    "durationMin": 40,
+                    "finalStatus": "resolved",
                     "timeline": [
                         {
                             "at": "2026-11-20T15:30:00.000Z",
@@ -7665,10 +7643,10 @@
                 "stability": null,
                 "responsivenessStatus": "unsupported"
             },
-            "incidents": 15,
-            "countedIncidents": 14,
-            "avgResolutionMin": 311,
-            "totalDowntimeMin": 4360,
+            "incidents": 14,
+            "countedIncidents": 13,
+            "avgResolutionMin": 329,
+            "totalDowntimeMin": 4283,
             "longestIncidentMin": 1789,
             "avgLatencyMs": null,
             "p95LatencyMs": null,
@@ -7901,26 +7879,6 @@
                         },
                         {
                             "at": "2026-11-13T05:55:44Z",
-                            "stage": "resolved"
-                        }
-                    ]
-                },
-                {
-                    "id": "01M7C40W0N5MZHNW0YM09QV962",
-                    "title": "Elevated errors with ChatGPT billing and Ads billing",
-                    "startedAt": "2026-11-14T04:11:04Z",
-                    "resolvedAt": "2026-11-14T05:27:53Z",
-                    "durationMin": 77,
-                    "finalStatus": "resolved",
-                    "impact": null,
-                    "timeline": [
-                        {
-                            "at": "2026-11-14T04:11:04Z",
-                            "stage": "monitoring",
-                            "text": "We are monitoring recovery from errors affecting ChatGPT billing, including checkout, and Ads invoice retrieval."
-                        },
-                        {
-                            "at": "2026-11-14T05:27:53Z",
                             "stage": "resolved"
                         }
                     ]

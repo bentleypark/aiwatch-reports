@@ -22,7 +22,7 @@
   <polyline points="40.0,155.0 220.0,137.0 400.0,104.0" fill="none" stroke="#8b949e" stroke-width="1" opacity="0.18"/>
   <polyline points="40.0,182.0 220.0,128.0 400.0,98.0" fill="none" stroke="#8b949e" stroke-width="1" opacity="0.18"/>
   <polyline points="220.0,134.0 400.0,128.0" fill="none" stroke="#8b949e" stroke-width="1" opacity="0.18"/>
-  <polyline points="40.0,131.0 220.0,104.0 400.0,101.0" fill="none" stroke="#8b949e" stroke-width="1" opacity="0.18"/>
+  <polyline points="40.0,131.0 220.0,98.0 400.0,101.0" fill="none" stroke="#8b949e" stroke-width="1" opacity="0.18"/>
   <polyline points="40.0,107.0 220.0,86.0 400.0,80.0" fill="none" stroke="#8b949e" stroke-width="1" opacity="0.18"/>
   <polyline points="40.0,83.0 220.0,104.0 400.0,77.0" fill="none" stroke="#8b949e" stroke-width="1" opacity="0.18"/>
   <polyline points="40.0,131.0 220.0,122.0 400.0,104.0" fill="none" stroke="#8b949e" stroke-width="1" opacity="0.18"/>
@@ -64,7 +64,7 @@
   <polyline points="40.0,116.0 220.0,110.0 400.0,164.0" fill="none" stroke="#ef4444" stroke-width="2.5" opacity="0.95"/>
   <text x="408.0" y="168.0" fill="#ef4444" font-size="11" font-family="ui-monospace,monospace">claude.ai −16</text>
   <polyline points="40.0,158.0 220.0,221.0 400.0,176.0" fill="none" stroke="#ef4444" stroke-width="2.5" opacity="0.95"/>
-  <text x="408.0" y="180.0" fill="#ef4444" font-size="11" font-family="ui-monospace,monospace">Cursor −6</text>
+  <text x="408.0" y="180.0" fill="#ef4444" font-size="11" font-family="ui-monospace,monospace">Grok Build (Cursor) −6</text>
   <polyline points="40.0,116.0 220.0,140.0 400.0,146.0" fill="none" stroke="#ef4444" stroke-width="2.5" opacity="0.95"/>
   <text x="408.0" y="150.0" fill="#ef4444" font-size="11" font-family="ui-monospace,monospace">OpenRouter −10</text>
   <polyline points="40.0,152.0 220.0,92.0 400.0,98.0" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.95"/>

@@ -20,7 +20,7 @@
   <text x="195" y="152" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">GroqCloud</text>
   <rect x="203" y="139" width="291" height="18" rx="3" fill="#22c55e" opacity="0.85"/>
   <text x="502" y="152" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">91  (Excellent)</text>
-  <text x="195" y="180" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">Cohere API</text>
+  <text x="195" y="180" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">Cohere</text>
   <rect x="203" y="167" width="288" height="18" rx="3" fill="#22c55e" opacity="0.85"/>
   <text x="499" y="180" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">90  (Excellent)</text>
   <text x="195" y="208" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">Cerebras Inference</text>
