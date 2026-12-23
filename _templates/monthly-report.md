@@ -3,12 +3,13 @@ layout: page
 title: "[MON] [YEAR] AI Reliability Report"
 description: "Monthly reliability report for [SERVICE_COUNT] AI services including OpenAI, Anthropic Claude, Gemini, Amazon Bedrock, Pinecone, and more. Uptime, incidents, and AIWatch Score rankings."
 date: [YYYY-MM-DD]
+image: /assets/[YYYY-MM]/og.png
 published: true
 ---
 
 > **Source**: [ai-watch.dev](https://ai-watch.dev) — Real-time AI service status monitoring
 > **Period**: [MONTH] 1–[LAST_DAY], [YEAR]
-> **Published**: [PUBLISH_MONTH] [YEAR]
+> **Published**: {{ page.date | date: "%B %Y" }}
 > **Services monitored**: [SERVICE_COUNT] — [SERVICE_BREAKDOWN]
 
 <!-- AUTHORING SELF-CHECK — read before writing prose; these are the recurring misses:
@@ -269,7 +270,7 @@ These p75 figures are a network-latency reference: direct API-endpoint round-tri
 * **Component Reliability:** A **different measurement** from every other uptime figure in this report — do not compare them. AIWatch polls each service's status page every 5 minutes and, per component, counts a poll as good **only** when that component reads `operational`; `degraded` and `partial outage` both count against it, with no weighting by incident severity (severity is recorded per *service*, not per component). The percentage is that ratio of good polls, over the days AIWatch could read the page. Only components AIWatch surfaces for that service are counted — billing, docs and compliance surfaces are excluded — and a service needs at least two of them to appear at all. The table lists only each service's **weakest** component, and only when it fell below 99.9%: it is a list of where to look, not a ranking of everything.
 * **Timezone Standard:** All timestamps are recorded in **UTC**.
 
-**Next report**: [NEXT_MONTH] [YEAR]
+**Next report**: [NEXT_MONTH]
 
 ---
 

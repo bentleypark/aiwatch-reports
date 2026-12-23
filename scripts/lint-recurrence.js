@@ -99,10 +99,18 @@ function findEmptySections(md) {
   return out
 }
 
+// PURE. One day either side: the author's calendar day can differ from UTC.
+function isPublishDay(date, today) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return false
+  const day = Date.parse(`${date}T00:00:00Z`)
+  const now = Date.parse(`${today.toISOString().slice(0, 10)}T00:00:00Z`)
+  return Math.abs(now - day) <= 86_400_000
+}
+
 // PURE. Decide the lint result for one report against its prior month. Reuses #54's
 // extraction verbatim. A `published: false` draft is exempt (fences are expected there).
 //   { md, priorMd?, month?, priorMonth? } → { published, errors:[{line,message}], warnings:[{message}] }
-function lintReport({ md, priorMd = null, month = '', priorMonth = '' }) {
+function lintReport({ md, priorMd = null, month = '', priorMonth = '', isNew = false, today = new Date() }) {
   const published = isPublished(md)
   const errors = []
   const warnings = []
@@ -113,6 +121,13 @@ function lintReport({ md, priorMd = null, month = '', priorMonth = '' }) {
   }
   for (const e of findEmptySections(md)) {
     errors.push({ line: e.line, message: `"## ${e.heading}" has no content — fill it or delete the section before publishing` })
+  }
+
+  if (isNew) {
+    const { date } = parseFrontmatter(md)
+    if (!isPublishDay(date, today)) {
+      errors.push({ line: 1, message: `front-matter date is "${date}" — set it to the day the report is published (today is ${today.toISOString().slice(0, 10)} UTC)` })
+    }
   }
 
   if (priorMd) {
@@ -130,6 +145,7 @@ function lintReport({ md, priorMd = null, month = '', priorMonth = '' }) {
 
 // ── CLI ──────────────────────────────────────────────────────────────
 // Usage: node scripts/lint-recurrence.js <report/index.md> [<report/index.md> …]
+// NEW_REPORTS (space-separated paths) names the reports the PR adds; those also get the publish-day check.
 // Emits GitHub Actions annotations; exits non-zero iff any report has a fence error.
 
 // Resolve the prior month's report path relative to a `NNNN-NN/index.md` report path.
@@ -141,7 +157,7 @@ function priorReportPath(reportPath) {
   return { month, priorMonth, priorPath }
 }
 
-function lintFile(reportPath) {
+function lintFile(reportPath, isNew = false) {
   let md
   try {
     md = fs.readFileSync(reportPath, 'utf-8')
@@ -155,7 +171,7 @@ function lintFile(reportPath) {
     try { priorMd = fs.readFileSync(priorPath, 'utf-8') } catch { priorMd = null /* prior month absent → skip warn */ }
   }
 
-  const { published, errors, warnings } = lintReport({ md, priorMd, month, priorMonth })
+  const { published, errors, warnings } = lintReport({ md, priorMd, month, priorMonth, isNew })
   if (!published) {
     console.log(`[lint-recurrence] ${reportPath}: draft (published: false) — skipped.`)
     return 0
@@ -173,8 +189,9 @@ if (require.main === module) {
     console.log('[lint-recurrence] No report files passed — nothing to lint.')
     process.exit(0)
   }
+  const added = new Set((process.env.NEW_REPORTS || '').split(/\s+/).filter(Boolean))
   let worst = 0
-  for (const f of files) worst = Math.max(worst, lintFile(f))
+  for (const f of files) worst = Math.max(worst, lintFile(f, added.has(f)))
   process.exit(worst)
 }
 

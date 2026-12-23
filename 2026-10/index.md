@@ -2,13 +2,14 @@
 layout: page
 title: "October 2026 AI Reliability Report"
 description: "Monthly reliability report for 49 AI services including OpenAI, Anthropic Claude, Gemini, Amazon Bedrock, Pinecone, and more. Uptime, incidents, and AIWatch Score rankings."
-date: 2026-11-09
+date: 2026-12-02
+image: /assets/2026-10/og.png
 published: true
 ---
 
 > **Source**: [ai-watch.dev](https://ai-watch.dev) — Real-time AI service status monitoring
 > **Period**: October 1–31, 2026
-> **Published**: November 2026
+> **Published**: {{ page.date | date: "%B %Y" }}
 > **Services monitored**: 49 — 16 LLM APIs, 9 inference & infra, 7 AI apps, 6 coding agents, 4 voice & transcription, 3 observability, 2 video, 2 image
 
 <!-- AUTHORING SELF-CHECK — read before writing prose; these are the recurring misses:

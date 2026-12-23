@@ -306,5 +306,27 @@ test('every published report has no empty section', () => {
   }
 })
 
+const dated = (date, published = true) => report({ published }).replace('layout: page', `layout: page\ndate: ${date}`)
+const NOW = new Date('2027-01-01T03:00:00Z')
+
+test('a newly added report must carry the publish day (aiwatch-reports#218)', () => {
+  for (const [date, errors] of [['2027-01-01', 0], ['2026-12-31', 0], ['2027-01-02', 0], ['2026-12-30', 1], ['2027-01-03', 1], ['', 1]]) {
+    eq(lintReport({ md: dated(date), isNew: true, today: NOW }).errors.length, errors, `date "${date}"`)
+  }
+})
+
+test('an edited report and a draft skip the publish-day check', () => {
+  eq(lintReport({ md: dated('2026-10-01'), today: NOW }).errors.length, 0)
+  eq(lintReport({ md: dated('2026-10-01', false), isNew: true, today: NOW }).errors.length, 0)
+})
+
+test('the CLI applies the publish-day check only to paths in NEW_REPORTS', () => {
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'lint-new-'))
+  const f = path.join(dir, 'index.md')
+  fs.writeFileSync(f, dated('2020-01-01'))
+  const run = (NEW_REPORTS) => require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'lint-recurrence.js'), f], { env: { ...process.env, NEW_REPORTS } }).status
+  try { eq(run(f), 1); eq(run(''), 0) } finally { fs.rmSync(dir, { recursive: true }) }
+})
+
 console.log(`\n${passed} passed, ${failed} failed`)
 process.exit(failed > 0 ? 1 : 0)
