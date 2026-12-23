@@ -1102,19 +1102,21 @@ test('substitutes header placeholders', () => {
   assert.ok(out.includes('2026-04'), `YYYY-MM missing: ${out}`)
   assert.ok(out.includes('30'), `LAST_DAY missing: ${out}`)
 })
-test('PUBLISH_MONTH is deterministic (month after the report period), not today', () => {
-  // Re-runs on any day must stamp the same "Published: May" for an April report.
-  // Deriving from today's date would misleadingly claim "Published: June" on a June catch-up.
-  const tmpl = `**Published**: [PUBLISH_MONTH] [YEAR]`
-  const archive = { services: {}, daysCollected: 0 }
-  const out = fillTemplate(tmpl, '2026-04', archive, {})
-  assert.ok(out.includes('**Published**: May 2026'), `expected "May 2026", got: ${out}`)
+test('the visible Published line is rendered from the front-matter date (aiwatch-reports#218)', () => {
+  const fs = require('fs')
+  const path = require('path')
+  const root = path.join(__dirname, '..')
+  const files = fs.readdirSync(root).filter((d) => /^\d{4}-\d{2}$/.test(d)).map((d) => `${d}/index.md`)
+  for (const f of ['_templates/monthly-report.md', ...files]) {
+    const line = fs.readFileSync(path.join(root, f), 'utf8').match(/^> \*\*Published\*\*: (.*)$/m)?.[1].trim()
+    assert.strictEqual(line, '{{ page.date | date: "%B %Y" }}', f)
+  }
 })
 test('NEXT_MONTH resolves year rollover correctly', () => {
-  const tmpl = `**Next report**: [NEXT_MONTH] [YEAR]`
+  const tmpl = `**Next report**: [NEXT_MONTH]`
   const archive = { services: {}, daysCollected: 0 }
   const out = fillTemplate(tmpl, '2026-12', archive, {})
-  assert.ok(out.includes('January'), `expected "January" after December: ${out}`)
+  assert.strictEqual(out, '**Next report**: January 2027')
 })
 test('SERVICE_COUNT resolves to the archive service count, not a hardcoded literal or meta size (aiwatch-reports#97)', () => {
   // The monitored-service count is derived from archive.services so it never drifts as services
