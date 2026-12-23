@@ -611,7 +611,7 @@ function buildIncidentTable(services, meta) {
     const total = fmtDurationMin(s.data.totalDowntimeMin ?? null)
     const longest = fmtDurationMin(s.data.longestIncidentMin ?? null)
     const totalWithLongest = total === '—' ? '—' : `${total}${longest !== '—' ? ` (${longest})` : ''}`
-    return `<tr><td>${serviceName(s.id, meta)}</td><td>${inc}</td><td>${totalWithLongest}</td><td class="hide-mobile">${longest}</td><td class="hide-mobile">${avg}</td></tr>`
+    return `<tr><td>${serviceName(s.id, meta)}</td><td>${inc}</td><td>${totalWithLongest}</td><td class="hide-mobile">${longest}</td><td>${avg}</td></tr>`
   })
 
   // Zero-incident services (#29): a "confirmed zero" needs a real, CURRENT incident feed. Exactly one

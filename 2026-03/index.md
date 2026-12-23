@@ -123,24 +123,24 @@ Unlike raw uptime %, it incorporates incident frequency (how often things break)
 
 <table>
 <thead>
-<tr><th>Service</th><th>Inc</th><th>Downtime (longest)</th><th class="hide-mobile">Longest</th><th class="hide-mobile">Avg Resolution</th></tr>
+<tr><th>Service</th><th>Inc</th><th>Downtime (longest)</th><th class="hide-mobile">Longest</th><th>Avg Resolution</th></tr>
 </thead>
 <tbody>
-<tr><td>Together AI</td><td>20</td><td>8h 37m (55m)</td><td class="hide-mobile">55m</td><td class="hide-mobile">~25m</td></tr>
-<tr><td>claude.ai</td><td>14</td><td>41h 43m (9h 47m)</td><td class="hide-mobile">9h 47m</td><td class="hide-mobile">~2h 58m</td></tr>
-<tr><td>Claude API</td><td>9</td><td>32h 30m (9h 47m)</td><td class="hide-mobile">9h 47m</td><td class="hide-mobile">~3h 36m</td></tr>
-<tr><td>Claude Code</td><td>9</td><td>32h 30m (9h 47m)</td><td class="hide-mobile">9h 47m</td><td class="hide-mobile">~3h 36m</td></tr>
-<tr><td>GitHub Copilot</td><td>8</td><td>13h 32m (6h 19m)</td><td class="hide-mobile">6h 19m</td><td class="hide-mobile">~1h 41m</td></tr>
-<tr><td>Mistral API</td><td>7</td><td>44m (22m)</td><td class="hide-mobile">22m</td><td class="hide-mobile">~6m</td></tr>
-<tr><td>Cursor</td><td>6</td><td>14h 45m (4h 4m)</td><td class="hide-mobile">4h 4m</td><td class="hide-mobile">~2h 27m</td></tr>
-<tr><td>Character.AI</td><td>4</td><td>11m (8m)</td><td class="hide-mobile">8m</td><td class="hide-mobile">~2m</td></tr>
-<tr><td>ChatGPT</td><td>4</td><td>36h 17m (19h 46m)</td><td class="hide-mobile">19h 46m</td><td class="hide-mobile">~9h 4m</td></tr>
-<tr><td>ElevenLabs</td><td>2</td><td>4h 57m (4h 47m)</td><td class="hide-mobile">4h 47m</td><td class="hide-mobile">~2h 28m</td></tr>
-<tr><td>Deepgram</td><td>2</td><td>74h 2m (74h 1m)</td><td class="hide-mobile">74h 1m</td><td class="hide-mobile">~37h 1m</td></tr>
-<tr><td>OpenAI API</td><td>1</td><td>2h 56m</td><td class="hide-mobile">2h 56m</td><td class="hide-mobile">2h 56m</td></tr>
-<tr><td>DeepSeek API</td><td>1</td><td>1h 4m</td><td class="hide-mobile">1h 4m</td><td class="hide-mobile">1h 4m</td></tr>
-<tr><td>AssemblyAI</td><td>1</td><td>5h 14m</td><td class="hide-mobile">5h 14m</td><td class="hide-mobile">5h 14m</td></tr>
-<tr><td>Replicate</td><td>1</td><td>9h 38m</td><td class="hide-mobile">9h 38m</td><td class="hide-mobile">9h 38m</td></tr>
+<tr><td>Together AI</td><td>20</td><td>8h 37m (55m)</td><td class="hide-mobile">55m</td><td>~25m</td></tr>
+<tr><td>claude.ai</td><td>14</td><td>41h 43m (9h 47m)</td><td class="hide-mobile">9h 47m</td><td>~2h 58m</td></tr>
+<tr><td>Claude API</td><td>9</td><td>32h 30m (9h 47m)</td><td class="hide-mobile">9h 47m</td><td>~3h 36m</td></tr>
+<tr><td>Claude Code</td><td>9</td><td>32h 30m (9h 47m)</td><td class="hide-mobile">9h 47m</td><td>~3h 36m</td></tr>
+<tr><td>GitHub Copilot</td><td>8</td><td>13h 32m (6h 19m)</td><td class="hide-mobile">6h 19m</td><td>~1h 41m</td></tr>
+<tr><td>Mistral API</td><td>7</td><td>44m (22m)</td><td class="hide-mobile">22m</td><td>~6m</td></tr>
+<tr><td>Cursor</td><td>6</td><td>14h 45m (4h 4m)</td><td class="hide-mobile">4h 4m</td><td>~2h 27m</td></tr>
+<tr><td>Character.AI</td><td>4</td><td>11m (8m)</td><td class="hide-mobile">8m</td><td>~2m</td></tr>
+<tr><td>ChatGPT</td><td>4</td><td>36h 17m (19h 46m)</td><td class="hide-mobile">19h 46m</td><td>~9h 4m</td></tr>
+<tr><td>ElevenLabs</td><td>2</td><td>4h 57m (4h 47m)</td><td class="hide-mobile">4h 47m</td><td>~2h 28m</td></tr>
+<tr><td>Deepgram</td><td>2</td><td>74h 2m (74h 1m)</td><td class="hide-mobile">74h 1m</td><td>~37h 1m</td></tr>
+<tr><td>OpenAI API</td><td>1</td><td>2h 56m</td><td class="hide-mobile">2h 56m</td><td>2h 56m</td></tr>
+<tr><td>DeepSeek API</td><td>1</td><td>1h 4m</td><td class="hide-mobile">1h 4m</td><td>1h 4m</td></tr>
+<tr><td>AssemblyAI</td><td>1</td><td>5h 14m</td><td class="hide-mobile">5h 14m</td><td>5h 14m</td></tr>
+<tr><td>Replicate</td><td>1</td><td>9h 38m</td><td class="hide-mobile">9h 38m</td><td>9h 38m</td></tr>
 </tbody>
 </table>
 

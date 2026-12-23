@@ -291,44 +291,44 @@ AIWatch's direct RTT probes flagged **102** latency degradations this month, of 
 
 <table>
 <thead>
-<tr><th>Service</th><th>Inc</th><th>Downtime (longest)</th><th class="hide-mobile">Longest</th><th class="hide-mobile">Avg Resolution</th></tr>
+<tr><th>Service</th><th>Inc</th><th>Downtime (longest)</th><th class="hide-mobile">Longest</th><th>Avg Resolution</th></tr>
 </thead>
 <tbody>
-<tr><td>Together AI</td><td>85</td><td>38h 9m (1h 46m)</td><td class="hide-mobile">1h 46m</td><td class="hide-mobile">27m</td></tr>
-<tr><td>Claude API</td><td>45</td><td>61h 3m (6h 33m)</td><td class="hide-mobile">6h 33m</td><td class="hide-mobile">1h 21m</td></tr>
-<tr><td>claude.ai</td><td>42</td><td>55h 56m (6h 33m)</td><td class="hide-mobile">6h 33m</td><td class="hide-mobile">1h 20m</td></tr>
-<tr><td>Claude Code</td><td>42</td><td>61h 8m (6h 33m)</td><td class="hide-mobile">6h 33m</td><td class="hide-mobile">1h 27m</td></tr>
-<tr><td>Mistral API</td><td>39</td><td>54h 55m (29h 34m)</td><td class="hide-mobile">29h 34m</td><td class="hide-mobile">1h 24m</td></tr>
-<tr><td>Character.AI</td><td>25</td><td>18h 48m (4h 50m)</td><td class="hide-mobile">4h 50m</td><td class="hide-mobile">45m</td></tr>
-<tr><td>Fireworks AI</td><td>20</td><td>1h 58m (26m)</td><td class="hide-mobile">26m</td><td class="hide-mobile">6m</td></tr>
-<tr><td>ChatGPT</td><td>14</td><td>26h 49m (6h 12m)</td><td class="hide-mobile">6h 12m</td><td class="hide-mobile">1h 55m</td></tr>
-<tr><td>Modal</td><td>11</td><td>4h 29m (1h 42m)</td><td class="hide-mobile">1h 42m</td><td class="hide-mobile">24m</td></tr>
-<tr><td>Cursor</td><td>10</td><td>12h 2m (2h 26m)</td><td class="hide-mobile">2h 26m</td><td class="hide-mobile">1h 12m</td></tr>
-<tr><td>Codex</td><td>8</td><td>91h 21m (72h 3m)</td><td class="hide-mobile">72h 3m</td><td class="hide-mobile">11h 25m</td></tr>
-<tr><td>Langfuse</td><td>7</td><td>5h 56m (2h 20m)</td><td class="hide-mobile">2h 20m</td><td class="hide-mobile">51m</td></tr>
-<tr><td>ElevenLabs</td><td>6</td><td>18h 17m (7h 24m)</td><td class="hide-mobile">7h 24m</td><td class="hide-mobile">3h 3m</td></tr>
-<tr><td>Deepgram</td><td>6</td><td>45h 33m (27h)</td><td class="hide-mobile">27h</td><td class="hide-mobile">7h 36m</td></tr>
-<tr><td>Runway</td><td>6</td><td>12h 20m (6h)</td><td class="hide-mobile">6h</td><td class="hide-mobile">2h 3m</td></tr>
-<tr><td>Pinecone</td><td>5</td><td>19h 11m (8h 23m)</td><td class="hide-mobile">8h 23m</td><td class="hide-mobile">3h 50m</td></tr>
-<tr><td>GitHub Copilot</td><td>5</td><td>5h 50m (1h 57m)</td><td class="hide-mobile">1h 57m</td><td class="hide-mobile">1h 10m</td></tr>
-<tr><td>Junie</td><td>5</td><td>10h 56m (8h 4m)</td><td class="hide-mobile">8h 4m</td><td class="hide-mobile">2h 11m</td></tr>
-<tr><td>xAI (Grok)</td><td>4</td><td>1h 48m (31m)</td><td class="hide-mobile">31m</td><td class="hide-mobile">27m</td></tr>
-<tr><td>Helicone</td><td>4</td><td>23h 4m (18h 34m)</td><td class="hide-mobile">18h 34m</td><td class="hide-mobile">5h 46m</td></tr>
-<tr><td>Gemini API</td><td>3</td><td>35h 17m (24h 49m)</td><td class="hide-mobile">24h 49m</td><td class="hide-mobile">11h 46m</td></tr>
-<tr><td>Hugging Face</td><td>3</td><td>4h 13m (3h 50m)</td><td class="hide-mobile">3h 50m</td><td class="hide-mobile">1h 24m</td></tr>
-<tr><td>LangChain (LangSmith)</td><td>3</td><td>8h 58m (7h 31m)</td><td class="hide-mobile">7h 31m</td><td class="hide-mobile">2h 59m</td></tr>
-<tr><td>DeepSeek API</td><td>2</td><td>58m (45m)</td><td class="hide-mobile">45m</td><td class="hide-mobile">29m</td></tr>
-<tr><td>AssemblyAI</td><td>2</td><td>2h 38m (1h 27m)</td><td class="hide-mobile">1h 27m</td><td class="hide-mobile">1h 19m</td></tr>
-<tr><td>Replicate</td><td>2</td><td>6h 42m (5h 35m)</td><td class="hide-mobile">5h 35m</td><td class="hide-mobile">3h 21m</td></tr>
-<tr><td>Luma (Dream Machine)</td><td>2</td><td>7h 54m (7h 30m)</td><td class="hide-mobile">7h 30m</td><td class="hide-mobile">3h 57m</td></tr>
-<tr><td>DeepSeek App</td><td>2</td><td>1h 35m (50m)</td><td class="hide-mobile">50m</td><td class="hide-mobile">48m</td></tr>
-<tr><td>OpenAI API</td><td>1</td><td>40m (40m)</td><td class="hide-mobile">40m</td><td class="hide-mobile">40m</td></tr>
-<tr><td>Amazon Bedrock</td><td>1</td><td>64h 47m (64h 47m)</td><td class="hide-mobile">64h 47m</td><td class="hide-mobile">64h 47m</td></tr>
-<tr><td>Cohere API</td><td>1</td><td>2h 55m (2h 55m)</td><td class="hide-mobile">2h 55m</td><td class="hide-mobile">2h 55m</td></tr>
-<tr><td>Cerebras Inference</td><td>1</td><td>1h 30m (1h 30m)</td><td class="hide-mobile">1h 30m</td><td class="hide-mobile">1h 30m</td></tr>
-<tr><td>Perplexity</td><td>1</td><td>4h 31m (4h 31m)</td><td class="hide-mobile">4h 31m</td><td class="hide-mobile">4h 31m</td></tr>
-<tr><td>Voyage AI</td><td>1</td><td>14m (14m)</td><td class="hide-mobile">14m</td><td class="hide-mobile">14m</td></tr>
-<tr><td>Black Forest Labs (FLUX)</td><td>1</td><td>1m (1m)</td><td class="hide-mobile">1m</td><td class="hide-mobile">1m</td></tr>
+<tr><td>Together AI</td><td>85</td><td>38h 9m (1h 46m)</td><td class="hide-mobile">1h 46m</td><td>27m</td></tr>
+<tr><td>Claude API</td><td>45</td><td>61h 3m (6h 33m)</td><td class="hide-mobile">6h 33m</td><td>1h 21m</td></tr>
+<tr><td>claude.ai</td><td>42</td><td>55h 56m (6h 33m)</td><td class="hide-mobile">6h 33m</td><td>1h 20m</td></tr>
+<tr><td>Claude Code</td><td>42</td><td>61h 8m (6h 33m)</td><td class="hide-mobile">6h 33m</td><td>1h 27m</td></tr>
+<tr><td>Mistral API</td><td>39</td><td>54h 55m (29h 34m)</td><td class="hide-mobile">29h 34m</td><td>1h 24m</td></tr>
+<tr><td>Character.AI</td><td>25</td><td>18h 48m (4h 50m)</td><td class="hide-mobile">4h 50m</td><td>45m</td></tr>
+<tr><td>Fireworks AI</td><td>20</td><td>1h 58m (26m)</td><td class="hide-mobile">26m</td><td>6m</td></tr>
+<tr><td>ChatGPT</td><td>14</td><td>26h 49m (6h 12m)</td><td class="hide-mobile">6h 12m</td><td>1h 55m</td></tr>
+<tr><td>Modal</td><td>11</td><td>4h 29m (1h 42m)</td><td class="hide-mobile">1h 42m</td><td>24m</td></tr>
+<tr><td>Cursor</td><td>10</td><td>12h 2m (2h 26m)</td><td class="hide-mobile">2h 26m</td><td>1h 12m</td></tr>
+<tr><td>Codex</td><td>8</td><td>91h 21m (72h 3m)</td><td class="hide-mobile">72h 3m</td><td>11h 25m</td></tr>
+<tr><td>Langfuse</td><td>7</td><td>5h 56m (2h 20m)</td><td class="hide-mobile">2h 20m</td><td>51m</td></tr>
+<tr><td>ElevenLabs</td><td>6</td><td>18h 17m (7h 24m)</td><td class="hide-mobile">7h 24m</td><td>3h 3m</td></tr>
+<tr><td>Deepgram</td><td>6</td><td>45h 33m (27h)</td><td class="hide-mobile">27h</td><td>7h 36m</td></tr>
+<tr><td>Runway</td><td>6</td><td>12h 20m (6h)</td><td class="hide-mobile">6h</td><td>2h 3m</td></tr>
+<tr><td>Pinecone</td><td>5</td><td>19h 11m (8h 23m)</td><td class="hide-mobile">8h 23m</td><td>3h 50m</td></tr>
+<tr><td>GitHub Copilot</td><td>5</td><td>5h 50m (1h 57m)</td><td class="hide-mobile">1h 57m</td><td>1h 10m</td></tr>
+<tr><td>Junie</td><td>5</td><td>10h 56m (8h 4m)</td><td class="hide-mobile">8h 4m</td><td>2h 11m</td></tr>
+<tr><td>xAI (Grok)</td><td>4</td><td>1h 48m (31m)</td><td class="hide-mobile">31m</td><td>27m</td></tr>
+<tr><td>Helicone</td><td>4</td><td>23h 4m (18h 34m)</td><td class="hide-mobile">18h 34m</td><td>5h 46m</td></tr>
+<tr><td>Gemini API</td><td>3</td><td>35h 17m (24h 49m)</td><td class="hide-mobile">24h 49m</td><td>11h 46m</td></tr>
+<tr><td>Hugging Face</td><td>3</td><td>4h 13m (3h 50m)</td><td class="hide-mobile">3h 50m</td><td>1h 24m</td></tr>
+<tr><td>LangChain (LangSmith)</td><td>3</td><td>8h 58m (7h 31m)</td><td class="hide-mobile">7h 31m</td><td>2h 59m</td></tr>
+<tr><td>DeepSeek API</td><td>2</td><td>58m (45m)</td><td class="hide-mobile">45m</td><td>29m</td></tr>
+<tr><td>AssemblyAI</td><td>2</td><td>2h 38m (1h 27m)</td><td class="hide-mobile">1h 27m</td><td>1h 19m</td></tr>
+<tr><td>Replicate</td><td>2</td><td>6h 42m (5h 35m)</td><td class="hide-mobile">5h 35m</td><td>3h 21m</td></tr>
+<tr><td>Luma (Dream Machine)</td><td>2</td><td>7h 54m (7h 30m)</td><td class="hide-mobile">7h 30m</td><td>3h 57m</td></tr>
+<tr><td>DeepSeek App</td><td>2</td><td>1h 35m (50m)</td><td class="hide-mobile">50m</td><td>48m</td></tr>
+<tr><td>OpenAI API</td><td>1</td><td>40m (40m)</td><td class="hide-mobile">40m</td><td>40m</td></tr>
+<tr><td>Amazon Bedrock</td><td>1</td><td>64h 47m (64h 47m)</td><td class="hide-mobile">64h 47m</td><td>64h 47m</td></tr>
+<tr><td>Cohere API</td><td>1</td><td>2h 55m (2h 55m)</td><td class="hide-mobile">2h 55m</td><td>2h 55m</td></tr>
+<tr><td>Cerebras Inference</td><td>1</td><td>1h 30m (1h 30m)</td><td class="hide-mobile">1h 30m</td><td>1h 30m</td></tr>
+<tr><td>Perplexity</td><td>1</td><td>4h 31m (4h 31m)</td><td class="hide-mobile">4h 31m</td><td>4h 31m</td></tr>
+<tr><td>Voyage AI</td><td>1</td><td>14m (14m)</td><td class="hide-mobile">14m</td><td>14m</td></tr>
+<tr><td>Black Forest Labs (FLUX)</td><td>1</td><td>1m (1m)</td><td class="hide-mobile">1m</td><td>1m</td></tr>
 </tbody>
 </table>
 
