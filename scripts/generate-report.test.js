@@ -769,7 +769,7 @@ test('an average taken over fewer entries than the count names its divisor (aiwa
   const kimi = { id: 'kimi', data: { incidents: 44, countedIncidents: 21, avgResolutionMin: 86, totalDowntimeMin: 1808, longestIncidentMin: 566 } }
   eq(buildWhy(kimi, 'kimi'), '44 incidents, avg 1h 26m over 21')
   const { tableRows } = buildIncidentTable([kimi], sampleMeta)
-  assert.ok(tableRows.includes('<td class="hide-mobile">1h 26m over 21</td>'), tableRows)
+  assert.ok(tableRows.includes('<td>1h 26m over 21</td></tr>'), tableRows)
 })
 test('no divisor when it equals the count, is absent, or there is no average', () => {
   eq(buildWhy({ id: 'a', data: { incidents: 12, countedIncidents: 12, avgResolutionMin: 86 } }, 'a'), '12 incidents, avg 1h 26m')
@@ -812,7 +812,7 @@ test('the count-column note names the services whose every entry is reconstructe
   ]
   const one = buildIncidentTable(rows, meta)
   assert.equal(one.reconstructedNote, '>\n> **Longest and Avg Resolution read "—" for Together AI.** Every entry for this service this month is reconstructed, so none carries a recovery time.\n')
-  assert.ok(one.tableRows.includes('<tr><td>Together AI</td><td>2</td><td>32h 30m</td><td class="hide-mobile">—</td><td class="hide-mobile">—</td></tr>'), one.tableRows)
+  assert.ok(one.tableRows.includes('<tr><td>Together AI</td><td>2</td><td>32h 30m</td><td class="hide-mobile">—</td><td>—</td></tr>'), one.tableRows)
 
   const two = buildIncidentTable([...rows, row('helicone', { incidents: 1, countedIncidents: 0, totalDowntimeMin: 60, incidentList: [derived] })], meta)
   assert.equal(two.reconstructedNote, '>\n> **Longest and Avg Resolution read "—" for Together AI and Helicone.** Every entry for these services this month is reconstructed, so none carries a recovery time.\n')
@@ -820,6 +820,18 @@ test('the count-column note names the services whose every entry is reconstructe
   assert.equal(buildIncidentTable(rows.slice(1), meta).reconstructedNote, '', 'no all-reconstructed service → no clause')
   const truncated = row('together', { incidents: 250, countedIncidents: 10, totalDowntimeMin: 9000, longestIncidentMin: 300, avgResolutionMin: 100, incidentList: Array(200).fill(derived) })
   assert.equal(buildIncidentTable([truncated], meta).reconstructedNote, '', 'a list cut at the archive cap proves nothing about the dropped rows')
+})
+test('the template and every published month show Avg Resolution on mobile', () => {
+  const fs = require('fs')
+  const path = require('path')
+  const root = path.join(__dirname, '..')
+  const files = ['_templates/monthly-report.md', ...fs.readdirSync(root).filter(d => /^\d{4}-\d{2}$/.test(d)).map(d => `${d}/index.md`)]
+  assert.ok(files.length > 1, files)
+  for (const f of files) {
+    const md = fs.readFileSync(path.join(root, f), 'utf8')
+    assert.ok(md.includes('<th>Avg Resolution</th>'), f)
+    assert.ok(!/<td class="hide-mobile">[^<]*<\/td><\/tr>/.test(md), f)
+  }
 })
 
 test('every zero-incident service with a live feed is a confirmed zero (aiwatch-reports#75)', () => {
