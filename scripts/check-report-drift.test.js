@@ -47,8 +47,8 @@ test('every checked published month matches its _data', () => {
 test('the pre-fix 2026-09 Kimi rows are drift', () => {
   let md = read('2026-09')
   md = replaceOnce(md, '| 7= | Kimi (Moonshot AI) | 82 | Good | Official | 1 incident, 23m |', '| 27= | Kimi (Moonshot AI) | 72 | Fair | Official | 13 incidents, fast recovery (avg 7m) |')
-  md = replaceOnce(md, '<tr><td>Kimi (Moonshot AI)</td><td>1</td><td>23m (23m)</td><td class="hide-mobile">23m</td><td class="hide-mobile">23m</td></tr>',
-    '<tr><td>Kimi (Moonshot AI)</td><td>13</td><td>1h 30m (27m)</td><td class="hide-mobile">27m</td><td class="hide-mobile">7m</td></tr>')
+  md = replaceOnce(md, '<tr><td>Kimi (Moonshot AI)</td><td>1</td><td>23m (23m)</td><td class="hide-mobile">23m</td><td>23m</td></tr>',
+    '<tr><td>Kimi (Moonshot AI)</td><td>13</td><td>1h 30m (27m)</td><td class="hide-mobile">27m</td><td>7m</td></tr>')
   const drift = findDrift(md, data('2026-09'), '2026-09')
   assert.deepStrictEqual(drift.filter(d => d.published).map(d => `${d.table} ${d.published.name}`).sort(),
     ['incidents Kimi (Moonshot AI)', 'scores Kimi (Moonshot AI)'])

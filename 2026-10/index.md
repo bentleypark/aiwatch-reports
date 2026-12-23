@@ -145,8 +145,8 @@ published: true
 </thead>
 <tbody>
 <tr><td><strong>Production-critical</strong></td><td>Cohere API</td><td>Good 88 on 100.00% uptime with no incidents; every point it gives up is on Responsiveness (251 ms p50, CV 0.69). Cerebras Inference is the alternative at Good 87</td></tr>
-<tr><td><strong>Low latency / cost</strong></td><td>Mistral API</td><td>Good 82, with 193 ms p50, the lowest of any LLM API graded Good or better, and 3 incidents totalling 3h 7m. GroqCloud is next at 247 ms p50</td></tr>
-<tr><td><strong>General purpose</strong></td><td>Mistral API</td><td>Good 82 on 99.96% uptime, the only one of the OpenAI, Anthropic and Mistral APIs to reach Good. Claude API is at Fair 74 and OpenAI API at Fair 71. Gemini API publishes no uptime and is ranked separately at Fair 74</td></tr>
+<tr><td><strong>Low latency / cost</strong></td><td>Mistral API</td><td>Good 84, with 193 ms p50, the lowest of any LLM API graded Good or better, and 4 incidents totalling 3h 26m. GroqCloud is next at 247 ms p50</td></tr>
+<tr><td><strong>General purpose</strong></td><td>Mistral API</td><td>Good 84 on 99.96% uptime, the only one of the OpenAI, Anthropic and Mistral APIs to reach Good. Claude API is at Fair 74 and OpenAI API at Fair 71. Gemini API publishes no uptime and is ranked separately at Fair 74</td></tr>
 <tr><td><strong>Coding Agents</strong></td><td>Windsurf (Devin Desktop)</td><td>Excellent 100 — no incidents and 100.00% uptime, level with Junie. GitHub Copilot is next at Excellent 90</td></tr>
 <tr><td><strong>Inference / infra</strong></td><td>Modal</td><td>Excellent 96 — 6 incidents, 1h 40m in total, longest 34m. fal.ai is the Official alternative at Good 85, with no incidents</td></tr>
 <tr><td><strong>Voice / audio</strong></td><td>Fish Audio</td><td>Good 83 on 99.97% uptime (Platform), with 3 reconstructed incidents totalling 1h 42m. AssemblyAI is the Official alternative at Good 76; ElevenLabs and Deepgram have no official uptime this month and are ranked separately</td></tr>
@@ -160,14 +160,14 @@ published: true
 
 ## Key Insight
 
-34 of 49 services recorded at least 1 incident, for a combined 660h 11m of downtime, against 794h 2m in September.
+34 of 49 services recorded at least 1 incident, for a combined 660h 29m of downtime, against 790h 56m in September.
 
 - **Pattern 1 — Hugging Face, Luma (Dream Machine) and Black Forest Labs (FLUX) rose on a month with no incidents.** Hugging Face went from Fair 66 to Good 86, Luma (Dream Machine) from Fair 62 to Good 83 and Black Forest Labs (FLUX) from Fair 70 to Good 84. In the No Official Uptime table, Replicate, also with no incidents, rose furthest of all, from Degrading 47 to Good 76. For all four, most of the rise is on Recovery, back to full marks after long-running incidents in September. In all, 14 services recorded no incident in October, against 4 in September.
 - **Pattern 2 — Deepgram made up half of the month's RTT degradation signals.** Direct RTT probes flagged 145 RTT degradation signals this month, 107 of them not reflected on the providers' own status pages at the time of detection. Deepgram accounted for 73, 72 of them not on its status page. Helicone had the next most signals, at 35 — see [RTT Degradation Detection](#rtt-degradation-detection).
 
 <details>
 <summary><strong>Key Insight in Korean</strong></summary>
-<p>이번 달 집계한 서비스 49곳 중 34곳에서 장애가 1건 이상 있었고, 다운타임은 모두 합쳐 660시간 11분으로 9월의 794시간 2분보다 줄었습니다.</p>
+<p>이번 달 집계한 서비스 49곳 중 34곳에서 장애가 1건 이상 있었고, 다운타임은 모두 합쳐 660시간 29분으로 9월의 790시간 56분보다 줄었습니다.</p>
 <ul>
 <li><strong>패턴 1 — Hugging Face, Luma (Dream Machine), Black Forest Labs (FLUX)는 10월에 장애가 한 건도 없어 점수가 크게 올랐습니다.</strong> Hugging Face는 Fair 66점에서 Good 86점으로, Luma (Dream Machine)는 Fair 62점에서 Good 83점으로, Black Forest Labs (FLUX)는 Fair 70점에서 Good 84점으로 올랐습니다. No Official Uptime 표에서는 Replicate도 장애 없이 Degrading 47점에서 Good 76점으로 가장 크게 올랐습니다. 네 곳 모두 점수 상승의 대부분은 Recovery 지표에서 나왔습니다. 9월에는 길게 이어진 장애 때문에 이 지표가 낮았지만, 10월에는 만점을 받았습니다. 10월에 장애가 한 건도 없었던 서비스는 모두 14곳으로, 9월의 4곳보다 늘었습니다.</li>
 <li><strong>패턴 2 — 이번 달 감지된 RTT 성능 저하 신호의 절반은 Deepgram에서 나왔습니다.</strong> AIWatch가 RTT를 직접 측정해 감지한 성능 저하 신호는 145건이며, 그중 107건은 해당 제공업체의 상태 페이지에 아무 이상도 표시되지 않았을 때 감지됐습니다. Deepgram에서 나온 신호는 73건이며, 그중 72건이 이런 경우였습니다. 신호가 두 번째로 많은 곳은 Helicone으로 35건입니다(<a href="#rtt-degradation-detection">RTT Degradation Detection</a> 참고).</li>
@@ -192,7 +192,7 @@ AIWatch Score direction over the last 3 months (2026-08 → 2026-10). The lines 
 - 🔺 **OpenAI API** — Score 74 → 65 → 71 (−3) · **MTTR 14h 33m → 2h 51m → 3h 15m (−11h 18m)** · downtime 29h 5m → 19h 55m → 32h 25m (+3h 20m)
 - 🔺 **Voyage AI** — Score 74 → 78 → 79 (+5) · **MTTR 11h 20m → 22m → 34m (−10h 46m)** · downtime 11h 20m → 1h 26m → 34m (−10h 46m)
 - 🔻 **OpenRouter** — Score 87 → 78 → 70 (−17) · **MTTR 1h 22m → 1h 37m → 9h 31m (+8h 9m)** · downtime 2h 44m → 4h 50m → 47h 37m (+44h 53m)
-- 🔺 **Mistral API** — Score 42 → 73 → 82 (+40) · MTTR 6h 50m → 41m → 1h 34m (−5h 16m) · **downtime 129h 50m → 24h 29m → 3h 7m (−126h 43m)**
+- 🔺 **Mistral API** — Score 42 → 73 → 84 (+42) · MTTR 6h 50m → 37m → 52m (−5h 58m) · **downtime 129h 50m → 21h 49m → 3h 26m (−126h 24m)**
 
 > **Downtime counting changed in September 2026**: from then on, time when several incidents were open at once counts once, and incidents opened by a provider's automatic monitor count as downtime. MTTR and downtime for the earlier months above are recounted from those months' incident records under the new rule, so they can differ from the figures in those months' own reports.
 
@@ -220,14 +220,14 @@ Combines four components — Uptime (40%), Incident affected days (25%), Recover
 | 7 | Hugging Face | 86 | Good | Platform | Zero incidents, 100.00% uptime — lost 14 points on Responsiveness (latency) |
 | 8= | Kimi API | 85 | Good | Official | Zero incidents, 99.98% uptime — lost <1 point on Uptime, 15 points on Responsiveness (latency) |
 | 8= | fal.ai | 85 | Good | Official | Zero incidents, 100.00% uptime — lost 15 points on Responsiveness (latency) |
+| 10= | Mistral API | 84 | Good | Official | 4 incidents, avg 52m |
 | 10= | Stability AI | 84 | Good | Official | Zero incidents, 100.00% uptime — lost 16 points on Responsiveness (latency) |
 | 10= | Black Forest Labs (FLUX) | 84 | Good | Official | Zero incidents, 100.00% uptime — lost 16 points on Responsiveness (latency) |
-| 12= | Perplexity | 83 | Good | Official | 1 incident, 37m |
-| 12= | Fish Audio | 83 | Good | Platform | 3 incidents |
-| 12= | Luma (Dream Machine) | 83 | Good | Platform | Zero incidents, 100.00% uptime — lost 17 points on Responsiveness (latency) |
-| 12= | DeepSeek App | 83 | Good | Official | 6 incidents, avg 1h 15m |
-| 16= | Mistral API | 82 | Good | Official | 3 incidents, avg 1h 34m over 2 |
-| 16= | GroqCloud | 82 | Good | Official | 3 incidents, avg 2h 23m |
+| 13= | Perplexity | 83 | Good | Official | 1 incident, 37m |
+| 13= | Fish Audio | 83 | Good | Platform | 3 incidents |
+| 13= | Luma (Dream Machine) | 83 | Good | Platform | Zero incidents, 100.00% uptime — lost 17 points on Responsiveness (latency) |
+| 13= | DeepSeek App | 83 | Good | Official | 6 incidents, avg 1h 15m |
+| 17 | GroqCloud | 82 | Good | Official | 3 incidents, avg 2h 23m |
 | 18 | claude.ai | 80 | Good | Official | 13 incidents, avg 1h 14m |
 | 19 | Voyage AI | 79 | Good | Official | 1 incident, 34m |
 | 20 | DeepSeek API | 78 | Good | Official | 5 incidents, avg 1h 29m |
@@ -258,7 +258,7 @@ Combines four components — Uptime (40%), Incident affected days (25%), Recover
 | 3 | Gemini API | 74 | Fair | 1 incident, 2h 49m |
 | 4 | Amazon Bedrock | 72 | Fair | Zero incidents — lost 28 points on Responsiveness (latency) |
 | 5 | Helicone | 61 | Fair | 16 incidents |
-| 6 | ElevenLabs | 55 | Fair | 10 incidents, avg 1h 38m over 9 |
+| 6 | ElevenLabs | 55 | Fair | 9 incidents, avg 1h 50m over 8 |
 | 7 | Deepgram | 50 | Degrading | 8 incidents, avg 3h 53m over 7 |
 | 8 | Cursor | 43 | Degrading | 24 incidents, avg 1h 56m over 21 |
 
@@ -526,7 +526,7 @@ All three are therefore ranked in the No Official Uptime table under the [rankin
 | Service | September published | September without uptime | October | October Incidents (of 25) | October Recovery (of 15) | October Responsiveness (of 20) |
 |---|---|---|---|---|---|---|
 | Cursor | 64 | 48 | 43 | 11.3 | 11.3 | 3.3 |
-| ElevenLabs | 63 | 55 | 55 | 16.9 | 10.8 | 5.4 |
+| ElevenLabs | 63 | 55 | 55 | 17.4 | 10.2 | 5.4 |
 | Helicone | 85 | 75 | 61 | 18 | 15 | 3.9 |
 
 On that basis ElevenLabs is within a point of September, so its fall from Fair 63 is mostly the change of scale, while Cursor and Helicone fell.
@@ -543,43 +543,43 @@ Helicone's Recovery is the full 15 because none of its 16 reconstructed entries 
 
 <table>
 <thead>
-<tr><th>Service</th><th>Inc</th><th>Downtime (longest)</th><th class="hide-mobile">Longest</th><th class="hide-mobile">Avg Resolution</th></tr>
+<tr><th>Service</th><th>Inc</th><th>Downtime (longest)</th><th class="hide-mobile">Longest</th><th>Avg Resolution</th></tr>
 </thead>
 <tbody>
-<tr><td>Helicone</td><td>16</td><td>189h 4m</td><td class="hide-mobile">—</td><td class="hide-mobile">—</td></tr>
-<tr><td>ChatGPT</td><td>28</td><td>67h 31m (19h 7m)</td><td class="hide-mobile">19h 7m</td><td class="hide-mobile">3h 13m over 21</td></tr>
-<tr><td>OpenRouter</td><td>5</td><td>47h 37m (37h 54m)</td><td class="hide-mobile">37h 54m</td><td class="hide-mobile">9h 31m</td></tr>
-<tr><td>Fireworks AI</td><td>69</td><td>43h 23m (5h 19m)</td><td class="hide-mobile">5h 19m</td><td class="hide-mobile">39m over 66</td></tr>
-<tr><td>Cursor</td><td>24</td><td>40h 30m (9h 35m)</td><td class="hide-mobile">9h 35m</td><td class="hide-mobile">1h 56m over 21</td></tr>
-<tr><td>OpenAI API</td><td>13</td><td>32h 25m (15h 1m)</td><td class="hide-mobile">15h 1m</td><td class="hide-mobile">3h 15m over 10</td></tr>
-<tr><td>Together AI</td><td>39</td><td>29h 6m</td><td class="hide-mobile">—</td><td class="hide-mobile">—</td></tr>
-<tr><td>Deepgram</td><td>8</td><td>27h 8m (19h)</td><td class="hide-mobile">19h</td><td class="hide-mobile">3h 53m over 7</td></tr>
-<tr><td>Grok Bot</td><td>19</td><td>25h 1m (5h 19m)</td><td class="hide-mobile">5h 19m</td><td class="hide-mobile">1h 23m over 18</td></tr>
-<tr><td>Codex</td><td>7</td><td>21h 12m (8h 27m)</td><td class="hide-mobile">8h 27m</td><td class="hide-mobile">3h 32m over 6</td></tr>
-<tr><td>claude.ai</td><td>13</td><td>16h 4m (4h 17m)</td><td class="hide-mobile">4h 17m</td><td class="hide-mobile">1h 14m</td></tr>
-<tr><td>ElevenLabs</td><td>10</td><td>14h 43m (4h 58m)</td><td class="hide-mobile">4h 58m</td><td class="hide-mobile">1h 38m over 9</td></tr>
-<tr><td>Claude API</td><td>12</td><td>12h 28m (6h 16m)</td><td class="hide-mobile">6h 16m</td><td class="hide-mobile">1h 2m</td></tr>
-<tr><td>Claude Code</td><td>12</td><td>11h 47m (3h 47m)</td><td class="hide-mobile">3h 47m</td><td class="hide-mobile">59m</td></tr>
-<tr><td>Jina AI</td><td>81</td><td>10h 10m (1h 10m)</td><td class="hide-mobile">1h 10m</td><td class="hide-mobile">12m over 52</td></tr>
-<tr><td>LangChain (LangSmith)</td><td>5</td><td>8h 5m (5h 4m)</td><td class="hide-mobile">5h 4m</td><td class="hide-mobile">1h 37m</td></tr>
-<tr><td>DeepSeek App</td><td>6</td><td>7h 29m (4h 53m)</td><td class="hide-mobile">4h 53m</td><td class="hide-mobile">1h 15m</td></tr>
-<tr><td>turbopuffer</td><td>1</td><td>7h 27m (7h 27m)</td><td class="hide-mobile">7h 27m</td><td class="hide-mobile">7h 27m</td></tr>
-<tr><td>DeepSeek API</td><td>5</td><td>7h 23m (4h 53m)</td><td class="hide-mobile">4h 53m</td><td class="hide-mobile">1h 29m</td></tr>
-<tr><td>GroqCloud</td><td>3</td><td>7h 9m (6h 6m)</td><td class="hide-mobile">6h 6m</td><td class="hide-mobile">2h 23m</td></tr>
-<tr><td>Runway</td><td>5</td><td>6h 54m (4h 15m)</td><td class="hide-mobile">4h 15m</td><td class="hide-mobile">1h 44m over 4</td></tr>
-<tr><td>Langfuse</td><td>4</td><td>4h 34m (1h 31m)</td><td class="hide-mobile">1h 31m</td><td class="hide-mobile">1h 9m</td></tr>
-<tr><td>GitHub Copilot</td><td>3</td><td>4h 28m (2h 30m)</td><td class="hide-mobile">2h 30m</td><td class="hide-mobile">1h 29m</td></tr>
-<tr><td>Mistral API</td><td>3</td><td>3h 7m (2h 45m)</td><td class="hide-mobile">2h 45m</td><td class="hide-mobile">1h 34m over 2</td></tr>
-<tr><td>Gemini API</td><td>1</td><td>2h 49m (2h 49m)</td><td class="hide-mobile">2h 49m</td><td class="hide-mobile">2h 49m</td></tr>
-<tr><td>AssemblyAI</td><td>5</td><td>2h 48m (1h 19m)</td><td class="hide-mobile">1h 19m</td><td class="hide-mobile">42m over 4</td></tr>
-<tr><td>Twelve Labs</td><td>12</td><td>2h 41m (44m)</td><td class="hide-mobile">44m</td><td class="hide-mobile">13m</td></tr>
-<tr><td>Fish Audio</td><td>3</td><td>1h 42m</td><td class="hide-mobile">—</td><td class="hide-mobile">—</td></tr>
-<tr><td>Modal</td><td>6</td><td>1h 40m (34m)</td><td class="hide-mobile">34m</td><td class="hide-mobile">12m over 4</td></tr>
-<tr><td>Pinecone</td><td>2</td><td>1h 10m (1h 10m)</td><td class="hide-mobile">1h 10m</td><td class="hide-mobile">1h 10m over 1</td></tr>
-<tr><td>Grok</td><td>2</td><td>1h 10m (1h 4m)</td><td class="hide-mobile">1h 4m</td><td class="hide-mobile">35m</td></tr>
-<tr><td>Perplexity</td><td>1</td><td>37m (37m)</td><td class="hide-mobile">37m</td><td class="hide-mobile">37m</td></tr>
-<tr><td>Voyage AI</td><td>1</td><td>34m (34m)</td><td class="hide-mobile">34m</td><td class="hide-mobile">34m</td></tr>
-<tr><td>Kimi App</td><td>6</td><td>15m (7m)</td><td class="hide-mobile">7m</td><td class="hide-mobile">3m</td></tr>
+<tr><td>Helicone</td><td>16</td><td>189h 4m</td><td class="hide-mobile">—</td><td>—</td></tr>
+<tr><td>ChatGPT</td><td>28</td><td>67h 31m (19h 7m)</td><td class="hide-mobile">19h 7m</td><td>3h 13m over 21</td></tr>
+<tr><td>OpenRouter</td><td>5</td><td>47h 37m (37h 54m)</td><td class="hide-mobile">37h 54m</td><td>9h 31m</td></tr>
+<tr><td>Fireworks AI</td><td>69</td><td>43h 23m (5h 19m)</td><td class="hide-mobile">5h 19m</td><td>39m over 66</td></tr>
+<tr><td>Cursor</td><td>24</td><td>40h 30m (9h 35m)</td><td class="hide-mobile">9h 35m</td><td>1h 56m over 21</td></tr>
+<tr><td>OpenAI API</td><td>13</td><td>32h 25m (15h 1m)</td><td class="hide-mobile">15h 1m</td><td>3h 15m over 10</td></tr>
+<tr><td>Together AI</td><td>39</td><td>29h 6m</td><td class="hide-mobile">—</td><td>—</td></tr>
+<tr><td>Deepgram</td><td>8</td><td>27h 8m (19h)</td><td class="hide-mobile">19h</td><td>3h 53m over 7</td></tr>
+<tr><td>Grok Bot</td><td>19</td><td>25h 1m (5h 19m)</td><td class="hide-mobile">5h 19m</td><td>1h 23m over 18</td></tr>
+<tr><td>Codex</td><td>7</td><td>21h 12m (8h 27m)</td><td class="hide-mobile">8h 27m</td><td>3h 32m over 6</td></tr>
+<tr><td>claude.ai</td><td>13</td><td>16h 4m (4h 17m)</td><td class="hide-mobile">4h 17m</td><td>1h 14m</td></tr>
+<tr><td>ElevenLabs</td><td>9</td><td>14h 42m (4h 58m)</td><td class="hide-mobile">4h 58m</td><td>1h 50m over 8</td></tr>
+<tr><td>Claude API</td><td>12</td><td>12h 28m (6h 16m)</td><td class="hide-mobile">6h 16m</td><td>1h 2m</td></tr>
+<tr><td>Claude Code</td><td>12</td><td>11h 47m (3h 47m)</td><td class="hide-mobile">3h 47m</td><td>59m</td></tr>
+<tr><td>Jina AI</td><td>81</td><td>10h 10m (1h 10m)</td><td class="hide-mobile">1h 10m</td><td>12m over 52</td></tr>
+<tr><td>LangChain (LangSmith)</td><td>5</td><td>8h 5m (5h 4m)</td><td class="hide-mobile">5h 4m</td><td>1h 37m</td></tr>
+<tr><td>DeepSeek App</td><td>6</td><td>7h 29m (4h 53m)</td><td class="hide-mobile">4h 53m</td><td>1h 15m</td></tr>
+<tr><td>turbopuffer</td><td>1</td><td>7h 27m (7h 27m)</td><td class="hide-mobile">7h 27m</td><td>7h 27m</td></tr>
+<tr><td>DeepSeek API</td><td>5</td><td>7h 23m (4h 53m)</td><td class="hide-mobile">4h 53m</td><td>1h 29m</td></tr>
+<tr><td>GroqCloud</td><td>3</td><td>7h 9m (6h 6m)</td><td class="hide-mobile">6h 6m</td><td>2h 23m</td></tr>
+<tr><td>Runway</td><td>5</td><td>6h 54m (4h 15m)</td><td class="hide-mobile">4h 15m</td><td>1h 44m over 4</td></tr>
+<tr><td>Langfuse</td><td>4</td><td>4h 34m (1h 31m)</td><td class="hide-mobile">1h 31m</td><td>1h 9m</td></tr>
+<tr><td>GitHub Copilot</td><td>3</td><td>4h 28m (2h 30m)</td><td class="hide-mobile">2h 30m</td><td>1h 29m</td></tr>
+<tr><td>Mistral API</td><td>4</td><td>3h 26m (2h 45m)</td><td class="hide-mobile">2h 45m</td><td>52m</td></tr>
+<tr><td>Gemini API</td><td>1</td><td>2h 49m (2h 49m)</td><td class="hide-mobile">2h 49m</td><td>2h 49m</td></tr>
+<tr><td>AssemblyAI</td><td>5</td><td>2h 48m (1h 19m)</td><td class="hide-mobile">1h 19m</td><td>42m over 4</td></tr>
+<tr><td>Twelve Labs</td><td>12</td><td>2h 41m (44m)</td><td class="hide-mobile">44m</td><td>13m</td></tr>
+<tr><td>Fish Audio</td><td>3</td><td>1h 42m</td><td class="hide-mobile">—</td><td>—</td></tr>
+<tr><td>Modal</td><td>6</td><td>1h 40m (34m)</td><td class="hide-mobile">34m</td><td>12m over 4</td></tr>
+<tr><td>Pinecone</td><td>2</td><td>1h 10m (1h 10m)</td><td class="hide-mobile">1h 10m</td><td>1h 10m over 1</td></tr>
+<tr><td>Grok</td><td>2</td><td>1h 10m (1h 4m)</td><td class="hide-mobile">1h 4m</td><td>35m</td></tr>
+<tr><td>Perplexity</td><td>1</td><td>37m (37m)</td><td class="hide-mobile">37m</td><td>37m</td></tr>
+<tr><td>Voyage AI</td><td>1</td><td>34m (34m)</td><td class="hide-mobile">34m</td><td>34m</td></tr>
+<tr><td>Kimi App</td><td>6</td><td>15m (7m)</td><td class="hide-mobile">7m</td><td>3m</td></tr>
 </tbody>
 </table>
 
