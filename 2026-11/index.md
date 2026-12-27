@@ -148,7 +148,7 @@ published: true
 <tr><td><strong>Low latency / cost</strong></td><td>Cerebras Inference</td><td>Excellent 90 at 118 ms p50 — the lowest p50 of any Good-or-better LLM API in the main ranking — with 2 incidents totalling 2h 36m. Gemini API is faster at 67 ms p50 but publishes no uptime and is ranked separately at Good 84</td></tr>
 <tr><td><strong>General purpose</strong></td><td>Mistral API</td><td>Good 83 on 99.90% uptime. OpenAI API is next at Good 82 on 99.93% and Claude API at Good 75 on 99.81%; Gemini API publishes no uptime and is ranked separately at Good 84, with no incidents. All four reach Good this month; in October only Mistral API did</td></tr>
 <tr><td><strong>Coding Agents</strong></td><td>Junie</td><td>Excellent 100 — no incidents and 100.00% uptime. Windsurf (Devin Desktop) is next at Excellent 94, and GitHub Copilot at Good 84</td></tr>
-<tr><td><strong>Inference / infra</strong></td><td>Modal</td><td>Excellent 93 on 99.99% uptime (Platform) — 7 incidents, 3h 38m in total, longest 2h 5m. fal.ai is an Official alternative at Good 86, with no incidents and 100.00% uptime</td></tr>
+<tr><td><strong>Inference / infra</strong></td><td>Modal</td><td>Excellent 93 on 99.99% uptime (Platform) — 6 incidents, 3h 21m in total, longest 2h 5m. fal.ai is an Official alternative at Good 86, with no incidents and 100.00% uptime</td></tr>
 <tr><td><strong>Voice / audio</strong></td><td>Fish Audio</td><td>Good 87 on 99.95% uptime (Platform), with 3 reconstructed incidents totalling 1h 58m. AssemblyAI is the Official alternative at Good 81 on 100.00% uptime; Deepgram follows at Good 78</td></tr>
 <tr><td><strong>Observability</strong></td><td>Helicone</td><td>Good 86 on 99.99% uptime (Platform), with no incidents; its uptime comes from monitors that started on 28 October. Langfuse is an Official alternative at Good 84, with no incidents and 100.00% uptime</td></tr>
 <tr><td><strong>Video</strong></td><td>Luma (Dream Machine)</td><td>Good 84 with no incidents and 100.00% uptime (Platform). Runway is at Fair 73 on 100.00% uptime (Official), with 4 incidents totalling 29h 7m</td></tr>
@@ -160,17 +160,17 @@ published: true
 
 ## Key Insight
 
-36 of 51 services recorded at least 1 incident, for a combined 1485h 2m of downtime, against 660h 29m in October, although the Incident Summary lists fewer entries, 335 against 430.
+36 of 51 services recorded at least 1 incident, for a combined 1484h 45m of downtime, against 660h 29m in October, although the Incident Summary lists fewer entries, 334 against 430.
 
-- **Pattern 1 — Black Forest Labs (FLUX), claude.ai and Grok Build (Cursor) account for 65% of the month's combined 1485h 2m of downtime.** Of those 3 services' 964h 28m combined downtime, 472h 37m is Black Forest Labs (FLUX)'s Europe endpoint, an outage followed by about 16 days marked degraded in [Notable Incidents](#notable-incidents) item 1, and 150h 53m is the single-model entry in item 4. Black Forest Labs (FLUX) fell from Good 84 to Unstable 37, the largest drop of the month, giving up full marks on 3 components: Uptime from 40 to 21.3 (of 40), Incidents from 25 to 9.1 (of 25) and Recovery from 15 to 0 (of 15). claude.ai fell from Good 80 to Fair 62, with the largest drop on Incidents (from 12.5 to 5.3, of 25): its longest entries, listed in [Notable Incidents](#notable-incidents) item 3, each ran for more than a day, so more days carried an incident.
+- **Pattern 1 — Black Forest Labs (FLUX), claude.ai and Grok Build (Cursor) account for 65% of the month's combined 1484h 45m of downtime.** Of those 3 services' 964h 28m combined downtime, 472h 37m is Black Forest Labs (FLUX)'s Europe endpoint, an outage followed by about 16 days marked degraded in [Notable Incidents](#notable-incidents) item 1, and 150h 53m is the single-model entry in item 4. Black Forest Labs (FLUX) fell from Good 84 to Unstable 37, the largest drop of the month, giving up full marks on 3 components: Uptime from 40 to 21.3 (of 40), Incidents from 25 to 9.1 (of 25) and Recovery from 15 to 0 (of 15). claude.ai fell from Good 80 to Fair 62, with the largest drop on Incidents (from 12.5 to 5.3, of 25): its longest entries, listed in [Notable Incidents](#notable-incidents) item 3, each ran for more than a day, so more days carried an incident.
 - **Pattern 2 — The 3 services that gained an uptime figure posted 3 of the 4 largest Score gains.** Deepgram rose 28 points, Helicone 25 and ElevenLabs 16, and none of the three had an uptime figure in October; turbopuffer, also +16, ties ElevenLabs for third. The gains are not like-for-like — see [Status Source Changes](#status-source-changes) for the comparison on the same scale.
 - **Pattern 3 — Replicate accounted for 20 of the month's 43 RTT degradation signals.** Signals not reflected on the status page at the time of detection were 19 of Replicate's 20, 6 of Gemini API's 6 and 39 of the 43 overall (107 of 145 in October). In 3 of 42 detections, an official incident started on the same service within 24 hours (the one detection whose 24-hour window runs into December is left out; see [RTT Degradation Detection](#rtt-degradation-detection)).
 
 <details>
 <summary><strong>Key Insight in Korean</strong></summary>
-<p>이번 달 집계한 서비스 51곳 중 36곳에서 장애가 1건 이상 있었습니다. 다운타임은 모두 합쳐 1485시간 2분으로 10월(660시간 29분)보다 늘었지만, 장애 건수는 430건에서 335건으로 줄었습니다.</p>
+<p>이번 달 집계한 서비스 51곳 중 36곳에서 장애가 1건 이상 있었습니다. 다운타임은 모두 합쳐 1484시간 45분으로 10월(660시간 29분)보다 늘었지만, 장애 건수는 430건에서 334건으로 줄었습니다.</p>
 <ul>
-<li><strong>패턴 1 — 이번 달 전체 다운타임 1485시간 2분의 65%가 Black Forest Labs (FLUX), claude.ai, Grok Build (Cursor) 세 곳에서 나왔습니다.</strong> 세 곳의 다운타임 합계 964시간 28분 가운데 472시간 37분은 Black Forest Labs (FLUX)의 유럽 엔드포인트에서 나왔고, 여기에는 장애 뒤 약 16일 동안 저하 상태로 표시된 기간이 포함됩니다(<a href="#notable-incidents">Notable Incidents</a> 1번 참고). 같은 964시간 28분 가운데 150시간 53분은 Grok Build (Cursor)의 특정 모델 하나를 다룬 공지 1건에서 나왔습니다(<a href="#notable-incidents">Notable Incidents</a> 4번 참고). Black Forest Labs (FLUX)는 Good 84점에서 Unstable 37점으로 내려갔습니다. 이번 달 모든 서비스 중 하락폭이 가장 큽니다. 10월에는 Uptime·Incidents·Recovery 세 지표가 모두 만점이었지만 이번 달에는 Uptime 21.3점(40점 만점), Incidents 9.1점(25점 만점), Recovery 0점(15점 만점)으로 떨어졌습니다. claude.ai는 Good 80점에서 Fair 62점으로 떨어졌습니다. 지표 중에서는 Incidents 점수(25점 만점)가 12.5점에서 5.3점으로 가장 많이 깎였습니다. <a href="#notable-incidents">Notable Incidents</a> 3번에 정리한 claude.ai의 긴 장애는 모두 24시간 넘게 이어졌고, 이렇게 여러 날에 걸친 장애 때문에 장애가 있었던 날 수도 늘었습니다.</li>
+<li><strong>패턴 1 — 이번 달 전체 다운타임 1484시간 45분의 65%가 Black Forest Labs (FLUX), claude.ai, Grok Build (Cursor) 세 곳에서 나왔습니다.</strong> 세 곳의 다운타임 합계 964시간 28분 가운데 472시간 37분은 Black Forest Labs (FLUX)의 유럽 엔드포인트에서 나왔고, 여기에는 장애 뒤 약 16일 동안 저하 상태로 표시된 기간이 포함됩니다(<a href="#notable-incidents">Notable Incidents</a> 1번 참고). 같은 964시간 28분 가운데 150시간 53분은 Grok Build (Cursor)의 특정 모델 하나를 다룬 공지 1건에서 나왔습니다(<a href="#notable-incidents">Notable Incidents</a> 4번 참고). Black Forest Labs (FLUX)는 Good 84점에서 Unstable 37점으로 내려갔습니다. 이번 달 모든 서비스 중 하락폭이 가장 큽니다. 10월에는 Uptime·Incidents·Recovery 세 지표가 모두 만점이었지만 이번 달에는 Uptime 21.3점(40점 만점), Incidents 9.1점(25점 만점), Recovery 0점(15점 만점)으로 떨어졌습니다. claude.ai는 Good 80점에서 Fair 62점으로 떨어졌습니다. 지표 중에서는 Incidents 점수(25점 만점)가 12.5점에서 5.3점으로 가장 많이 깎였습니다. <a href="#notable-incidents">Notable Incidents</a> 3번에 정리한 claude.ai의 긴 장애는 모두 24시간 넘게 이어졌고, 이렇게 여러 날에 걸친 장애 때문에 장애가 있었던 날 수도 늘었습니다.</li>
 <li><strong>패턴 2 — 점수가 가장 많이 오른 서비스 4곳 중 3곳은 10월에는 없던 업타임 수치가 이번 달에 생긴 곳입니다.</strong> Deepgram이 28점, Helicone이 25점, ElevenLabs가 16점 올랐습니다. turbopuffer도 16점 올라, 상승폭은 ElevenLabs와 함께 공동 3위입니다. Deepgram, Helicone, ElevenLabs는 10월과 이번 달의 점수 산정 방식이 달라, 상승폭을 그대로 비교하기 어렵습니다. 같은 기준으로 비교한 결과도 있습니다(<a href="#status-source-changes">Status Source Changes</a> 참고).</li>
 <li><strong>패턴 3 — 이번 달 RTT 성능 저하 감지 43건 중 20건이 Replicate에서 나왔습니다.</strong> 감지 당시 상태 페이지에 반영되지 않았던 경우는 Replicate가 20건 중 19건, Gemini API가 6건 모두, 전체로는 43건 중 39건이었습니다(10월은 145건 중 107건). 감지 후 24시간이 12월로 넘어가는 1건을 뺀 42건 중, 그 24시간 안에 같은 서비스에서 공식 장애가 시작된 경우는 3건이었습니다(<a href="#rtt-degradation-detection">RTT Degradation Detection</a> 참고).</li>
 </ul>
@@ -213,7 +213,7 @@ Combines four components — Uptime (40%), Incident affected days (25%), Recover
 |---|---|---|---|---|---|
 | 1 | Junie | 100 | Excellent | Official | Zero incidents, 100.00% uptime |
 | 2 | Windsurf (Devin Desktop) | 94 | Excellent | Official | 1 incident, 1h 40m |
-| 3 | Modal | 93 | Excellent | Platform | 7 incidents, avg 37m over 5 |
+| 3 | Modal | 93 | Excellent | Platform | 6 incidents, avg 37m over 5 |
 | 4 | GroqCloud | 91 | Excellent | Official | Zero incidents, 100.00% uptime — lost 9 points on Responsiveness (latency) |
 | 5= | Cohere | 90 | Excellent | Official | Zero incidents, 100.00% uptime — lost 10 points on Responsiveness (latency) |
 | 5= | Cerebras Inference | 90 | Excellent | Official | 2 incidents, avg 1h 18m |
@@ -583,7 +583,7 @@ Grok Build (Cursor) stays in the No Official Uptime table, as it did in October,
 <tr><td>Grok Bot</td><td>7</td><td>7h 10m (1h 32m)</td><td class="hide-mobile">1h 32m</td><td>1h 1m</td></tr>
 <tr><td>Claude API</td><td>9</td><td>7h 6m (2h 29m)</td><td class="hide-mobile">2h 29m</td><td>47m</td></tr>
 <tr><td>GitHub Copilot</td><td>10</td><td>6h 58m (1h 17m)</td><td class="hide-mobile">1h 17m</td><td>42m</td></tr>
-<tr><td>Modal</td><td>7</td><td>3h 38m (2h 5m)</td><td class="hide-mobile">2h 5m</td><td>37m over 5</td></tr>
+<tr><td>Modal</td><td>6</td><td>3h 21m (2h 5m)</td><td class="hide-mobile">2h 5m</td><td>37m over 5</td></tr>
 <tr><td>Speechmatics</td><td>2</td><td>3h 4m (2h 1m)</td><td class="hide-mobile">2h 1m</td><td>1h 32m</td></tr>
 <tr><td>DeepSeek App</td><td>3</td><td>2h 59m (1h 50m)</td><td class="hide-mobile">1h 50m</td><td>1h</td></tr>
 <tr><td>DeepSeek API</td><td>3</td><td>2h 46m (1h 50m)</td><td class="hide-mobile">1h 50m</td><td>55m</td></tr>

@@ -5897,10 +5897,10 @@
                 "stability": null,
                 "responsivenessStatus": "unsupported"
             },
-            "incidents": 7,
+            "incidents": 6,
             "countedIncidents": 5,
             "avgResolutionMin": 37,
-            "totalDowntimeMin": 218,
+            "totalDowntimeMin": 201,
             "longestIncidentMin": 125,
             "avgLatencyMs": null,
             "p95LatencyMs": null,
@@ -6027,17 +6027,6 @@
                             "stage": "resolved"
                         }
                     ]
-                },
-                {
-                    "id": "bs-hist:8328021:2026-11-27",
-                    "title": "Volumes \u2014 down",
-                    "startedAt": "2026-11-27T17:00:00.000Z",
-                    "resolvedAt": "2026-11-27T17:17:00.000Z",
-                    "durationMin": 17,
-                    "finalStatus": "resolved",
-                    "impact": "minor",
-                    "derived": "status_history",
-                    "derivedDay": "2026-11-27"
                 }
             ]
         },
