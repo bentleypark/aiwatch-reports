@@ -42,8 +42,8 @@
       "mttr": 60
     },
     "cerebras": {
-      "downtime": 1,
-      "mttr": 1
+      "downtime": 15,
+      "mttr": 15
     },
     "perplexity": {
       "downtime": 335,
@@ -74,8 +74,8 @@
       "mttr": 39
     },
     "deepgram": {
-      "downtime": 304,
-      "mttr": 61
+      "downtime": 436,
+      "mttr": 87
     },
     "huggingface": {
       "downtime": 486,
@@ -102,8 +102,8 @@
       "mttr": null
     },
     "bfl": {
-      "downtime": 2116,
-      "mttr": 302
+      "downtime": 2115,
+      "mttr": 353
     },
     "voyageai": {
       "downtime": 680,

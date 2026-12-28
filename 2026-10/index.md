@@ -161,14 +161,14 @@ published: true
 
 ## Key Insight
 
-34 of 49 services recorded at least 1 incident, for a combined 660h 29m of downtime, against 790h 56m in September.
+34 of 49 services recorded at least 1 incident, for a combined 660h 28m of downtime, against 790h 55m in September.
 
 - **Pattern 1 — Hugging Face, Luma (Dream Machine) and Black Forest Labs (FLUX) rose on a month with no incidents.** Hugging Face went from Fair 66 to Good 86, Luma (Dream Machine) from Fair 62 to Good 83 and Black Forest Labs (FLUX) from Fair 70 to Good 84. In the No Official Uptime table, Replicate, also with no incidents, rose furthest of all, from Degrading 47 to Good 76. For all four, most of the rise is on Recovery, back to full marks after long-running incidents in September. In all, 14 services recorded no incident in October, against 4 in September.
 - **Pattern 2 — Deepgram made up half of the month's RTT degradation signals.** Direct RTT probes flagged 145 RTT degradation signals this month, 107 of them not reflected on the providers' own status pages at the time of detection. Deepgram accounted for 73, 72 of them not on its status page. Helicone had the next most signals, at 35 — see [RTT Degradation Detection](#rtt-degradation-detection).
 
 <details>
 <summary><strong>Key Insight in Korean</strong></summary>
-<p>이번 달 집계한 서비스 49곳 중 34곳에서 장애가 1건 이상 있었고, 다운타임은 모두 합쳐 660시간 29분으로 9월의 790시간 56분보다 줄었습니다.</p>
+<p>이번 달 집계한 서비스 49곳 중 34곳에서 장애가 1건 이상 있었고, 다운타임은 모두 합쳐 660시간 28분으로 9월의 790시간 55분보다 줄었습니다.</p>
 <ul>
 <li><strong>패턴 1 — Hugging Face, Luma (Dream Machine), Black Forest Labs (FLUX)는 10월에 장애가 한 건도 없어 점수가 크게 올랐습니다.</strong> Hugging Face는 Fair 66점에서 Good 86점으로, Luma (Dream Machine)는 Fair 62점에서 Good 83점으로, Black Forest Labs (FLUX)는 Fair 70점에서 Good 84점으로 올랐습니다. No Official Uptime 표에서는 Replicate도 장애 없이 Degrading 47점에서 Good 76점으로 가장 크게 올랐습니다. 네 곳 모두 점수 상승의 대부분은 Recovery 지표에서 나왔습니다. 9월에는 길게 이어진 장애 때문에 이 지표가 낮았지만, 10월에는 만점을 받았습니다. 10월에 장애가 한 건도 없었던 서비스는 모두 14곳으로, 9월의 4곳보다 늘었습니다.</li>
 <li><strong>패턴 2 — 이번 달 감지된 RTT 성능 저하 신호의 절반은 Deepgram에서 나왔습니다.</strong> AIWatch가 RTT를 직접 측정해 감지한 성능 저하 신호는 145건이며, 그중 107건은 해당 제공업체의 상태 페이지에 아무 이상도 표시되지 않았을 때 감지됐습니다. Deepgram에서 나온 신호는 73건이며, 그중 72건이 이런 경우였습니다. 신호가 두 번째로 많은 곳은 Helicone으로 35건입니다(<a href="#rtt-degradation-detection">RTT Degradation Detection</a> 참고).</li>
@@ -239,7 +239,7 @@ Combines four components — Uptime (40%), Incident affected days (25%), Recover
 | 24= | AssemblyAI | 76 | Good | Official | 5 incidents, avg 42m over 4 |
 | 26= | Runway | 75 | Good | Official | 5 incidents, avg 1h 44m over 4 |
 | 26= | Codex | 75 | Good | Official | 7 incidents, avg 3h 32m over 6 |
-| 28= | Claude API | 74 | Fair | Official | 12 incidents, avg 1h 2m |
+| 28= | Claude API | 74 | Fair | Official | 12 incidents, avg 1h 8m over 11 |
 | 28= | Claude Code | 74 | Fair | Official | 12 incidents, avg 59m |
 | 30 | LangChain (LangSmith) | 72 | Fair | Official | 5 incidents, avg 1h 37m |
 | 31 | OpenAI API | 71 | Fair | Official | 13 incidents, avg 3h 15m over 10 |
@@ -559,7 +559,7 @@ Helicone's Recovery is the full 15 because none of its 16 reconstructed entries 
 <tr><td>Codex</td><td>7</td><td>21h 12m (8h 27m)</td><td class="hide-mobile">8h 27m</td><td>3h 32m over 6</td></tr>
 <tr><td>claude.ai</td><td>13</td><td>16h 4m (4h 17m)</td><td class="hide-mobile">4h 17m</td><td>1h 14m</td></tr>
 <tr><td>ElevenLabs</td><td>9</td><td>14h 42m (4h 58m)</td><td class="hide-mobile">4h 58m</td><td>1h 50m over 8</td></tr>
-<tr><td>Claude API</td><td>12</td><td>12h 28m (6h 16m)</td><td class="hide-mobile">6h 16m</td><td>1h 2m</td></tr>
+<tr><td>Claude API</td><td>12</td><td>12h 27m (6h 16m)</td><td class="hide-mobile">6h 16m</td><td>1h 8m over 11</td></tr>
 <tr><td>Claude Code</td><td>12</td><td>11h 47m (3h 47m)</td><td class="hide-mobile">3h 47m</td><td>59m</td></tr>
 <tr><td>Jina AI</td><td>81</td><td>10h 10m (1h 10m)</td><td class="hide-mobile">1h 10m</td><td>12m over 52</td></tr>
 <tr><td>LangChain (LangSmith)</td><td>5</td><td>8h 5m (5h 4m)</td><td class="hide-mobile">5h 4m</td><td>1h 37m</td></tr>

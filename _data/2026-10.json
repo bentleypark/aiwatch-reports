@@ -23,9 +23,9 @@
                 "responsivenessStatus": "available"
             },
             "incidents": 12,
-            "countedIncidents": 12,
-            "avgResolutionMin": 62,
-            "totalDowntimeMin": 748,
+            "countedIncidents": 11,
+            "avgResolutionMin": 68,
+            "totalDowntimeMin": 747,
             "longestIncidentMin": 376,
             "avgLatencyMs": 206,
             "p95LatencyMs": 274,
@@ -64,15 +64,6 @@
                     "durationMin": 19,
                     "finalStatus": "resolved",
                     "impact": "major"
-                },
-                {
-                    "id": "vmys9qn874h4",
-                    "title": "Issue with spend limits",
-                    "startedAt": "2026-10-07T21:23:29.603Z",
-                    "resolvedAt": "2026-10-07T21:23:29.656Z",
-                    "durationMin": 1,
-                    "finalStatus": "resolved",
-                    "impact": null
                 },
                 {
                     "id": "njk29r81v3wg",
@@ -145,6 +136,24 @@
                     "durationMin": 42,
                     "finalStatus": "resolved",
                     "impact": "major"
+                },
+                {
+                    "id": "vmys9qn874h4",
+                    "title": "Issue with spend limits",
+                    "startedAt": "2026-10-07T21:23:29.603Z",
+                    "resolvedAt": "2026-10-07T21:23:29.656Z",
+                    "impact": null,
+                    "timeline": [
+                        {
+                            "at": "2026-10-07T21:23:29.656Z",
+                            "stage": "resolved",
+                            "text": "We have identified an issue which resulted in some organizations to be incorrectly paused for having reached their spend limit, resulting in refused requests on the Claude API, Claude.ai, Claude Code, Claude Security, and Claude Cowork. This is now resolved."
+                        }
+                    ],
+                    "zeroLengthRecord": true,
+                    "durationMin": 0,
+                    "finalStatus": "resolved",
+                    "startUnknown": true
                 }
             ]
         },

@@ -42,8 +42,8 @@
       "mttr": 8
     },
     "cerebras": {
-      "downtime": 1,
-      "mttr": 1
+      "downtime": null,
+      "mttr": null
     },
     "perplexity": {
       "downtime": 127,
@@ -58,16 +58,16 @@
       "mttr": 20
     },
     "openrouter": {
-      "downtime": 31,
-      "mttr": 16
+      "downtime": 30,
+      "mttr": 30
     },
     "elevenlabs": {
       "downtime": 845,
       "mttr": 141
     },
     "assemblyai": {
-      "downtime": 21,
-      "mttr": 11
+      "downtime": 30,
+      "mttr": 15
     },
     "deepgram": {
       "downtime": 1632,

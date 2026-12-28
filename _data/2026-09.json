@@ -5473,10 +5473,10 @@
             "monthlyGrade": "excellent",
             "monthlyScoreConfidence": "high",
             "incidents": 1,
-            "countedIncidents": 1,
-            "avgResolutionMin": 1,
-            "totalDowntimeMin": 1,
-            "longestIncidentMin": 1,
+            "countedIncidents": 0,
+            "avgResolutionMin": null,
+            "totalDowntimeMin": null,
+            "longestIncidentMin": null,
             "avgLatencyMs": null,
             "p95LatencyMs": null,
             "latencySpikes": null,
@@ -5488,9 +5488,11 @@
                     "title": "GPT 5.6 Sol Partial Degradation",
                     "startedAt": "2026-09-11T08:00:00.000Z",
                     "resolvedAt": "2026-09-11T08:00:00.000Z",
-                    "durationMin": 1,
+                    "impact": null,
+                    "zeroLengthRecord": true,
+                    "durationMin": 0,
                     "finalStatus": "resolved",
-                    "impact": null
+                    "startUnknown": true
                 }
             ],
             "components": [
@@ -5504,7 +5506,16 @@
                     "name": "Desktop Tab",
                     "uptime": 100
                 }
-            ]
+            ],
+            "monthlyScoreBreakdown": {
+                "uptime": 40,
+                "incidents": 25,
+                "recovery": 15,
+                "responsiveness": null,
+                "speed": null,
+                "stability": null,
+                "responsivenessStatus": "unsupported"
+            }
         },
         "junie": {
             "uptime": 99.98,

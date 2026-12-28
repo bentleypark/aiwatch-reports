@@ -3315,14 +3315,14 @@
             "score": 87,
             "grade": "good",
             "scoreConfidence": "high",
-            "monthlyScore": 89,
+            "monthlyScore": 88,
             "monthlyGrade": "good",
             "monthlyScoreConfidence": "high",
             "incidents": 1,
             "countedIncidents": 1,
-            "avgResolutionMin": 1,
-            "totalDowntimeMin": 1,
-            "longestIncidentMin": 1,
+            "avgResolutionMin": 15,
+            "totalDowntimeMin": 15,
+            "longestIncidentMin": 15,
             "avgLatencyMs": 224,
             "p95LatencyMs": 273,
             "latencySpikes": 109,
@@ -3332,11 +3332,11 @@
                 {
                     "id": "sv05qtgc6m9w",
                     "title": "Resolved",
-                    "startedAt": "2026-08-27T12:05:37.817Z",
-                    "resolvedAt": "2026-08-27T12:05:37.876Z",
-                    "durationMin": 1,
-                    "finalStatus": "resolved",
-                    "impact": "minor"
+                    "startedAt": "2026-08-27T11:00:00.000Z",
+                    "resolvedAt": "2026-08-27T11:15:00.000Z",
+                    "impact": "minor",
+                    "durationMin": 15,
+                    "finalStatus": "resolved"
                 }
             ],
             "components": [
@@ -3360,7 +3360,16 @@
                     "name": "ZAI-GLM-4.7",
                     "uptime": 100
                 }
-            ]
+            ],
+            "monthlyScoreBreakdown": {
+                "uptime": 40,
+                "incidents": 24.3,
+                "recovery": 14.1,
+                "responsiveness": 10.1,
+                "speed": 6.2,
+                "stability": 3.9,
+                "responsivenessStatus": "available"
+            }
         },
         "perplexity": {
             "uptime": 100,
@@ -3977,8 +3986,8 @@
             "monthlyScoreConfidence": "medium",
             "incidents": 5,
             "countedIncidents": 5,
-            "avgResolutionMin": 61,
-            "totalDowntimeMin": 304,
+            "avgResolutionMin": 87,
+            "totalDowntimeMin": 436,
             "longestIncidentMin": 220,
             "avgLatencyMs": 2059,
             "p95LatencyMs": 2921,
@@ -4016,20 +4025,20 @@
                 {
                     "id": "kp3y1k6jbzcy",
                     "title": "[Deepgram API] Elevated Streaming STT Error Rates",
-                    "startedAt": "2026-08-24T23:00:00.000Z",
-                    "resolvedAt": "2026-08-24T23:00:00.000Z",
-                    "durationMin": 1,
-                    "finalStatus": "resolved",
-                    "impact": null
+                    "startedAt": "2026-08-24T23:18:00.000Z",
+                    "resolvedAt": "2026-08-24T23:45:00.000Z",
+                    "impact": null,
+                    "durationMin": 27,
+                    "finalStatus": "resolved"
                 },
                 {
                     "id": "ylpqs8187js3",
                     "title": "[Deepgram EU API] Flux-Multi STT Outage",
-                    "startedAt": "2026-08-25T07:00:00.000Z",
-                    "resolvedAt": "2026-08-25T07:00:00.000Z",
-                    "durationMin": 1,
-                    "finalStatus": "resolved",
-                    "impact": null
+                    "startedAt": "2026-08-25T07:13:00.000Z",
+                    "resolvedAt": "2026-08-25T09:00:00.000Z",
+                    "impact": null,
+                    "durationMin": 107,
+                    "finalStatus": "resolved"
                 }
             ],
             "components": [
@@ -4078,7 +4087,16 @@
                     "name": "Voice Agent API: Downstream Providers",
                     "uptime": 100
                 }
-            ]
+            ],
+            "monthlyScoreBreakdown": {
+                "uptime": null,
+                "incidents": 22.8,
+                "recovery": 11.3,
+                "responsiveness": 2.5,
+                "speed": 0.2,
+                "stability": 2.3,
+                "responsivenessStatus": "available"
+            }
         },
         "huggingface": {
             "uptime": 100,
