@@ -17,7 +17,7 @@ published: true
 > Every score in this report is the **AIWatch Score** (0–100): one number combining uptime, incident load, recovery speed and responsiveness. Higher is better. [How it's built →](#aiwatch-score--june-2026-reliability-rankings)
 
 - **Most reliable**: Windsurf (100 — zero incidents, 99.95% published uptime); Modal a close second (94, 24m average recovery)
-- **Riskiest this month**: Deepgram (45) — 45h 33m of downtime across 6 incidents (longest 27h)
+- **Riskiest this month**: Deepgram (45) — 49h 13m of downtime across 6 incidents (longest 27h)
 - **Biggest improvement**: GitHub Copilot — the biggest Score gain among this quarter's Notable Movers (69 → 86); the metric-by-metric breakdown is in [Notable Movers](#notable-movers)
 - **Watch out**: the Anthropic stack stayed Fair (66–69). Codex reads 86 → 76, but that dip is a 72h usage-limits advisory counted as downtime — not an availability drop (see [Notable Incidents](#notable-incidents)).
 
@@ -25,7 +25,7 @@ published: true
 <summary><strong>Summary in Korean</strong></summary>
 <ul>
 <li><strong>가장 안정적</strong>: Windsurf (100 — 장애 0건, 공식 업타임 99.95%); Modal이 근소한 차로 2위 (94, 평균 복구 24분)</li>
-<li><strong>이번 달 가장 위험</strong>: Deepgram (45) — 장애 6건에 총 다운타임 45시간 33분(최장 27시간)</li>
+<li><strong>이번 달 가장 위험</strong>: Deepgram (45) — 장애 6건에 총 다운타임 49시간 13분(최장 27시간)</li>
 <li><strong>가장 크게 개선</strong>: GitHub Copilot — 이번 분기 Notable Movers 중 점수 상승 폭이 가장 컸습니다(69 → 86). 지표별 변화는 <a href="#notable-movers">Notable Movers</a>에서 확인하세요.</li>
 <li><strong>주의 필요</strong>: Anthropic 계열이 여전히 Fair 등급에 머물렀습니다(66–69). Codex 점수는 86에서 76으로 떨어졌지만, 이 하락은 다운타임으로 집계된 72시간짜리 사용량-한도 공지 탓일 뿐 실제 가용성 저하는 아닙니다(<a href="#notable-incidents">Notable Incidents</a> 참조).</li>
 </ul>
@@ -52,7 +52,7 @@ published: true
 
 ## Key Insight
 
-June 2026 showed a clear divide: Windsurf, Modal, and Groq Cloud remained highly stable, while Deepgram (45) struggled the most. 35 out of 41 services recorded at least one incident, with a combined downtime of 712h 26m.
+June 2026 showed a clear divide: Windsurf, Modal, and Groq Cloud remained highly stable, while Deepgram (45) struggled the most. 35 out of 41 services recorded at least one incident, with a combined downtime of 716h 6m.
 
 - **Pattern 1 — count and duration each move the Score through a different component — count via incident-affected-days, duration via recovery speed — and here the two effects nearly offset.** Codex took the biggest hit from DURATION: one 72h 3m incident — the month's longest, and a usage-limits advisory counted as downtime — drove 91h 21m of downtime on just 8 incidents, yet that low count kept its incident-affected-days component high, landing it at Good 76. Together AI is the mirror image: the month's highest COUNT (85 incidents, spread across many days) pulled that same component down, even as 27m average recovery held its downtime to 38h — landing it at Fair 72, just below Codex.
 - **Pattern 2 — three zero-incident services scored 91, 79 and 74 on the [AIWatch Score](#aiwatch-score--june-2026-reliability-rankings), because they weren't marked on the same scoresheet.** Groq Cloud publishes an official uptime; OpenRouter and Stability AI publish none, so AIWatch drops the 40-point Uptime component and rescales the rest rather than inventing a figure. Responsiveness then carries a **third** of the total instead of a fifth, and that enlarged component amplifies their median probe RTT — roughly 174 ms, 417 ms and 615 ms. Check the **Uptime Source** column before comparing Scores across services ([About This Report → Uptime Source](#about-this-report)).
@@ -60,7 +60,7 @@ June 2026 showed a clear divide: Windsurf, Modal, and Groq Cloud remained highly
 
 <details>
 <summary><strong>Key Insight in Korean</strong></summary>
-<p>2026년 6월은 뚜렷한 양극화를 보였습니다. Windsurf·Modal·Groq Cloud는 높은 안정성을 유지한 반면, Deepgram(45)은 가장 고전했습니다. 41개 서비스 중 35개가 최소 1건의 장애를 기록했고, 총 다운타임은 712시간 26분이었습니다.</p>
+<p>2026년 6월은 뚜렷한 양극화를 보였습니다. Windsurf·Modal·Groq Cloud는 높은 안정성을 유지한 반면, Deepgram(45)은 가장 고전했습니다. 41개 서비스 중 35개가 최소 1건의 장애를 기록했고, 총 다운타임은 716시간 6분이었습니다.</p>
 <ul>
 <li><strong>패턴 1 — 건수와 지속 시간은 각각 다른 컴포넌트 — 건수는 인시던트(영향일), 지속 시간은 복구 속도 — 를 통해 점수를 움직이며, 이달엔 두 축의 효과가 서로 거의 상쇄됐다</strong>: Codex는 지속 시간에서 가장 큰 타격을 받았습니다 — 이달 최장인 72시간 3분 단일 인시던트(다운타임으로 집계된 사용량-한도 공지)가 8건만으로 다운타임을 91시간 21분까지 끌어올렸지만, 건수가 적어 인시던트(영향일) 컴포넌트는 높게 유지돼 Good 등급 76점에 안착했습니다. Together AI는 정확히 그 반대 경우입니다: 이달 최다인 85건이 여러 날에 퍼지며 바로 그 컴포넌트를 끌어내렸고, 평균 27분의 빠른 복구로 다운타임이 38시간에 그쳤지만 Fair 등급 72점으로 Codex 바로 아래에 놓였습니다.</li>
 <li><strong>패턴 2 — 장애 0건인 세 서비스의 <a href="#aiwatch-score--june-2026-reliability-rankings">AIWatch Score</a>가 91·79·74로 갈린 건, 배점 구성이 서로 달랐기 때문이다</strong>: Groq Cloud는 공식 업타임을 발행하지만 OpenRouter와 Stability AI는 발행하지 않습니다. AIWatch는 업타임을 임의로 추정하지 않고, 그 배점 40점을 뺀 나머지 60점을 100점 만점으로 환산합니다. 그러면 같은 20점짜리 응답 속도 항목이 <strong>5분의 1이 아니라 3분의 1</strong>을 차지하고, 커진 그 항목이 세 서비스의 응답 시간 중앙값(약 174ms·417ms·615ms) 차이를 그대로 증폭합니다. 서비스끼리 점수를 비교하기 전에 <strong>Uptime Source</strong> 열을 먼저 확인하세요(산출 방식: <a href="#about-this-report">About This Report → Uptime Source</a>).</li>
@@ -84,7 +84,7 @@ AIWatch Score direction over the last 3 months (2026-04 → 2026-06). The lines 
 
 - 🔺 **Gemini API** — Score 62 → 64 (+2) · **MTTR 117h 13m → 11h 46m (−105h 27m)** · downtime 351h 39m → 35h 17m (−316h 22m)
 - 🔻 **Codex** — Score 86 → 76 (−10) · **MTTR 1h 23m → 11h 25m (+10h 2m)** · downtime 9h 38m → 91h 21m (+81h 43m)
-- 🔺 **Deepgram** — Score 55 → 45 (−10) · **MTTR 16h 15m → 7h 36m (−8h 39m)** · downtime 81h 14m → 45h 33m (−35h 41m)
+- 🔺 **Deepgram** — Score 55 → 45 (−10) · **MTTR 16h 15m → 8h 12m (−8h 3m)** · downtime 81h 14m → 49h 13m (−32h 1m)
 - 🔺 **GitHub Copilot** — Score 69 → 86 (+17) · MTTR 3h 15m → 1h 10m (−2h 5m) · **downtime 84h 32m → 5h 50m (−78h 42m)**
 - 🔺 **OpenAI API** — Score 84 → 87 (+3) · **MTTR 6h 57m → 40m (−6h 17m)** · downtime 41h 42m → 40m (−41h 2m)
 
@@ -133,7 +133,7 @@ Combines four components — Uptime (40%), Incident affected days (25%), Recover
 | 27 | Gemini API | 64 | Fair | No official uptime | 3 incidents, avg 11h 46m |
 | 28= | ElevenLabs | 58 | Fair | No official uptime | 6 incidents, avg 3h 3m |
 | 28= | Replicate | 58 | Fair | No official uptime | 2 incidents, avg 3h 21m |
-| 30 | Deepgram | 45 | Degrading | No official uptime | 6 incidents, avg 7h 36m |
+| 30 | Deepgram | 45 | Degrading | No official uptime | 6 incidents, avg 8h 12m |
 
 **Grade scale**: Excellent (90+) · Good (75+) · Fair (55+) · Degrading (40+) · Unstable (<40)
 
@@ -308,7 +308,7 @@ AIWatch's direct RTT probes flagged **102** latency degradations this month, of 
 <tr><td>Codex</td><td>8</td><td>91h 21m (72h 3m)</td><td class="hide-mobile">72h 3m</td><td>11h 25m</td></tr>
 <tr><td>Langfuse</td><td>7</td><td>5h 56m (2h 20m)</td><td class="hide-mobile">2h 20m</td><td>51m</td></tr>
 <tr><td>ElevenLabs</td><td>6</td><td>18h 17m (7h 24m)</td><td class="hide-mobile">7h 24m</td><td>3h 3m</td></tr>
-<tr><td>Deepgram</td><td>6</td><td>45h 33m (27h)</td><td class="hide-mobile">27h</td><td>7h 36m</td></tr>
+<tr><td>Deepgram</td><td>6</td><td>49h 13m (27h)</td><td class="hide-mobile">27h</td><td>8h 12m</td></tr>
 <tr><td>Runway</td><td>6</td><td>12h 20m (6h)</td><td class="hide-mobile">6h</td><td>2h 3m</td></tr>
 <tr><td>Pinecone</td><td>5</td><td>19h 11m (8h 23m)</td><td class="hide-mobile">8h 23m</td><td>3h 50m</td></tr>
 <tr><td>GitHub Copilot</td><td>5</td><td>5h 50m (1h 57m)</td><td class="hide-mobile">1h 57m</td><td>1h 10m</td></tr>
@@ -343,9 +343,9 @@ AIWatch's direct RTT probes flagged **102** latency degradations this month, of 
 
 ### 1. Deepgram — the month's least reliable service, driven by latency not one outage
 **Affected**: Deepgram
-**Longest incident**: 27h (of 6 incidents; 45h 33m total downtime)
+**Longest incident**: 27h (of 6 incidents; 49h 13m total downtime)
 
-Deepgram was June's worst-scoring service (45), but not because of one catastrophic outage — it had the highest edge-probe RTT of any probed service (2030 ms p75) combined with 45h 33m of downtime spread across 6 incidents (the longest a 27h Flux streaming-STT degradation, plus a 10h window of elevated errors on the Gemini-backed Voice Agent — the same upstream-LLM dependency). For a real-time transcription dependency the responsiveness alone is a hot-path risk.
+Deepgram was June's worst-scoring service (45), but not because of one catastrophic outage — it had the highest edge-probe RTT of any probed service (2030 ms p75) combined with 49h 13m of downtime spread across 6 incidents (the longest a 27h Flux streaming-STT degradation, plus a 10h window of elevated errors on the Gemini-backed Voice Agent — the same upstream-LLM dependency). For a real-time transcription dependency the responsiveness alone is a hot-path risk.
 
 ### 2. Mistral — a 29h 34m Audio API degradation concentrated its 39-incident load
 **Affected**: Mistral API
