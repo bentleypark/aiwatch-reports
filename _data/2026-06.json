@@ -2579,8 +2579,8 @@
             "monthlyGrade": "degrading",
             "monthlyScoreConfidence": "medium",
             "incidents": 6,
-            "avgResolutionMin": 456,
-            "totalDowntimeMin": 2733,
+            "avgResolutionMin": 492,
+            "totalDowntimeMin": 2953,
             "longestIncidentMin": 1620,
             "avgLatencyMs": 2030,
             "p95LatencyMs": 3055,
@@ -2605,15 +2605,6 @@
                     "impact": "minor"
                 },
                 {
-                    "id": "qg53y7vm34nj",
-                    "title": "Degraded performance on Nova streaming STT",
-                    "startedAt": "2026-06-18T13:00:00.000Z",
-                    "resolvedAt": "2026-06-18T13:00:00.000Z",
-                    "durationMin": 1,
-                    "finalStatus": "resolved",
-                    "impact": null
-                },
-                {
                     "id": "t2shc5vnp2jy",
                     "title": "Voice Agent third-party provider Instability (Anthropic LLMs)",
                     "startedAt": "2026-06-23T15:06:23.880Z",
@@ -2632,13 +2623,22 @@
                     "impact": "minor"
                 },
                 {
+                    "id": "qg53y7vm34nj",
+                    "title": "Degraded performance on Nova streaming STT",
+                    "startedAt": "2026-06-18T13:00:00.000Z",
+                    "resolvedAt": "2026-06-18T16:00:00.000Z",
+                    "impact": null,
+                    "durationMin": 180,
+                    "finalStatus": "resolved"
+                },
+                {
                     "id": "2pb9mdjfsqth",
                     "title": "ISP Network-Related Issue",
-                    "startedAt": "2026-06-24T01:00:00.000Z",
-                    "resolvedAt": "2026-06-24T01:00:00.000Z",
-                    "durationMin": 1,
-                    "finalStatus": "resolved",
-                    "impact": null
+                    "startedAt": "2026-06-24T01:10:00.000Z",
+                    "resolvedAt": "2026-06-24T01:52:00.000Z",
+                    "impact": null,
+                    "durationMin": 42,
+                    "finalStatus": "resolved"
                 }
             ],
             "components": [

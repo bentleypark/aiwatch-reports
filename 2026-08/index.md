@@ -89,7 +89,7 @@ AIWatch Score direction over the last 3 months (2026-06 → 2026-08). The lines 
 - 🔻 **Voyage AI** — Score 85 → 74 (−11) · **MTTR 14m → 11h 20m (+11h 6m)** · downtime 14m → 11h 20m (+11h 6m)
 - 🔺 **Codex** — Score 76 → 86 (+10) · **MTTR 11h 25m → 1h 1m (−10h 24m)** · downtime 91h 21m → 2h 2m (−89h 19m)
 - 🔻 **Fireworks AI** — Score 82 → 75 (−7) · MTTR 6m → 58m (+52m) · **downtime 1h 58m → 133h 48m (+131h 50m)**
-- 🔺 **Deepgram** — Score 45 → 61 (+16) · **MTTR 7h 36m → 1h 27m (−6h 9m)** · downtime 45h 33m → 7h 16m (−38h 17m)
+- 🔺 **Deepgram** — Score 45 → 61 (+16) · **MTTR 8h 12m → 1h 27m (−6h 45m)** · downtime 49h 13m → 7h 16m (−41h 57m)
 
 ---
 
