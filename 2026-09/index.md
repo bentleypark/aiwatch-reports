@@ -61,7 +61,7 @@ published: true
 <tr><td><strong>Production-critical</strong></td><td>Groq Cloud</td><td>89 on 100.00% uptime with no incidents at all; every point it gives up is on Responsiveness (251 ms p50, CV 0.51). Modal is the alternative at 90</td></tr>
 <tr><td><strong>Low latency / cost</strong></td><td>Cohere API</td><td>81, the lowest p50 (227 ms) of any service graded Good or better, with one 4h 23m incident</td></tr>
 <tr><td><strong>General purpose</strong></td><td>Mistral API</td><td>73 on 99.45% uptime. None of the OpenAI, Anthropic, Google or Mistral APIs reached Good this month — Claude API is a point behind at 72, OpenAI API is at 65, and Gemini API publishes no uptime and is ranked separately at 56</td></tr>
-<tr><td><strong>Coding Agents</strong></td><td>Windsurf (Devin Desktop)</td><td>100 — one 1m incident and 100.00% uptime, the top Score in the report for a fourth straight month. Junie is next at 96</td></tr>
+<tr><td><strong>Coding Agents</strong></td><td>Windsurf (Devin Desktop)</td><td>100 — one incident with no published duration and 100.00% uptime, the top Score in the report for a fourth straight month. Junie is next at 96</td></tr>
 <tr><td><strong>Inference / infra</strong></td><td>Modal</td><td>90 — eight incidents, 5h 53m in total, longest 2h 8m. fal.ai is the Official-source alternative at 81, with two incidents totalling 49m</td></tr>
 <tr><td><strong>Voice / audio</strong></td><td>AssemblyAI</td><td>78 on 99.96% uptime, three incidents totalling 1h 53m. ElevenLabs fell to 63; Deepgram publishes no official uptime and is ranked separately at 58</td></tr>
 <tr><td><strong>Observability</strong></td><td>Helicone</td><td>85 with no incidents and 99.99% uptime (Platform-sourced), up from 57 in August. LangSmith (74) and Langfuse (73) follow</td></tr>
@@ -74,14 +74,14 @@ published: true
 
 ## Key Insight
 
-September's middle tier slid: in the main ranking table Good fell from 23 services to 19 and Fair rose from 10 to 15. 41 of 46 services recorded at least one incident, for a combined 790h 56m of downtime.
+September's middle tier slid: in the main ranking table Good fell from 23 services to 19 and Fair rose from 10 to 15. 41 of 46 services recorded at least one incident, for a combined 790h 55m of downtime.
 
 - **Pattern 1 — all 49 of Together AI's September incidents are reconstructed from its status page's daily availability record.** None is an incident the provider posted, so the month is not comparable with August, when 24 of 64 were reconstructed. This is the first month its record rests entirely on reconstruction. Its Score barely moved, 71 → 73.
 - **Pattern 2 — AIWatch's probes caught degradations the status pages weren't showing at the time.** Direct RTT probes flagged 230 RTT degradations this month, 208 of them not reflected on the providers' own status pages at the time of detection. Gemini API logged 64 flagged, 49 of them not on its status page, in a month that page carried a single incident. Deepgram led the count at 94, 93 of them not on its status page. Per-service breakdown in [RTT Degradation Detection](#rtt-degradation-detection).
 
 <details>
 <summary><strong>Key Insight in Korean</strong></summary>
-<p>9월에는 Good 등급이 줄고 Fair 등급이 늘었습니다. 메인 순위표에서 Good은 23곳에서 19곳으로, Fair는 10곳에서 15곳으로 바뀌었습니다. 46곳 중 41곳에서 장애가 1건 이상 있었고, 다운타임은 모두 합쳐 790시간 56분입니다.</p>
+<p>9월에는 Good 등급이 줄고 Fair 등급이 늘었습니다. 메인 순위표에서 Good은 23곳에서 19곳으로, Fair는 10곳에서 15곳으로 바뀌었습니다. 46곳 중 41곳에서 장애가 1건 이상 있었고, 다운타임은 모두 합쳐 790시간 55분입니다.</p>
 <ul>
 <li><strong>패턴 1 — Together AI의 9월 장애 기록 49건은 모두 상태 페이지의 일별 가용성 데이터에서 재구성한 것입니다.</strong> 업체가 올린 장애 공지가 아니어서 8월(64건 중 24건 재구성)과 같은 기준으로 비교할 수 없습니다. Together AI의 장애 기록이 모두 재구성한 기록으로만 채워진 달은 이번이 처음입니다. 점수는 71점에서 73점으로 거의 변하지 않았습니다.</li>
 <li><strong>패턴 2 — 상태 페이지에 나타나지 않았던 성능 저하를 AIWatch 프로브가 잡아냈습니다.</strong> 이달 AIWatch가 RTT를 직접 측정해 감지한 성능 저하는 230건이며, 그중 208건은 감지 당시 해당 업체의 상태 페이지에 표시되지 않았습니다. Gemini API의 상태 페이지에는 이달 장애가 단 1건만 올라왔지만, 프로브는 성능 저하 64건을 감지했고 그중 49건은 상태 페이지에 없었습니다. 감지 건수는 Deepgram이 94건으로 가장 많았고, 그중 93건이 상태 페이지에 없었습니다. 서비스별 내역은 <a href="#rtt-degradation-detection">RTT Degradation Detection</a> 섹션에서 확인할 수 있습니다.</li></ul>
@@ -124,7 +124,7 @@ Combines four components — Uptime (40%), Incident affected days (25%), Recover
 
 | Rank | Service | Score | Grade | Uptime Source | Why |
 |---|---|---|---|---|---|
-| 1 | Windsurf (Devin Desktop) | 100 | Excellent | Official | 1 incident, 1m |
+| 1 | Windsurf (Devin Desktop) | 100 | Excellent | Official | 1 incident |
 | 2 | Junie | 96 | Excellent | Official | 1 incident, 8m |
 | 3 | Modal | 90 | Excellent | Platform | 8 incidents, avg 1h 11m over 2 |
 | 4 | Groq Cloud | 89 | Good | Official | Zero incidents, 100.00% uptime — lost 11 pts on Responsiveness (latency) |
@@ -413,7 +413,7 @@ When an incident opens, AIWatch's AI publishes an estimated recovery window. **1
 
 ## Status Source Changes
 
-In September the status page AIWatch reads changed for five services. Four providers moved their pages: Mistral (Instatus → Rootly), Replicate (incident.io → Cloudflare Status), Perplexity (Instatus → incident.io) and OpenRouter (OnlineOrNot → Datadog Status Page). The fifth is Windsurf: after it was renamed Devin Desktop, its card is read from the Desktop Agent and Desktop Tab components on the Devin status page instead of the Windsurf status page; Windsurf's September uptime (100.00%) is read from those components, not the ones behind its June–August figures. Its one September incident (11 September, 1m) was recorded on the old Windsurf page before the switch; the Devin page has not tagged either Desktop component in any incident it lists.
+In September the status page AIWatch reads changed for five services. Four providers moved their pages: Mistral (Instatus → Rootly), Replicate (incident.io → Cloudflare Status), Perplexity (Instatus → incident.io) and OpenRouter (OnlineOrNot → Datadog Status Page). The fifth is Windsurf: after it was renamed Devin Desktop, its card is read from the Desktop Agent and Desktop Tab components on the Devin status page instead of the Windsurf status page; Windsurf's September uptime (100.00%) is read from those components, not the ones behind its June–August figures. Its one September incident (11 September, no published duration) was recorded on the old Windsurf page before the switch; the Devin page has not tagged either Desktop component in any incident it lists.
 
 Replicate's new page publishes no uptime figure AIWatch can collect, so its September Score is built from Incidents, Recovery and Responsiveness only and it is ranked in the No Official Uptime table under the [rankings](#aiwatch-score--september-2026-reliability-rankings). Scored the same way, August would read 67, so the like-for-like fall is 67 → 47:
 
@@ -433,6 +433,8 @@ Recovery fell on two long incidents (20h 43m and 15h 41m); Responsiveness on a s
 > **Reading the count column**: The count is how many incidents a provider published for that service. Granularity differs — Anthropic posts a separate incident per model ("Elevated errors for Claude Opus 4.7"), and Together AI's status page tracks each model as its own component — so both show higher totals than providers that post one incident per event. Higher count ≠ lower reliability; adjust for granularity before comparing across providers. A Platform-source service can also carry **reconstructed** entries, counted one per (component, downtime day) instead of one per event. They count toward Inc and Downtime, but carry no recovery time, so they are left out of the Longest and Avg Resolution columns. A month mixing the two is not continuous with earlier months. Entries that overlap in time form one impact window, and Longest is the longest window. Where Avg Resolution reads "… over N", the average is taken over N impact windows, not over every entry. Full rules: [How AIWatch Works → Incident counting](https://ai-watch.dev/methodology#incidents).
 >
 > **Longest and Avg Resolution read "—" for Together AI.** Every entry for this service this month is reconstructed, so none carries a recovery time.
+>
+> **Windsurf (Devin Desktop)** — its one incident was posted already resolved, with the same start and end time, so the row shows no duration.
 >
 > **From September, time when several incidents were open at once is counted once.** Earlier months add up every incident's duration, so their Downtime is not directly comparable. Mistral API's September incidents, for example, add up to 22h 50m; counted this way they come to 21h 49m. Reconstructed entries are daily totals and are still added one by one.
 >
@@ -483,7 +485,7 @@ Recovery fell on two long incidents (20h 43m and 15h 41m); Responsiveness on a s
 <tr><td>turbopuffer</td><td>2</td><td>40m (27m)</td><td class="hide-mobile">27m</td><td>20m</td></tr>
 <tr><td>Kimi (Moonshot AI)</td><td>1</td><td>23m (23m)</td><td class="hide-mobile">23m</td><td>23m</td></tr>
 <tr><td>Junie</td><td>1</td><td>8m (8m)</td><td class="hide-mobile">8m</td><td>8m</td></tr>
-<tr><td>Windsurf (Devin Desktop)</td><td>1</td><td>1m (1m)</td><td class="hide-mobile">1m</td><td>1m</td></tr>
+<tr><td>Windsurf (Devin Desktop)</td><td>1</td><td>—</td><td class="hide-mobile">—</td><td>—</td></tr>
 </tbody>
 </table>
 

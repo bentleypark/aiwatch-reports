@@ -4388,9 +4388,9 @@
             "score": 92,
             "grade": "excellent",
             "incidents": 6,
-            "avgResolutionMin": 91,
-            "totalDowntimeMin": 545,
-            "longestIncidentMin": 229,
+            "avgResolutionMin": 213,
+            "totalDowntimeMin": 1067,
+            "longestIncidentMin": 560,
             "avgLatencyMs": null,
             "p95LatencyMs": null,
             "latencySpikes": null,
@@ -4439,11 +4439,13 @@
                     "id": "ykb44v068g8v",
                     "title": "Incident with Copilot",
                     "startedAt": "2026-05-19T05:30:00.000Z",
-                    "resolvedAt": "2026-05-19T05:30:00.000Z",
-                    "durationMin": 1,
+                    "resolvedAt": "2026-05-19T14:50:00.000Z",
+                    "impact": null,
+                    "durationMin": 560,
                     "finalStatus": "resolved"
                 }
-            ]
+            ],
+            "countedIncidents": 5
         },
         "windsurf": {
             "uptime": 99.45,

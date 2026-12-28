@@ -21,8 +21,8 @@
   <rect x="203" y="139" width="291" height="18" rx="3" fill="#22c55e" opacity="0.85"/>
   <text x="502" y="152" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">91  (Excellent)</text>
   <text x="195" y="180" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">Cerebras Inference</text>
-  <rect x="203" y="167" width="285" height="18" rx="3" fill="#3b82f6" opacity="0.85"/>
-  <text x="496" y="180" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">89  (Good)</text>
+  <rect x="203" y="167" width="282" height="18" rx="3" fill="#3b82f6" opacity="0.85"/>
+  <text x="493" y="180" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">88  (Good)</text>
   <text x="195" y="208" fill="#e6edf3" font-size="12" font-family="ui-monospace,monospace" text-anchor="end">OpenRouter</text>
   <rect x="203" y="195" width="278" height="18" rx="3" fill="#3b82f6" opacity="0.85"/>
   <text x="489" y="208" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">87  (Good)</text>

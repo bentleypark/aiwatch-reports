@@ -23,9 +23,9 @@
                 "responsivenessStatus": "available"
             },
             "incidents": 9,
-            "countedIncidents": 9,
-            "avgResolutionMin": 47,
-            "totalDowntimeMin": 426,
+            "countedIncidents": 8,
+            "avgResolutionMin": 53,
+            "totalDowntimeMin": 425,
             "longestIncidentMin": 149,
             "avgLatencyMs": 148,
             "p95LatencyMs": 242,
@@ -59,22 +59,6 @@
                         {
                             "at": "2026-11-08T08:54:43.667Z",
                             "stage": "resolved"
-                        }
-                    ]
-                },
-                {
-                    "id": "pgz8r13pk4sm",
-                    "title": "Elevated errors on Fable 52 and Mythos 52",
-                    "startedAt": "2026-11-10T21:47:48.748Z",
-                    "resolvedAt": "2026-11-10T21:47:48.885Z",
-                    "durationMin": 1,
-                    "finalStatus": "resolved",
-                    "impact": null,
-                    "timeline": [
-                        {
-                            "at": "2026-11-10T21:47:48.885Z",
-                            "stage": "resolved",
-                            "text": "Overloaded errors on Fable 5.2 and Mythos 5.2 for four minutes. Incident has been mitigated."
                         }
                     ]
                 },
@@ -257,6 +241,24 @@
                             "text": "We have identified an issue which affected Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5 from 20:52 PT on November 24 / 04:52 UTC on November 25 to 21:16 PT on November 24 / 05:16 UTC on November 25, resulting in elevated errors. This issue has been res"
                         }
                     ]
+                },
+                {
+                    "id": "pgz8r13pk4sm",
+                    "title": "Elevated errors on Fable 52 and Mythos 52",
+                    "startedAt": "2026-11-10T21:47:48.748Z",
+                    "resolvedAt": "2026-11-10T21:47:48.885Z",
+                    "impact": null,
+                    "zeroLengthRecord": true,
+                    "durationMin": 0,
+                    "finalStatus": "resolved",
+                    "timeline": [
+                        {
+                            "at": "2026-11-10T21:47:48.885Z",
+                            "stage": "resolved",
+                            "text": "Overloaded errors on Fable 5.2 and Mythos 5.2 for four minutes. Incident has been mitigated."
+                        }
+                    ],
+                    "startUnknown": true
                 }
             ]
         },

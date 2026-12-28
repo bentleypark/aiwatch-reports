@@ -40,7 +40,7 @@ published: true
 <tbody>
 <tr><td><strong>Production-critical</strong></td><td>Groq Cloud / Cohere API</td><td>Zero incidents and 100.00% uptime all month (91 / 89)</td></tr>
 <tr><td><strong>Low latency / cost</strong></td><td>Groq Cloud / Fireworks AI</td><td>Fast p75 RTT (208 / 216 ms) with zero or 5m-recovery incidents; Gemini is fastest at 63 ms but carries a 22h+ recovery risk</td></tr>
-<tr><td><strong>Coding Agents</strong></td><td>Junie / GitHub Copilot</td><td>Most stable agents — 93 / 92, only 2h 1m / 9h 5m total downtime, 30m / 1h 31m avg recovery</td></tr>
+<tr><td><strong>Coding Agents</strong></td><td>Junie / Windsurf</td><td>Most stable agents — 93 / 92, only 2h 1m / 4h 47m total downtime</td></tr>
 <tr><td><strong>Voice / audio</strong></td><td>AssemblyAI</td><td>Best voice score (75, 100.00% uptime); Deepgram lagged (64, 1999 ms p75, 6h 4m recovery)</td></tr>
 <tr><td><strong>General purpose</strong></td><td>OpenAI API</td><td>Most reliable of the major general LLMs (80, Good) — 7 incidents, 1h 36m avg recovery, fast 205 ms p75</td></tr>
 </tbody>
@@ -50,19 +50,19 @@ published: true
 
 ## Key Insight
 
-Reading beyond the Summary's service-by-service view, three patterns shaped May — how to read incident counts, why recovery speed mattered more than count, and a standout turnaround in the coding-agent tier. Across the board, 26 of 33 services recorded at least one incident, for a combined 611h 4m of downtime.
+Reading beyond the Summary's service-by-service view, three patterns shaped May — how to read incident counts, why recovery speed mattered more than count, and a standout turnaround in the coding-agent tier. Across the board, 26 of 33 services recorded at least one incident, for a combined 619h 46m of downtime.
 
 - **Pattern 1 — Incident count is the most misread metric**: the two highest counts of any service (Mistral 155, Together AI 133) belong to two of the *faster-recovering, Good-tier* services. Because providers report at different granularities (per-component vs service-level), raw counts are not comparable across vendors — adjust for that before ranking. The same caveat held in March and April; it is structural, not a one-month artifact.
 - **Pattern 2 — A few long outages hurt more than many short ones**: Gemini API had just 2 incidents but averaged 22h 32m to recover (45h 4m total), dropping it to Fair (64). Codex (7h 48m avg) and Deepgram (6h 4m avg) show the same long-tail-recovery drag, while Fireworks AI (5m) shows the upside.
-- **Pattern 3 — Coding agents were the most stable tier, led by a standout turnaround**: Junie (93), GitHub Copilot (92), and Windsurf (92) all scored Excellent. Copilot is the month's biggest reversal — it sat at the bottom of the tier in both March (18 affected days) and April (69, 84h 32m total downtime), but May brought just 6 incidents and 9h 5m total. By contrast the consumer-facing apps were choppy — ChatGPT had the tier's heaviest disruption (11 incidents, longest 15h 16m, 4h 38m avg recovery) and Character.AI logged 29 incidents (though it recovered in ~20m).
+- **Pattern 3 — Coding agents were the most stable tier, led by a standout turnaround**: Junie (93), GitHub Copilot (92), and Windsurf (92) all scored Excellent. Copilot is the month's biggest reversal — it had 18 affected days in March and 84h 32m of total downtime in April (69), the most of any coding agent that month, but May brought 6 incidents and 17h 47m total, 9h 20m of it a single incident on 19 May. By contrast the consumer-facing apps were choppy — ChatGPT had the tier's heaviest disruption (11 incidents, longest 15h 16m, 4h 38m avg recovery) and Character.AI logged 29 incidents (though it recovered in ~20m).
 
 <details>
 <summary><strong>Key Insight in Korean</strong></summary>
-<p>Summary가 서비스를 하나하나 짚었다면, 여기서는 5월 전반을 관통한 세 가지 흐름을 봅니다 — 장애 건수를 어떻게 읽어야 하는지, 건수보다 복구 속도가 왜 더 중요했는지, 그리고 코딩 에이전트에서 나온 뚜렷한 반전입니다. 5월에는 33개 중 26개 서비스가 한 건 이상의 장애를 겪었고, 총 다운타임은 611h 4m였습니다.</p>
+<p>Summary가 서비스를 하나하나 짚었다면, 여기서는 5월 전반을 관통한 세 가지 흐름을 봅니다 — 장애 건수를 어떻게 읽어야 하는지, 건수보다 복구 속도가 왜 더 중요했는지, 그리고 코딩 에이전트에서 나온 뚜렷한 반전입니다. 5월에는 33개 중 26개 서비스가 한 건 이상의 장애를 겪었고, 총 다운타임은 619h 46m였습니다.</p>
 <ul>
 <li><strong>패턴 1 — 장애 건수는 가장 오해하기 쉬운 지표</strong>: 전체에서 건수가 가장 많은 Mistral(155)·Together AI(133)가 오히려 <em>복구가 빠른 Good 등급</em>입니다. 제공사마다 집계 단위(컴포넌트별 vs 서비스별)가 달라 단순 건수로는 제공사끼리 비교할 수 없으니, 순위를 매기기 전에 이를 감안해야 합니다. 이 점은 3월·4월에도 똑같았습니다 — 한 달만의 현상이 아니라 구조적인 문제입니다.</li>
 <li><strong>패턴 2 — 오래 지속되는 장애 하나가 짧은 장애 여러 건보다 더 치명적이다</strong>: Gemini API는 장애가 2건뿐이었는데도 평균 복구 시간이 22h 32m(총 45h 4m)이나 걸려 Fair(64)로 내려앉았습니다. Codex(평균 7h 48m)·Deepgram(6h 4m)도 복구가 오래 걸린 반면, Fireworks AI(5m)은 빠른 복구가 얼마나 유리한지 보여줬습니다.</li>
-<li><strong>패턴 3 — 코딩 에이전트가 가장 안정적이었고, 그 중심엔 뚜렷한 반전이 있었다</strong>: Junie(93)·GitHub Copilot(92)·Windsurf(92)가 모두 Excellent를 받았습니다. 그중에서도 Copilot의 반전이 가장 두드러집니다 — 3월(18일간 장애 영향)과 4월(69점, 다운타임 84h 32m)까지 코딩 에이전트 중 최하위였는데, 5월에는 장애 6건·총 9h 5m에 그쳤습니다. 반면 소비자용 앱은 기복이 컸습니다 — ChatGPT는 그중 장애가 가장 잦고 길었고(11건·최장 15h 16m·평균 복구 4h 38m), Character.AI는 29건(평균 복구 ~20m)을 기록했습니다.</li>
+<li><strong>패턴 3 — 코딩 에이전트가 가장 안정적이었고, 그 중심엔 뚜렷한 반전이 있었다</strong>: Junie(93)·GitHub Copilot(92)·Windsurf(92)가 모두 Excellent를 받았습니다. 그중에서도 Copilot의 반전이 가장 두드러집니다 — 3월에는 18일간 장애 영향이 있었고 4월에는 코딩 에이전트 중 가장 긴 다운타임 84h 32m을 기록했는데(69점), 5월에는 장애 6건·총 17h 47m으로 줄었습니다. 이 중 9h 20m은 5월 19일에 발생한 장애 1건입니다. 반면 소비자용 앱은 기복이 컸습니다 — ChatGPT는 그중 장애가 가장 잦고 길었고(11건·최장 15h 16m·평균 복구 4h 38m), Character.AI는 29건(평균 복구 ~20m)을 기록했습니다.</li>
 </ul>
 </details>
 
@@ -84,7 +84,7 @@ Combines four components — Uptime (40%), Incident affected days (25%), Recover
 |---|---|---|---|---|---|
 | 1 | Modal | 97 | Excellent | Official | 5 incidents, avg 1h 5m |
 | 2 | Junie | 93 | Excellent | Official | 4 incidents, avg 30m |
-| 3= | GitHub Copilot | 92 | Excellent | Official | 6 incidents, avg 1h 31m |
+| 3= | GitHub Copilot | 92 | Excellent | Official | 6 incidents, avg 3h 33m over 5 |
 | 3= | Windsurf | 92 | Excellent | Official | 5 incidents, avg 57m |
 | 5 | Groq Cloud | 91 | Excellent | Official | Zero incidents, 100.00% uptime |
 | 6 | Cohere API | 89 | Good | Official | Zero incidents, 100.00% uptime |
@@ -200,7 +200,7 @@ These p75 figures are the input to the **Responsiveness** component (20% weight)
 
 > **Reading the count column**: Incident counts reflect all affected components per service, so providers that report per-model (e.g., Anthropic counts Opus / Sonnet / Haiku separately) show inflated totals vs. providers that report at the service level. Higher count ≠ lower reliability — adjust for granularity before comparing across providers. Full provider-by-provider rules: [About This Report → Incident Counting](#about-this-report).
 >
-> <!-- Cycle-specific data notes (excluded incidents, anomalies) go here. -->
+> **GitHub Copilot** — two of its incidents on 5 May overlap. They are counted as one window, so its average is taken over 5 windows.
 
 <table>
 <thead>
@@ -218,7 +218,7 @@ These p75 figures are the input to the **Responsiveness** component (20% weight)
 <tr><td>ElevenLabs</td><td>9</td><td>13h 49m (5h 1m)</td><td class="hide-mobile">5h 1m</td><td>1h 32m</td></tr>
 <tr><td>OpenAI API</td><td>7</td><td>11h 9m (2h 56m)</td><td class="hide-mobile">2h 56m</td><td>1h 36m</td></tr>
 <tr><td>Codex</td><td>7</td><td>54h 37m (18h 21m)</td><td class="hide-mobile">18h 21m</td><td>7h 48m</td></tr>
-<tr><td>GitHub Copilot</td><td>6</td><td>9h 5m (3h 49m)</td><td class="hide-mobile">3h 49m</td><td>1h 31m</td></tr>
+<tr><td>GitHub Copilot</td><td>6</td><td>17h 47m (9h 20m)</td><td class="hide-mobile">9h 20m</td><td>3h 33m over 5</td></tr>
 <tr><td>Deepgram</td><td>5</td><td>30h 20m (24h 20m)</td><td class="hide-mobile">24h 20m</td><td>6h 4m</td></tr>
 <tr><td>Modal</td><td>5</td><td>5h 25m (2h 28m)</td><td class="hide-mobile">2h 28m</td><td>1h 5m</td></tr>
 <tr><td>Windsurf</td><td>5</td><td>4h 47m (1h 38m)</td><td class="hide-mobile">1h 38m</td><td>57m</td></tr>
@@ -297,7 +297,7 @@ Actionable takeaways per service. Descriptive context for each event lives in ea
 - **If you run voice/audio workloads**: the AssemblyAI-over-Deepgram call (75 / 100% uptime vs 64) now holds three months running. The multi-LLM-failover mitigation for Deepgram's Voice Agent still stands from prior reports — the narrower new takeaway is to isolate Voice Agent from your core STT/TTS so an upstream-LLM incident can't take down basic transcription.
 - **If you build on the Anthropic stack**: Claude API, Claude Code, and claude.ai are tied to the same Anthropic infrastructure, so they go down together — a single root incident took all three out at once (18h 4m each). You can't fail over from one Anthropic surface to another, so for real redundancy pair Anthropic with a non-Anthropic provider.
 - **Quietly reliable picks within their own role**: Fireworks AI (LLM inference — 3 incidents, 5m avg recovery), Junie (coding agent — 4 incidents, 30m avg), and Pinecone (vector DB — 4 incidents, 47m avg) each absorbed real traffic and recovered fast. These are different categories, not interchangeable fallbacks.
-- **For mission-critical automation**: Modal (97) and GitHub Copilot (92) held Excellent scores all month — safe defaults where stability outweighs cost.
+- **For mission-critical automation**: Modal (97) and Junie (93) held Excellent scores all month — safe defaults where stability outweighs cost.
 
 <details>
 <summary><strong>Observations in Korean</strong></summary>
@@ -306,7 +306,7 @@ Actionable takeaways per service. Descriptive context for each event lives in ea
 <li><strong>음성/오디오 작업이라면</strong>: AssemblyAI를 Deepgram보다 우선하라는 판단(75·가동률 100% vs 64)은 이제 3개월째 그대로입니다. Deepgram Voice Agent에 LLM을 여러 개 두어 장애에 대비하라는 권고는 앞선 리포트에서 이미 다뤘고, 이번에 새로 강조할 점은 외부 LLM 장애가 기본 STT/TTS까지 끌어내리지 않도록 Voice Agent를 따로 떼어 두라는 것입니다.</li>
 <li><strong>Anthropic 스택을 기반으로 개발한다면</strong>: Claude API·Claude Code·claude.ai는 Anthropic의 같은 인프라에 묶여 있어 장애도 함께 겪습니다 — 하나의 근본 장애가 세 서비스를 한꺼번에 멈췄습니다(각 18h 4m). 한쪽이 멈췄을 때 다른 Anthropic 서비스로 우회할 수 없으니, 이중화가 필요하면 Anthropic 외의 제공사를 함께 두세요.</li>
 <li><strong>각자 영역에서 묵묵히 안정적이었던 선택지</strong>: Fireworks AI(LLM 추론 — 3건, 평균 5m), Junie(코딩 에이전트 — 4건, 평균 30m), Pinecone(벡터 DB — 4건, 평균 47m)는 실제 트래픽을 받으면서도 빠르게 복구했습니다. 다만 서로 범주가 달라 그대로 맞바꿔 쓸 수는 없습니다.</li>
-<li><strong>장애가 치명적인 자동화라면</strong>: Modal(97)·GitHub Copilot(92)은 한 달 내내 Excellent를 지켰습니다 — 비용보다 안정성이 우선인 작업의 기본 선택지로 삼기 좋습니다.</li>
+<li><strong>장애가 치명적인 자동화라면</strong>: Modal(97)·Junie(93)는 한 달 내내 Excellent를 지켰습니다 — 비용보다 안정성이 우선인 작업의 기본 선택지로 삼기 좋습니다.</li>
 </ul>
 </details>
 
