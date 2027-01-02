@@ -8,6 +8,7 @@ Monthly AI service incident reports covering the AI services monitored by [AIWat
 
 ## Reports
 
+- [**December 2026**](2026-12/) <span class="report-meta">57 services, 31-day monitoring period (Dec 1–31)</span>
 - [**November 2026**](2026-11/) <span class="report-meta">51 services, 30-day monitoring period (Nov 1–30)</span>
 - [**October 2026**](2026-10/) <span class="report-meta">49 services, 31-day monitoring period (Oct 1–31)</span>
 - [**September 2026**](2026-09/) <span class="report-meta">46 services, 30-day monitoring period (Sep 1–30)</span>
